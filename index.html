@@ -290,6 +290,44 @@ Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
 <h2>7. Error guessing and checklists</h2><p>Use experience: blank fields, leading spaces, very long text, special characters, double-clicking Submit, browser Back after payment, leap day, session timeout.</p>
 <h2>8. White box basics</h2><p><b>Statement coverage:</b> each line runs at least once. <b>Branch coverage:</b> each true and false outcome runs at least once.</p>
 </section>
+<section id="techmore" data-part="Module 5: Test design" data-title="More design techniques with examples">
+<p class="hi">Har technique ka matlab, kab use karein aur ek example.</p>
+<div class="def">Design techniques fall into three families. <b>Specification based</b> (black box) use requirements. <b>Structure based</b> (white box) use code. <b>Experience based</b> use the tester's knowledge.<br><br><i>In simple words:</i> from the document, from the code, or from your experience.</div>
+<h2>Which one should I use?</h2><div class="scroll"><table><tr><th>If you have</th><th>Use</th></tr><tr><td>A range or limit</td><td>Equivalence partitioning, boundary values</td></tr><tr><td>Rules that combine</td><td>Decision table, cause-effect graph</td></tr><tr><td>Statuses that change</td><td>State transition</td></tr><tr><td>A user journey</td><td>Use case testing</td></tr><tr><td>Many settings</td><td>Pairwise, orthogonal array, classification tree</td></tr><tr><td>A strict input format</td><td>Syntax testing</td></tr><tr><td>Little documentation</td><td>Exploratory, error guessing</td></tr></table></div>
+
+<h2>Cause-effect graphing</h2><p>Link causes (inputs) to effects (results) with AND, OR, NOT, then turn the links into a decision table.</p><div class="ex"><b>Causes:</b> C1 card valid, C2 PIN correct, C3 enough balance.<br><b>Effects:</b> cash = C1 AND C2 AND C3. "Insufficient funds" = C1 AND C2 AND NOT C3. "Wrong PIN" = C1 AND NOT C2. "Card rejected" = NOT C1.<br><b>Tests:</b> one per effect, 4 in total.</div>
+
+<h2>Classification tree method</h2><p>Split the input into categories, list the classes in each, then pick combinations.</p><pre>Book a train ticket
+├─ Passenger: adult | child | senior
+├─ Journey: single | return
+└─ Payment: card | wallet</pre><p>All combinations: 3 × 2 × 2 = 12. To use every class at least once, 3 tests are enough.</p>
+
+<h2>Combinatorial coverage levels</h2><div class="scroll"><table><tr><th>Level</th><th>Rule</th><th>Effort</th></tr><tr><td>Each choice</td><td>Every value used once</td><td>Lowest</td></tr><tr><td>Base choice</td><td>Start from the common case, change one thing at a time</td><td>Low</td></tr><tr><td>Pairwise</td><td>Every pair of values</td><td>Medium</td></tr><tr><td>All combinations</td><td>Everything</td><td>Highest</td></tr></table></div><div class="ex"><b>Base choice:</b> base = adult, single, card. Then child/single/card, senior/single/card, adult/return/card, adult/single/wallet. Total 5.</div>
+
+<h2>Domain analysis</h2><p>Test limits that depend on more than one field. Pick points <b>on</b> the edge, just <b>off</b> it and well <b>inside</b>.</p><div class="ex">Rule: age + loan years must be 70 or less. On: 50 + 20. Off: 50 + 21. Inside: 30 + 10.</div>
+
+<h2>Syntax testing</h2><p>Test a defined format with valid and broken versions.</p><div class="ex">Order ID format AB-1234. Valid: AB-1234. Invalid: ab-1234 (if case matters), A-1234, AB1234, AB-12345, AB-12A4, blank, leading space.</div>
+
+<h2>Use case testing, worked</h2><pre>Use case: Withdraw cash
+Main:       insert card, PIN, amount, cash, card back
+Alternate:  choose receipt
+Exception:  wrong PIN, no funds, machine empty, timeout</pre><p>Write one test for the main flow and at least one for each alternate and exception.</p>
+
+<h2>User story and acceptance criteria based testing</h2><p>Turn every criterion into at least one positive and one negative example.</p><pre>AC: Coupon SAVE10 works on orders of £50 or more
+£50.00 + SAVE10  → £40.00
+£49.99 + SAVE10  → rejected
+Expired coupon   → rejected</pre><p>This assumes SAVE10 means £10 off. Confirm it, because it could mean 10%.</p>
+
+<h2>Checklist based testing</h2><p>Use a list of things that often matter and keep it updated.</p><ul><li>Are error messages clear?</li><li>Does Tab order make sense?</li><li>Is double submit prevented?</li><li>Is data kept after Back?</li></ul>
+
+<h2>Error guessing and fault attacks</h2><p>List likely mistakes, then deliberately try to trigger them: divide by zero, empty list, huge file, two tabs editing one record, network off during save.</p>
+
+<h2>Exploratory testing tours</h2><div class="scroll"><table><tr><th>Tour</th><th>What you do</th></tr><tr><td>Feature</td><td>Visit every feature once</td></tr><tr><td>Money</td><td>Follow what the business earns from</td></tr><tr><td>Data</td><td>Follow one record everywhere it appears</td></tr><tr><td>Interrupt</td><td>Stop, refresh, go back, lock the phone</td></tr><tr><td>Bad neighbourhood</td><td>Return to areas with many past defects</td></tr></table></div>
+
+<h2>Random testing</h2><p>Generate inputs at random, within a defined range or freely. Record them so a failure can be repeated.</p>
+
+<h2>Try it yourself</h2><p>A parcel costs £3 up to 2 kg, £6 over 2 kg up to 10 kg, and is refused above 10 kg. Which techniques and values?</p><details><summary>Answer</summary><p>EP and BVA. Values: 0, 0.01, 2.00, 2.01, 10.00, 10.01, plus blank, negative and text. Assumes weight has two decimal places.</p></details>
+</section>
 <section id="boxes" data-part="Module 5: Test design" data-title="Black box, white box and grey box testing">
 <p class="hi">Black box = andar ka code nahi dekhte. White box = code dekh kar test. Grey box = thoda andar ka pata hota hai.</p>
 <div class="def"><b>Black box testing</b> derives tests from requirements and behaviour: give an input, check the output, without knowing how the code works.</div>
