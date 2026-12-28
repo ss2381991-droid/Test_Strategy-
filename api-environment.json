@@ -1,0 +1,30 @@
+{
+ "name": "QA Practice local",
+ "values": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:3000",
+   "enabled": true
+  },
+  {
+   "key": "token",
+   "value": "",
+   "enabled": true
+  },
+  {
+   "key": "viewerToken",
+   "value": "",
+   "enabled": true
+  },
+  {
+   "key": "email",
+   "value": "",
+   "enabled": true
+  },
+  {
+   "key": "customerId",
+   "value": "",
+   "enabled": true
+  }
+ ]
+}

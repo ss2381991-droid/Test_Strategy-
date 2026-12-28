@@ -105,7 +105,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -2962,6 +2962,417 @@ Sandbox refresh=Event after which connections need checking</template><div class
 <section id="iv-auto" data-phase="auto" data-part="Automation 6: Practice and interview" data-title="Automation interview questions">
 <p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>Why automate?</summary><p>Fast, repeatable feedback on stable and risky areas.</p></details><details><summary>What would you not automate?</summary><p>Unstable, one off and judgement based checks.</p></details><details><summary>How do you calculate ROI?</summary><p>Compare build and maintenance effort with manual effort saved over expected runs.</p></details><details><summary>What is the Page Object Model?</summary><p>A class per screen holding locators and actions.</p></details><details><summary>How do you handle flaky tests?</summary><p>Find the cause, fix waits, data or locators, and quarantine meanwhile.</p></details><details><summary>Data driven vs keyword driven?</summary><p>Varying data versus readable action words.</p></details><details><summary>Which locators do you prefer?</summary><p>Role, label and test id before CSS; positional XPath last.</p></details><details><summary>How does Playwright wait?</summary><p>It checks actionability before actions and retries web assertions.</p></details><details><summary>How do you reuse login in Playwright?</summary><p>Save storageState and load it in other tests.</p></details><details><summary>What is QForce?</summary><p>The CRT library for Salesforce Lightning.</p></details><details><summary>How do you manage secrets in automation?</summary><p>Protected variables or a secrets store, never in the repository.</p></details><details><summary>Why is Salesforce hard to automate?</summary><p>Dynamic ids, shadow DOM, frames, seasonal releases and org specific layouts.</p></details><details><summary>How do Provar and Playwright differ?</summary><p>Low code and Salesforce metadata aware versus code based general web testing.</p></details><details><summary>How do you decide the automation scope?</summary><p>Score frequency, risk, stability and ease with stakeholders.</p></details><details><summary>Lead: how do you report automation value?</summary><p>Coverage of critical journeys, time saved, defects caught and trustworthiness.</p></details><details><summary>Lead: a suite takes six hours. What do you do?</summary><p>Remove duplicates, move checks to API, run in parallel and split by risk.</p></details>
 </section>
+<section id="api-start" data-phase="api" data-part="Start here" data-title="API testing: start here">
+<p class="hi">API testing = screen ke bina, seedha request bhej kar system ko check karna.</p><ol class="flow"><li><b>API basics</b>What, why, types.</li><li><b>HTTP</b>Request, response, methods, status codes.</li><li><b>Authentication</b>Who are you and what may you do.</li><li><b>Test design</b>Positive, negative, security, data.</li><li><b>Postman</b>Collections, scripts, runner, CLI.</li><li><b>Practice</b>A local API with planted bugs.</li></ol><p class="tip">New to APIs? Read the modules in order. Already testing APIs? Jump to the practice labs and find the bugs.</p>
+</section>
+<section id="api-what" data-phase="api" data-part="API 1: Foundations" data-title="What is an API and why test it">
+<p class="hi">API ek waiter jaisa hai: aap order dete ho, woh kitchen se jawab laata hai.</p><div class="def"><b>API (Application Programming Interface)</b> is an agreed way for one program to ask another for data or an action.<br><br><i>In simple words:</i> the screen talks to the server through the API.</div><ol class="flow"><li><b>Client</b>App, website or another system.</li><li><b>Request</b>Method, address, headers, body.</li><li><b>API and business logic</b>Checks who you are and applies rules.</li><li><b>Database</b>Data is read or changed.</li><li><b>Response</b>Status code, headers, body.</li></ol><div class="scroll"><table><tr><th>Why test at API level</th><th>Meaning</th></tr><tr><td>Early</td><td>Test before the screen is ready</td></tr><tr><td>Fast and stable</td><td>No browser, fewer flaky failures</td></tr><tr><td>Deeper</td><td>Send data the screen would never allow</td></tr><tr><td>Security</td><td>Rules must hold even if the screen is bypassed</td></tr><tr><td>Integration</td><td>Most systems connect through APIs</td></tr></table></div><div class="scroll"><table><tr><th>UI testing</th><th>API testing</th></tr><tr><td>What the user sees</td><td>Data, rules and contracts</td></tr><tr><td>Slower</td><td>Faster</td></tr><tr><td>Breaks when layout changes</td><td>Breaks when the contract changes</td></tr></table></div><div class="ex"><b>Example:</b> the age field on screen allows 18 to 60. A tester sends age 5 straight to the API. If it is saved, that is a defect.</div>
+</section>
+<section id="api-types" data-phase="api" data-part="API 1: Foundations" data-title="Types of API">
+<p class="hi">REST sabse common hai, SOAP purane enterprise systems mein, GraphQL naye apps mein.</p><div class="scroll"><table><tr><th>Type</th><th>How it works</th><th>Data format</th><th>Tester checks</th></tr><tr><td>REST</td><td>Resources with URLs and HTTP methods</td><td>Usually JSON</td><td>Methods, status codes, body, headers</td></tr><tr><td>SOAP</td><td>Strict XML messages described by a WSDL</td><td>XML</td><td>Envelope, schema, fault messages</td></tr><tr><td>GraphQL</td><td>Client asks for exactly the fields it needs, usually one URL, POST</td><td>JSON</td><td>Errors array (often with status 200), field permissions</td></tr><tr><td>gRPC</td><td>Calls remote functions over HTTP/2</td><td>Protocol Buffers</td><td>Contract (.proto), status codes, streaming</td></tr><tr><td>WebSocket</td><td>Connection stays open both ways</td><td>Any</td><td>Order of messages, reconnect</td></tr><tr><td>Webhook</td><td>Server calls your URL when something happens</td><td>Usually JSON</td><td>Delivery, retries, signature, duplicates</td></tr></table></div><div class="scroll"><table><tr><th>By audience</th><th>Meaning</th></tr><tr><td>Public</td><td>Open to outside developers</td></tr><tr><td>Partner</td><td>Shared with selected companies</td></tr><tr><td>Private</td><td>Used inside the organisation</td></tr></table></div>
+</section>
+<section id="api-url" data-phase="api" data-part="API 1: Foundations" data-title="URL, endpoint and parameters">
+<p class="hi">URL ko tukdon mein padhna seekho.</p><pre>https://api.shop.com:443/v1/customers/25/orders?status=open&amp;page=2
+|___|   |__________| |_| |_| |___________| |__| |_______________|
+scheme     host      port ver    resource    id         query</pre><div class="scroll"><table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td>Base URL</td><td>Common start of every request</td><td>https://api.shop.com/v1</td></tr><tr><td>Endpoint</td><td>Path for one resource</td><td>/customers</td></tr><tr><td>Path parameter</td><td>Identifies one item</td><td>/customers/25</td></tr><tr><td>Query parameter</td><td>Filters, sorts, pages</td><td>?status=open&page=2</td></tr><tr><td>Header</td><td>Extra information about the request</td><td>Authorization</td></tr><tr><td>Body</td><td>Data you send</td><td>{"name":"Asha"}</td></tr></table></div><p class="tip">Special characters in query values must be URL encoded: a space becomes %20, & becomes %26.</p>
+</section>
+<section id="api-anatomy" data-phase="api" data-part="API 1: Foundations" data-title="Request and response">
+<p class="hi">Har API call ke do hisse: jo bheja aur jo mila.</p><h2>Request</h2><pre>POST /customers HTTP/1.1
+Host: localhost:3000
+Content-Type: application/json
+Authorization: Bearer admin-token-123
+
+{"name": "Asha", "email": "asha.new@example.com"}</pre><h2>Response</h2><pre>HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /customers/3
+
+{"id": 3, "name": "Asha", "email": "asha.new@example.com", "phone": null, "city": null}</pre><div class="scroll"><table><tr><th>Common header</th><th>Meaning</th></tr><tr><td>Content-Type</td><td>Format of the body being sent</td></tr><tr><td>Accept</td><td>Format the client wants back</td></tr><tr><td>Authorization</td><td>Credentials or token</td></tr><tr><td>Location</td><td>Address of the new resource</td></tr><tr><td>Cache-Control</td><td>Whether the answer may be stored</td></tr><tr><td>Retry-After</td><td>How long to wait before trying again</td></tr></table></div>
+</section>
+<section id="api-json" data-phase="api" data-part="API 1: Foundations" data-title="JSON and XML basics">
+<p class="hi">JSON padhna API tester ka pehla skill hai.</p><pre>{
+  "id": 25,
+  "name": "Asha",
+  "active": true,
+  "balance": 120.5,
+  "nickname": null,
+  "tags": ["vip", "uk"],
+  "address": { "city": "London", "postcode": "E1 1AA" },
+  "orders": [ { "id": 1, "total": 30 } ]
+}</pre><div class="scroll"><table><tr><th>JSON type</th><th>Example</th></tr><tr><td>String</td><td>"Asha"</td></tr><tr><td>Number</td><td>120.5</td></tr><tr><td>Boolean</td><td>true</td></tr><tr><td>Null</td><td>null</td></tr><tr><td>Array</td><td>[ ]</td></tr><tr><td>Object</td><td>{ }</td></tr></table></div><div class="scroll"><table><tr><th>To read</th><th>Path</th></tr><tr><td>City</td><td>address.city</td></tr><tr><td>First tag</td><td>tags[0]</td></tr><tr><td>First order total</td><td>orders[0].total</td></tr></table></div><div class="scroll"><table><tr><th>JSON rule</th><th>Wrong</th></tr><tr><td>Keys in double quotes</td><td>{name: 1}</td></tr><tr><td>No trailing comma</td><td>{"a": 1,}</td></tr><tr><td>No comments</td><td>// note</td></tr></table></div><pre>XML version:
+&lt;customer id="25"&gt;
+  &lt;name&gt;Asha&lt;/name&gt;
+  &lt;city&gt;London&lt;/city&gt;
+&lt;/customer&gt;</pre><p class="tip">null, missing key and empty string "" are three different things. Test all three.</p>
+</section>
+<section id="mq-32" data-phase="api" data-part="API 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">API=Agreed way for programs to talk to each other
+Client=Side that sends the request
+Server=Side that processes and answers
+REST=Resource based style using HTTP methods
+SOAP=XML messaging protocol with a strict envelope
+GraphQL=Client asks for exactly the fields it wants
+gRPC=Remote calls using Protocol Buffers over HTTP/2
+Webhook=Server calls your URL when an event happens
+WebSocket=Connection that stays open in both directions
+WSDL=Description file for a SOAP service
+OpenAPI=Standard description format for REST APIs
+Endpoint=URL path that exposes a resource
+Base URL=Common starting part of all request addresses
+Path parameter=Value in the path that identifies one item
+Query parameter=Value after the question mark used to filter or page
+Header=Extra information sent with a request or response
+Body=Data carried by a request or response
+Content-Type=Header that states the format of the body
+Accept=Header that states the format the client wants
+Location=Header giving the address of a new resource
+Cache-Control=Header that says if an answer may be stored
+Retry-After=Header telling how long to wait before retrying
+JSON=Lightweight text format of keys and values
+XML=Tag based markup format for data
+JSON array=Ordered list in square brackets
+JSON object=Set of key and value pairs in braces
+null=Value that means nothing is set
+URL encoding=Replacing special characters such as space with %20
+HTTPS=HTTP protected by encryption
+Public API=API open to outside developers
+Private API=API used only inside an organisation
+Partner API=API shared with selected companies
+Schema=Rules for the structure and types of data</template><div class="mq"></div>
+</section>
+<section id="api-methods" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="All HTTP methods at a glance">
+<p class="hi">GET padhta hai, POST banata hai, PUT poora badalta hai, PATCH thoda badalta hai, DELETE hataata hai.</p><div class="scroll"><table><tr><th>Method</th><th>Purpose</th><th>Body</th><th>Safe</th><th>Idempotent</th><th>Usual success</th></tr><tr><td>GET</td><td>Read</td><td>No</td><td>Yes</td><td>Yes</td><td>200</td></tr><tr><td>POST</td><td>Create or run an action</td><td>Yes</td><td>No</td><td>No</td><td>201 or 200</td></tr><tr><td>PUT</td><td>Replace the whole resource</td><td>Yes</td><td>No</td><td>Yes</td><td>200 or 204</td></tr><tr><td>PATCH</td><td>Change part of a resource</td><td>Yes</td><td>No</td><td>Not guaranteed</td><td>200 or 204</td></tr><tr><td>DELETE</td><td>Remove</td><td>Usually no</td><td>No</td><td>Yes</td><td>204 or 200</td></tr><tr><td>HEAD</td><td>Like GET but headers only</td><td>No</td><td>Yes</td><td>Yes</td><td>200</td></tr><tr><td>OPTIONS</td><td>Ask what is allowed</td><td>No</td><td>Yes</td><td>Yes</td><td>204 or 200</td></tr></table></div><div class="def"><b>Safe</b>: the request does not change data.<br><b>Idempotent</b>: sending it many times leaves the server in the same state as sending it once. The response code may differ, for example a second DELETE can return 404.</div><div class="scroll"><table><tr><th>CRUD</th><th>Method</th><th>SQL</th></tr><tr><td>Create</td><td>POST</td><td>INSERT</td></tr><tr><td>Read</td><td>GET</td><td>SELECT</td></tr><tr><td>Update</td><td>PUT or PATCH</td><td>UPDATE</td></tr><tr><td>Delete</td><td>DELETE</td><td>DELETE</td></tr></table></div>
+</section>
+<section id="api-get" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="GET: read data">
+<p class="hi">GET sirf padhta hai, data badalna nahi chahiye.</p><pre>GET /products?category=furniture&amp;page=1&amp;limit=5
+
+200 OK
+{"page":1,"limit":5,"total":2,"data":[{"id":3,"name":"Desk","category":"furniture","price":120,"stock":8}, ...]}</pre><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Valid id</td><td>200 and correct record</td></tr><tr><td>Id that does not exist</td><td>404</td></tr><tr><td>Filter with matches</td><td>Only matching items</td></tr><tr><td>Filter with no matches</td><td>200 with empty list</td></tr><tr><td>page and limit at boundaries</td><td>Correct slice, no duplicates or gaps</td></tr><tr><td>limit 0 or 100000</td><td>400 or capped, never a crash</td></tr><tr><td>Sorting</td><td>Order is correct and stable</td></tr><tr><td>Another user's id</td><td>403 or 404, never their data</td></tr></table></div>
+</section>
+<section id="api-post" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="POST: create data">
+<p class="hi">POST do baar bhejoge to aksar do record banenge.</p><pre>POST /customers
+{"name":"Asha","email":"new@example.com"}
+
+201 Created
+Location: /customers/3
+{"id":3,"name":"Asha","email":"new@example.com","phone":null,"city":null}</pre><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>All required fields</td><td>201, new id, then GET returns it</td></tr><tr><td>Required field missing</td><td>400 naming the field</td></tr><tr><td>Wrong type or format</td><td>400 or 422</td></tr><tr><td>Too long or boundary values</td><td>Accepted or rejected as specified</td></tr><tr><td>Duplicate unique value</td><td>409</td></tr><tr><td>Extra unknown field such as "role":"admin"</td><td>Ignored or rejected, never applied</td></tr><tr><td>Same request twice</td><td>No unwanted duplicate (check payments carefully)</td></tr><tr><td>Invalid JSON</td><td>400, not 500</td></tr></table></div>
+</section>
+<section id="api-putpatch" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="PUT and PATCH: update data">
+<p class="hi">PUT = poora form dobara bharo. PATCH = sirf ek field badlo.</p><pre>Current: {"id":3,"name":"Asha","email":"a@example.com","city":"London"}
+
+PATCH /customers/3   {"city":"Leeds"}
+  -&gt; name and email stay, city = Leeds
+
+PUT /customers/3     {"name":"Asha","email":"a@example.com"}
+  -&gt; city was not sent, so city = null</pre><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Update one field with PATCH</td><td>Other fields unchanged</td></tr><tr><td>PUT without a required field</td><td>400</td></tr><tr><td>PUT same body twice</td><td>Same final data</td></tr><tr><td>Change id or created date in body</td><td>Ignored or rejected</td></tr><tr><td>Update to a value used by another record</td><td>409</td></tr><tr><td>Update a deleted or unknown record</td><td>404</td></tr><tr><td>Two users update together</td><td>Second is rejected or handled as designed (ETag, If-Match, 412)</td></tr></table></div><p class="tip">After every write, send a GET and check the data really changed. A 200 alone proves little.</p>
+</section>
+<section id="api-delete" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="DELETE, HEAD and OPTIONS">
+<p class="hi">DELETE ke baad GET karke confirm karo.</p><pre>DELETE /customers/3      -&gt; 204 No Content
+GET    /customers/3      -&gt; 404 Not Found
+DELETE /customers/3      -&gt; 404 Not Found
+
+HEAD    /customers/1     -&gt; 200, headers, no body
+OPTIONS /customers/1     -&gt; 204, Allow: GET, HEAD, PUT, PATCH, DELETE, OPTIONS</pre><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Delete existing item</td><td>204 or 200</td></tr><tr><td>Read after delete</td><td>404 (or marked deleted with soft delete)</td></tr><tr><td>Delete without permission</td><td>403</td></tr><tr><td>Delete a parent with children</td><td>Blocked or cascaded as specified</td></tr><tr><td>HEAD</td><td>Same status as GET, empty body</td></tr><tr><td>Method not supported</td><td>405 with Allow header</td></tr></table></div>
+</section>
+<section id="api-status" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="Status codes">
+<p class="hi">2 = ho gaya, 3 = kahin aur dekho, 4 = aapki galti, 5 = server ki galti.</p><div class="scroll"><table><tr><th>Code</th><th>Name</th><th>When</th></tr><tr><td>200</td><td>OK</td><td>Successful read or update</td></tr><tr><td>201</td><td>Created</td><td>New resource made</td></tr><tr><td>202</td><td>Accepted</td><td>Work will finish later</td></tr><tr><td>204</td><td>No Content</td><td>Success, nothing to return</td></tr><tr><td>301</td><td>Moved Permanently</td><td>New address</td></tr><tr><td>304</td><td>Not Modified</td><td>Use your cached copy</td></tr><tr><td>400</td><td>Bad Request</td><td>Malformed or invalid input</td></tr><tr><td>401</td><td>Unauthorized</td><td>Not authenticated</td></tr><tr><td>403</td><td>Forbidden</td><td>Authenticated but not allowed</td></tr><tr><td>404</td><td>Not Found</td><td>No such resource</td></tr><tr><td>405</td><td>Method Not Allowed</td><td>Wrong method for this URL</td></tr><tr><td>409</td><td>Conflict</td><td>Duplicate or clashing state</td></tr><tr><td>412</td><td>Precondition Failed</td><td>Record changed since you read it</td></tr><tr><td>415</td><td>Unsupported Media Type</td><td>Wrong Content-Type</td></tr><tr><td>422</td><td>Unprocessable Content</td><td>Valid format but breaks a business rule</td></tr><tr><td>429</td><td>Too Many Requests</td><td>Rate limit hit</td></tr><tr><td>500</td><td>Internal Server Error</td><td>Unhandled server problem</td></tr><tr><td>502</td><td>Bad Gateway</td><td>Upstream gave a bad answer</td></tr><tr><td>503</td><td>Service Unavailable</td><td>Down or overloaded</td></tr><tr><td>504</td><td>Gateway Timeout</td><td>Upstream too slow</td></tr></table></div><div class="ex"><b>Defect examples:</b> 200 with {"error":"failed"} in the body. 500 for a missing field. 404 where 401 is documented.</div><p class="tip">The API specification decides the exact code. Test against it, and raise unclear cases early.</p>
+</section>
+<section id="mq-33" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="Module quiz: HTTP methods and status codes">
+<p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">GET=Method that reads data
+POST=Method that creates a resource or runs an action
+PUT=Method that replaces the whole resource
+PATCH=Method that changes only part of a resource
+DELETE=Method that removes a resource
+HEAD=Method that returns headers without a body
+OPTIONS=Method that asks what is allowed
+Safe method=Request that does not change data
+Idempotent=Repeating gives the same server state as doing it once
+CRUD=Create, read, update and delete
+200=OK for a successful request
+201=A new resource was created
+202=Accepted and will be processed later
+204=Success with no content to return
+301=Moved permanently to a new address
+304=Not modified so use the cached copy
+400=Request is malformed or invalid
+401=Caller is not authenticated
+403=Caller is known but not allowed
+404=Resource does not exist
+405=Method is not allowed for this URL
+409=Conflict such as a duplicate value
+412=A precondition such as If-Match failed
+415=Body format is not supported
+422=Format is fine but a business rule fails
+429=Too many requests in a period
+500=Unhandled error inside the server
+502=Gateway got a bad answer from upstream
+503=Service is temporarily unavailable
+504=Gateway timed out waiting for upstream
+2xx class=Success responses
+4xx class=Errors caused by the request
+5xx class=Errors caused on the server side</template><div class="mq"></div>
+</section>
+<section id="api-auth" data-phase="api" data-part="API 3: Authentication and security" data-title="Authentication and authorisation">
+<p class="hi">Authentication = aap kaun ho. Authorisation = aap kya kar sakte ho.</p><div class="scroll"><table><tr><th>Method</th><th>How it is sent</th><th>Notes</th></tr><tr><td>API key</td><td>Header or query</td><td>Identifies an app; keep it out of URLs where possible</td></tr><tr><td>Basic</td><td>Authorization: Basic base64(user:password)</td><td>Encoding, not encryption; HTTPS only</td></tr><tr><td>Bearer token</td><td>Authorization: Bearer &lt;token&gt;</td><td>Whoever holds it can use it</td></tr><tr><td>JWT</td><td>A signed token: header.payload.signature</td><td>Payload is readable, so no secrets inside</td></tr><tr><td>OAuth 2.0</td><td>Get an access token from an authorisation server</td><td>Scopes limit what it can do</td></tr><tr><td>Session cookie</td><td>Cookie header</td><td>Common in web apps</td></tr></table></div><h2>OAuth 2.0 flows you will meet</h2><div class="scroll"><table><tr><th>Flow</th><th>Used for</th></tr><tr><td>Authorization code with PKCE</td><td>A user signs in through a browser</td></tr><tr><td>Client credentials</td><td>System to system, no user</td></tr><tr><td>Refresh token</td><td>New access token without signing in again</td></tr></table></div><ol class="flow"><li><b>Client asks for a token</b>With credentials or a code.</li><li><b>Server checks</b>Returns access token and expiry.</li><li><b>Client calls API</b>Authorization: Bearer token.</li><li><b>API checks token and permissions</b></li><li><b>Token expires</b>Refresh or sign in again.</li></ol>
+</section>
+<section id="api-authtests" data-phase="api" data-part="API 3: Authentication and security" data-title="Authentication test cases">
+<p class="hi">Har protected endpoint ko bina token ke bhi chalao.</p><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>No token</td><td>401</td></tr><tr><td>Wrong or altered token</td><td>401</td></tr><tr><td>Expired token</td><td>401</td></tr><tr><td>Token after logout or revoke</td><td>401</td></tr><tr><td>Read only role tries to delete</td><td>403</td></tr><tr><td>User A reads user B's record by changing the id</td><td>403 or 404</td></tr><tr><td>Normal user calls an admin endpoint</td><td>403</td></tr><tr><td>Token with smaller scope</td><td>403</td></tr><tr><td>HTTP instead of HTTPS</td><td>Refused or redirected</td></tr><tr><td>Many wrong passwords</td><td>Lock or 429</td></tr></table></div>
+</section>
+<section id="api-security" data-phase="api" data-part="API 3: Authentication and security" data-title="Security basics for API testers">
+<p class="hi">Screen par button chhupana security nahi hai.</p><div class="scroll"><table><tr><th>Risk (from OWASP API Security Top 10)</th><th>Simple test</th></tr><tr><td>Broken object level authorisation</td><td>Change the id to someone else's</td></tr><tr><td>Broken authentication</td><td>Weak, reused or expired tokens</td></tr><tr><td>Broken object property level authorisation</td><td>Send extra fields such as isAdmin; look for secret fields in responses</td></tr><tr><td>Unrestricted resource consumption</td><td>Huge limit, large body, rapid calls</td></tr><tr><td>Broken function level authorisation</td><td>Call admin methods as a normal user</td></tr><tr><td>Server side request forgery</td><td>Where the API fetches a URL you give</td></tr><tr><td>Security misconfiguration</td><td>Stack traces, debug endpoints, open CORS</td></tr><tr><td>Improper inventory</td><td>Old versions such as /v1 still open</td></tr></table></div><p class="tip">Only security test systems you have written permission to test. Specialist testing is a separate skill.</p><p><a href="https://owasp.org/API-Security/" target="_blank" rel="noopener">OWASP API Security project</a></p>
+</section>
+<section id="mq-34" data-phase="api" data-part="API 3: Authentication and security" data-title="Module quiz: Authentication and security">
+<p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Authentication=Proving who you are
+Authorisation=Deciding what you may do
+API key=Secret string that identifies a calling application
+Basic authentication=User and password encoded with base64
+Base64=Reversible encoding that gives no secrecy
+Bearer token=Token usable by whoever holds it
+JWT=Signed token with header, payload and signature
+JWT signature=Part that shows the token was not altered
+OAuth 2.0=Framework for granting limited access with tokens
+Access token=Short lived credential used to call an API
+Refresh token=Credential used to get a new access token
+Scope=Limit on what a token can do
+PKCE=Extra protection for the authorisation code flow
+Client credentials=OAuth flow for system to system calls
+Authorization code=OAuth flow where a user signs in through a browser
+Session cookie=Browser stored identifier of a signed in session
+Token expiry=Time after which a token stops working
+Revocation=Cancelling a token before it expires
+Role=Named set of permissions
+Object level authorisation=Checking the caller may access that particular record
+Function level authorisation=Checking the caller may use that operation
+Mass assignment=Extra fields in a request changing protected data
+Excessive data exposure=Response returning fields the caller should not see
+Rate limiting=Restricting how many calls a caller can make
+Injection=Input that is run as a command or query
+CORS=Browser rule on which origins may read responses
+SSRF=Making the server fetch an address chosen by the attacker
+Stack trace leak=Error that reveals internal code details
+HTTPS only=Rule that credentials travel encrypted
+Least privilege=Giving only the access that is needed
+Account lockout=Blocking after repeated wrong passwords
+OWASP API Top 10=Well known list of API security risks
+Secret storage=Keeping keys in a vault or pipeline secrets</template><div class="mq"></div>
+</section>
+<section id="api-process" data-phase="api" data-part="API 4: Test design and validation" data-title="How to test an API: step by step">
+<p class="hi">Document padho, phir happy path, phir todne ki koshish.</p><ol class="flow"><li><b>Read the specification</b>OpenAPI or Swagger, fields, rules, codes.</li><li><b>Ask questions</b>Required fields, limits, roles, errors.</li><li><b>Set up environment and data</b>Base URL, users, tokens.</li><li><b>Smoke</b>Is it up, can you log in.</li><li><b>Positive cases</b></li><li><b>Negative and boundary cases</b></li><li><b>Security and roles</b></li><li><b>Check the data</b>GET or database query.</li><li><b>Automate the regression set</b></li><li><b>Report</b>Evidence: request and response.</li></ol>
+</section>
+<section id="api-validate" data-phase="api" data-part="API 4: Test design and validation" data-title="What to validate in a response">
+<p class="hi">Sirf status code dekhna kaafi nahi.</p><div class="scroll"><table><tr><th>Layer</th><th>Check</th></tr><tr><td>Status code</td><td>Matches the specification</td></tr><tr><td>Headers</td><td>Content type, location, caching</td></tr><tr><td>Body values</td><td>Correct data and calculations</td></tr><tr><td>Schema</td><td>Field names, types, required fields</td></tr><tr><td>Errors</td><td>Clear message, stable error code, no internals</td></tr><tr><td>Side effects</td><td>Database, events, emails</td></tr><tr><td>Time</td><td>Within the agreed limit</td></tr></table></div><h2>Schema check</h2><pre>{
+  "type": "object",
+  "required": ["id", "name", "email"],
+  "properties": {
+    "id":    { "type": "integer" },
+    "name":  { "type": "string" },
+    "email": { "type": "string", "format": "email" }
+  }
+}</pre><div class="def"><b>Contract testing</b> checks that provider and consumer still agree on requests and responses, so one team's change does not break another. Pact is a common tool.</div>
+</section>
+<section id="api-design" data-phase="api" data-part="API 4: Test design and validation" data-title="Designing API test cases">
+<p class="hi">Wahi design techniques yahan bhi lagti hain.</p><div class="scroll"><table><tr><th>Technique</th><th>API example (quantity 1 to 10)</th></tr><tr><td>Equivalence partitioning</td><td>5 valid; 0 and 11 invalid</td></tr><tr><td>Boundary values</td><td>0, 1, 2, 9, 10, 11</td></tr><tr><td>Type errors</td><td>"five", 2.5, true, null, missing</td></tr><tr><td>Decision table</td><td>Role x order status x action</td></tr><tr><td>State transition</td><td>created, paid, shipped, cancelled</td></tr><tr><td>Pairwise</td><td>Many optional filters together</td></tr></table></div><div class="scroll"><table><tr><th>ID</th><th>Scenario</th><th>Request</th><th>Expected</th></tr><tr><td>API-01</td><td>Valid order</td><td>POST /orders productId 2 qty 2</td><td>201, total 30, stock reduced by 2</td></tr><tr><td>API-02</td><td>Out of stock</td><td>productId 4 qty 1</td><td>422 out_of_stock</td></tr><tr><td>API-03</td><td>Zero quantity</td><td>productId 1 qty 0</td><td>400</td></tr><tr><td>API-04</td><td>No token</td><td>Valid body</td><td>401</td></tr><tr><td>API-05</td><td>Wrong type</td><td>quantity "2"</td><td>400</td></tr></table></div>
+</section>
+<section id="api-integration" data-phase="api" data-part="API 4: Test design and validation" data-title="Integration, asynchronous calls and reliability">
+<p class="hi">Jab do systems jude hon, to beech ki galtiyan test karo.</p><div class="scroll"><table><tr><th>Situation</th><th>Check</th></tr><tr><td>Dependency is down</td><td>Sensible error, no half saved data</td></tr><tr><td>Slow response</td><td>Timeout and message</td></tr><tr><td>Retry</td><td>No duplicate (idempotency key)</td></tr><tr><td>Async job (202)</td><td>Poll status until done or timeout</td></tr><tr><td>Webhook</td><td>Signature, retry, duplicate and out of order events</td></tr><tr><td>Rate limit</td><td>429 and Retry-After</td></tr><tr><td>Versioning</td><td>Old clients still work</td></tr><tr><td>Pagination while data changes</td><td>No missing or repeated rows</td></tr></table></div><div class="ex"><b>Mock or stub:</b> a fake version of a dependency that returns agreed answers, used when the real system is not ready or costs money.</div>
+</section>
+<section id="api-defect" data-phase="api" data-part="API 4: Test design and validation" data-title="Reporting an API defect">
+<p class="hi">Request aur response saath lagao.</p><pre>Title: POST /orders accepts quantity 0 and creates an order
+Environment: local practice API
+Request:  POST /orders   {"productId":1,"quantity":0}
+          Authorization: Bearer &lt;masked&gt;
+Expected: 400 validation_failed
+Actual:   201, order 1002 created with total 0
+Impact:   empty orders in reports and fulfilment
+Evidence: request, response, time, correlation id</pre><p class="tip">Mask tokens, passwords and personal data before attaching logs.</p>
+</section>
+<section id="api-salesforce" data-phase="api" data-part="API 4: Test design and validation" data-title="Salesforce REST API">
+<p class="hi">Salesforce QA ke liye sabse kaam ki cheez.</p><div class="scroll"><table><tr><th>Action</th><th>Method and path</th><th>Success</th></tr><tr><td>List API versions</td><td>GET /services/data/</td><td>200</td></tr><tr><td>Create record</td><td>POST /services/data/vXX.0/sobjects/Account/</td><td>201</td></tr><tr><td>Read record</td><td>GET .../sobjects/Account/{id}</td><td>200</td></tr><tr><td>Update fields</td><td>PATCH .../sobjects/Account/{id}</td><td>204</td></tr><tr><td>Delete</td><td>DELETE .../sobjects/Account/{id}</td><td>204</td></tr><tr><td>Upsert by external id</td><td>PATCH .../sobjects/Account/Ext_Id__c/{value}</td><td>201 created, 200 updated</td></tr><tr><td>SOQL query</td><td>GET .../query?q=SELECT+Id,Name+FROM+Account</td><td>200</td></tr></table></div><ul><li>Get an OAuth access token through a connected or external client app, then send it as a Bearer token</li><li>Use the instance URL returned with the token</li><li>Test as different profiles: object, field and record access must be respected</li><li>Check validation rules, flows and triggers fire for API changes too</li><li>Watch API limits; use Composite or Bulk API for volume</li></ul><p class="tip">Replace vXX.0 with a version from the first call. Use a sandbox, never production.</p><p><a href="https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/" target="_blank" rel="noopener">Salesforce REST API Developer Guide</a></p>
+</section>
+<section id="mq-35" data-phase="api" data-part="API 4: Test design and validation" data-title="Module quiz: Test design and validation">
+<p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Positive test=Valid input that should succeed
+Negative test=Invalid input that should be rejected cleanly
+Boundary value test=Values at and next to the limits
+Equivalence partition=Group of inputs handled the same way
+Decision table=Combinations of conditions and their outcomes
+State transition test=Checks allowed moves between statuses
+Pairwise testing=Covers every pair of option values
+Schema validation=Checking field names, types and required fields
+Contract testing=Checking provider and consumer still agree
+Pact=Common contract testing tool
+Smoke test=Quick check that the API is up and usable
+Regression suite=Tests rerun to catch broken behaviour
+Integration test=Checks that connected systems work together
+End to end test=Checks a whole business flow across systems
+Mock=Fake dependency that returns agreed answers
+Side effect=Change caused elsewhere such as a database or email
+Response time=How long the answer takes
+Idempotency key=Value that stops a retry creating a duplicate
+Polling=Asking repeatedly until a job is finished
+Timeout=Maximum wait before giving up
+Pagination=Returning a large list in pages
+Versioning=Running old and new contracts side by side
+Backward compatibility=Old clients still work after a change
+Breaking change=Change that stops existing clients working
+ETag=Identifier of a record version
+Test data setup=Creating the records a test needs
+Teardown=Cleaning up after a test
+Correlation id=Identifier used to trace one request in logs
+Error code=Stable machine readable reason in an error
+SOQL=Salesforce query language
+Upsert=Create or update using an external id
+Sandbox=Non production copy used for testing
+Data verification=Reading back or querying to prove a write worked</template><div class="mq"></div>
+</section>
+<section id="api-pm-intro" data-phase="api" data-part="API 5: Postman" data-title="Postman: what it is and setup">
+<p class="hi">Postman API bhejne, check karne aur automate karne ka popular tool hai.</p><ol class="flow"><li><b>Download the desktop app</b>From postman.com; sign in.</li><li><b>Create a workspace</b></li><li><b>Create a collection</b>A folder of requests.</li><li><b>Add a request</b>Method, URL, Send.</li><li><b>Read the response</b>Status, time, size, body.</li><li><b>Save</b></li></ol><div class="scroll"><table><tr><th>Part of the screen</th><th>Use</th></tr><tr><td>Collections</td><td>Saved requests and folders</td></tr><tr><td>Environments</td><td>Values for dev, test, UAT</td></tr><tr><td>Params tab</td><td>Query and path values</td></tr><tr><td>Authorization tab</td><td>Token, basic, OAuth</td></tr><tr><td>Headers tab</td><td>Extra headers</td></tr><tr><td>Body tab</td><td>raw JSON, form-data, x-www-form-urlencoded</td></tr><tr><td>Scripts tab</td><td>Pre-request and Post-response code</td></tr><tr><td>Console</td><td>Shows what was really sent</td></tr></table></div><div class="scroll"><table><tr><th>Plan point (checked Dec 2026)</th><th>Detail</th></tr><tr><td>Plans</td><td>Free, Solo, Team, Enterprise</td></tr><tr><td>Free plan</td><td>One user; no team collaboration</td></tr><tr><td>Limits</td><td>Some features such as monitoring and AI credits are capped</td></tr></table></div><p class="tip">Plans and limits change. Check the pricing page, and follow your company's rule on which data may be synced to a cloud tool.</p><p><a href="https://www.postman.com/pricing/" target="_blank" rel="noopener">Postman pricing</a> · <a href="https://learning.postman.com/" target="_blank" rel="noopener">Postman Learning Center</a></p>
+</section>
+<section id="api-pm-first" data-phase="api" data-part="API 5: Postman" data-title="Your first requests: GET, POST, PUT, PATCH, DELETE">
+<p class="hi">Pehle practice server chalao (Practice module), phir ye requests banao.</p><div class="scroll"><table><tr><th>Step</th><th>What to enter</th></tr><tr><td>1 GET</td><td>GET http://localhost:3000/products then Send: expect 200</td></tr><tr><td>2 Login</td><td>POST /auth/token, Body, raw, JSON: {"email":"qa@test.com","password":"Pass@123"}</td></tr><tr><td>3 Token</td><td>Copy access_token; Authorization tab, Bearer Token, paste</td></tr><tr><td>4 POST</td><td>POST /customers {"name":"Asha","email":"me@example.com"}: expect 201</td></tr><tr><td>5 PATCH</td><td>PATCH /customers/3 {"city":"Leeds"}: expect 200</td></tr><tr><td>6 PUT</td><td>PUT /customers/3 {"name":"Asha","email":"me@example.com"}: city becomes null</td></tr><tr><td>7 DELETE</td><td>DELETE /customers/3: expect 204</td></tr><tr><td>8 Check</td><td>GET /customers/3: expect 404</td></tr></table></div><p class="tip">localhost needs the desktop app (or the Postman desktop agent with the web version).</p>
+</section>
+<section id="api-pm-vars" data-phase="api" data-part="API 5: Postman" data-title="Variables and environments">
+<p class="hi">URL aur token ko hard code mat karo.</p><pre>URL:    {{baseUrl}}/customers/{{customerId}}
+Token:  Bearer {{token}}
+Body:   {"name":"Asha","email":"{{email}}"}</pre><div class="scroll"><table><tr><th>Scope (narrowest wins)</th><th>Lives in</th></tr><tr><td>Local</td><td>One run of a request</td></tr><tr><td>Data</td><td>A CSV or JSON file in a run</td></tr><tr><td>Environment</td><td>The selected environment</td></tr><tr><td>Collection</td><td>The collection</td></tr><tr><td>Global</td><td>The whole workspace</td></tr></table></div><pre>pm.environment.set("token", pm.response.json().access_token);
+const id = pm.environment.get("customerId");
+pm.environment.unset("customerId");
+
+// built-in dynamic values, usable in a body
+{{$guid}}   {{$timestamp}}   {{$randomEmail}}   {{$randomInt}}</pre><p class="tip">Keep secrets out of shared values and exported files.</p>
+</section>
+<section id="api-pm-scripts" data-phase="api" data-part="API 5: Postman" data-title="Scripts: assertions and request chaining">
+<p class="hi">Post-response script response aane ke baad chalta hai; yahi aapka test hai.</p><pre>// Scripts &gt; Post-response
+const json = pm.response.json();
+
+pm.test("Status is 201", () =&gt; pm.response.to.have.status(201));
+pm.test("Fast enough", () =&gt; pm.expect(pm.response.responseTime).to.be.below(1000));
+pm.test("Has a numeric id", () =&gt; pm.expect(json.id).to.be.a("number"));
+pm.test("JSON response", () =&gt;
+  pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+
+// chaining: the next request uses {{customerId}}
+pm.environment.set("customerId", json.id);</pre><pre>// Scripts &gt; Pre-request
+pm.environment.set("email", "user" + Date.now() + "@example.com");</pre><pre>// schema check
+const schema = { type: "object", required: ["id","name","email"],
+  properties: { id: {type: "integer"}, name: {type: "string"}, email: {type: "string"} } };
+pm.test("Matches schema", () =&gt; pm.response.to.have.jsonSchema(schema));</pre><p class="tip">Scripts can sit on a collection or folder too. They run in the order collection, folder, request.</p>
+</section>
+<section id="api-pm-runner" data-phase="api" data-part="API 5: Postman" data-title="Collection Runner and data driven testing">
+<p class="hi">Ek baar likho, kai data ke saath chalao.</p><ol class="flow"><li><b>Order requests</b>Setup, tests, clean up.</li><li><b>Open the collection and Run</b></li><li><b>Choose environment and iterations</b></li><li><b>Add a data file</b>CSV or JSON.</li><li><b>Run and review</b>Passed, failed, response times.</li></ol><pre>customers.csv
+name,email,expected
+Asha,asha1@example.com,201
+,blank@example.com,400
+Ben,not-an-email,400</pre><pre>// body
+{"name":"{{name}}","email":"{{email}}"}
+
+// post-response
+const expected = Number(pm.iterationData.get("expected"));
+pm.test("Expected status " + expected, () =&gt; pm.response.to.have.status(expected));</pre>
+</section>
+<section id="api-pm-cli" data-phase="api" data-part="API 5: Postman" data-title="Command line and CI: Postman CLI and Newman">
+<p class="hi">Pipeline mein Postman screen nahi hoti, command se chalate hain.</p><pre># Postman CLI
+postman login --with-api-key $POSTMAN_API_KEY
+postman collection run api-collection.json -e api-environment.json
+
+# Newman (older open source runner)
+npm install -g newman
+newman run api-collection.json -e api-environment.json -n 2 --bail
+newman run api-collection.json -e api-environment.json -d customers.csv</pre><div class="scroll"><table><tr><th></th><th>Postman CLI</th><th>Newman</th></tr><tr><td>Made by</td><td>Postman, recommended now</td><td>Postman, open source</td></tr><tr><td>New collection format (v3)</td><td>Yes</td><td>No, v2.1 JSON</td></tr><tr><td>Upload results to Postman</td><td>Yes</td><td>No</td></tr></table></div><ul><li>A failing test gives a non-zero exit code, so the pipeline fails</li><li>Store API keys and passwords as pipeline secrets</li><li>Check the current command reference for exact options</li></ul><p><a href="https://learning.postman.com/docs/postman-cli/postman-cli-run-collection" target="_blank" rel="noopener">Run collections with the Postman CLI</a></p>
+</section>
+<section id="api-pm-more" data-phase="api" data-part="API 5: Postman" data-title="Mocks, documentation, monitors and other tools">
+<p class="hi">Backend ready nahi? Mock se testing shuru karo.</p><div class="scroll"><table><tr><th>Feature</th><th>Use</th></tr><tr><td>Mock server</td><td>Returns saved examples before the real API exists</td></tr><tr><td>Import OpenAPI or cURL</td><td>Creates requests for you</td></tr><tr><td>Documentation</td><td>Readable docs from a collection</td></tr><tr><td>Monitor</td><td>Runs a collection on a schedule</td></tr><tr><td>Cookies and Console</td><td>Debug sessions and real traffic</td></tr><tr><td>Code snippet</td><td>Turns a request into cURL or other languages</td></tr></table></div><h2>Other API tools</h2><div class="scroll"><table><tr><th>Tool</th><th>Good for</th></tr><tr><td>cURL</td><td>Quick command line calls</td></tr><tr><td>Bruno, Insomnia</td><td>Alternative clients</td></tr><tr><td>SoapUI, ReadyAPI</td><td>SOAP and REST</td></tr><tr><td>REST Assured</td><td>Java automation</td></tr><tr><td>Playwright request</td><td>API and UI in one test</td></tr><tr><td>JMeter, k6</td><td>API performance</td></tr><tr><td>Swagger UI</td><td>Try an API from its specification</td></tr></table></div>
+</section>
+<section id="mq-36" data-phase="api" data-part="API 5: Postman" data-title="Module quiz: Postman">
+<p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Postman=Tool to build, send, test and automate API requests
+Workspace=Area that holds your collections and environments
+Collection=Saved group of requests
+Folder=Grouping inside a collection
+Environment=Named set of values such as for test or UAT
+Variable syntax=Name written inside double curly braces
+Global variable=Value visible across the workspace
+Collection variable=Value visible within one collection
+Data variable=Value taken from a file during a run
+Local variable=Value that lasts for one request run
+Pre-request script=Code that runs before the request is sent
+Post-response script=Code that runs after the response arrives
+pm.test=Defines a named test
+pm.expect=Writes an assertion
+pm.response.json=Reads the body as an object
+pm.environment.set=Saves a value in the environment
+pm.environment.get=Reads a value from the environment
+pm.iterationData.get=Reads a value from the current data row
+pm.response.responseTime=Time taken for the response
+jsonSchema assertion=Checks the body against a schema
+Request chaining=Using a value from one response in the next request
+Collection Runner=Runs many requests in order
+Iteration=One pass through the run
+CSV data file=Rows of input values for a run
+Postman CLI=Current command line tool from Postman
+Newman=Open source command line collection runner
+Mock server=Returns saved examples instead of the real API
+Monitor=Runs a collection on a schedule
+Postman Console=Log showing what was really sent and received
+Authorization tab=Place to choose the authentication type
+Body raw JSON=Option for typing a JSON payload
+Desktop agent=Lets the web version reach local addresses
+Exit code=Result number that fails a pipeline when not zero</template><div class="mq"></div>
+</section>
+<section id="api-lab-setup" data-phase="api" data-part="API 6: Practice and interview" data-title="Practice API: setup">
+<p class="hi">Aapka apna API, laptop par, bina internet account ke.</p><ol class="flow"><li><b>Install Node.js</b>From nodejs.org, on a laptop.</li><li><b>Download the files</b>api-server.js, api-collection.json, api-environment.json.</li><li><b>Open a terminal in that folder</b></li><li><b>Run: node api-server.js</b></li><li><b>Open http://localhost:3000/health</b>You should see status ok.</li></ol><p><a href="https://github.com/ss2381991-droid/Test_Strategy-" target="_blank" rel="noopener">Download the files from the GitHub repository</a></p><div class="scroll"><table><tr><th>User</th><th>Password</th><th>Role</th></tr><tr><td>qa@test.com</td><td>Pass@123</td><td>admin: read and write</td></tr><tr><td>viewer@test.com</td><td>Pass@123</td><td>viewer: read only</td></tr></table></div><div class="scroll"><table><tr><th>Endpoint</th><th>Methods</th><th>Token</th></tr><tr><td>/health, /products, /products/{id}</td><td>GET, HEAD, OPTIONS</td><td>No</td></tr><tr><td>/auth/token, /reset</td><td>POST</td><td>No</td></tr><tr><td>/customers</td><td>GET, POST</td><td>Yes</td></tr><tr><td>/customers/{id}</td><td>GET, PUT, PATCH, DELETE</td><td>Yes</td></tr><tr><td>/orders, /orders/{id}</td><td>POST, GET</td><td>Yes</td></tr></table></div><p class="tip">POST /reset puts the sample data back. In Postman use Import and choose both JSON files, then pick the "QA Practice local" environment.</p>
+</section>
+<section id="api-lab-curl" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 1: the same calls with cURL">
+<p class="hi">Terminal se API chalana seekho.</p><pre>curl -i http://localhost:3000/products/1
+
+curl -X POST http://localhost:3000/auth/token \
+  -H "Content-Type: application/json" \
+  -d '{"email":"qa@test.com","password":"Pass@123"}'
+
+curl -i -X POST http://localhost:3000/customers \
+  -H "Content-Type: application/json" -H "Authorization: Bearer admin-token-123" \
+  -d '{"name":"Asha","email":"curl@example.com"}'
+
+curl -i -X DELETE http://localhost:3000/customers/3 \
+  -H "Authorization: Bearer admin-token-123"</pre><p class="tip">These are written for macOS, Linux or Git Bash. Windows PowerShell quotes differently.</p>
+</section>
+<section id="api-lab-pm" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 2: build and run a collection">
+<p class="hi">Khud banao, phir sample se compare karo.</p><ol class="flow"><li><b>Create environment</b>baseUrl = http://localhost:3000.</li><li><b>Login request</b>Save token with a script.</li><li><b>CRUD requests</b>POST, GET, PATCH, PUT, DELETE, GET.</li><li><b>Add at least two tests each</b></li><li><b>Negative folder</b>401, 403, 400, 409, 415, 405, 422.</li><li><b>Run the collection</b>All green.</li><li><b>Compare with api-collection.json</b>23 requests.</li></ol>
+</section>
+<section id="api-lab-bugs" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 3: find the planted bugs">
+<p class="hi">Server mein jaan boojh kar 2 bugs hain. Dhoondo.</p><ul><li>Hint 1: test the boundaries of order quantity</li><li>Hint 2: compare what POST and PATCH do with a duplicate value</li></ul><details><summary>Show answers</summary><ul><li>POST /orders accepts quantity 0 and creates an order with total 0 (expected 400)</li><li>PATCH /customers/{id} allows an email that another customer already uses (expected 409)</li></ul></details>
+</section>
+<section id="api-lab-pw" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 4: API test with Playwright">
+<p class="hi">Wahi test code mein.</p><pre>// Run the server first (node api-server.js), then: npx playwright test api.spec.ts
+import { test, expect } from '@playwright/test';
+const BASE = 'http://localhost:3000';
+
+test('customer create, update, delete', async ({ request }) =&gt; {
+  const login = await request.post(`${BASE}/auth/token`, { data: { email: 'qa@test.com', password: 'Pass@123' } });
+  expect(login.status()).toBe(200);
+  const headers = { Authorization: `Bearer ${(await login.json()).access_token}` };
+
+  const email = `pw${Date.now()}@example.com`;
+  const created = await request.post(`${BASE}/customers`, { headers, data: { name: 'PW User', email } });
+  expect(created.status()).toBe(201);
+  const { id } = await created.json();
+
+  const patched = await request.patch(`${BASE}/customers/${id}`, { headers, data: { city: 'Leeds' } });
+  expect(await patched.json()).toMatchObject({ name: 'PW User', city: 'Leeds' });
+
+  expect((await request.delete(`${BASE}/customers/${id}`, { headers })).status()).toBe(204);
+  expect((await request.get(`${BASE}/customers/${id}`, { headers })).status()).toBe(404);
+});
+
+test('request without token is rejected', async ({ request }) =&gt; {
+  expect((await request.get(`${BASE}/customers`)).status()).toBe(401);
+});</pre><pre>npm init playwright@latest
+# copy api.spec.ts into the tests folder, start the server, then
+npx playwright test api.spec.ts</pre>
+</section>
+<section id="api-walk" data-phase="api" data-part="API 6: Practice and interview" data-title="Walkthrough: test a new "create order" API">
+<p class="hi">Story se sign off tak.</p><ol class="flow"><li><b>Story</b>As a customer I can order a product that is in stock.</li><li><b>Questions</b>Minimum and maximum quantity, who can order, error codes.</li><li><b>Scenarios</b>Valid, zero, negative, over stock, unknown product, no token, viewer.</li><li><b>Data</b>Product with stock 0, 1 and many.</li><li><b>Execute</b>Save requests and responses.</li><li><b>Verify</b>Order exists, total correct, stock reduced.</li><li><b>Defects</b>Report with request and response.</li><li><b>Regression</b>Add to the collection and pipeline.</li></ol><h2>API test checklist</h2><ul><li>Every documented method and status code</li><li>Required, optional, extra and wrong type fields</li><li>Boundaries and empty values</li><li>No token, wrong role, another user's data</li><li>Duplicate requests and retries</li><li>Pagination, filter, sort</li><li>Error messages without internal details</li><li>Response time</li><li>Data verified after writes</li></ul>
+</section>
+<section id="iv-api" data-phase="api" data-part="API 6: Practice and interview" data-title="API testing interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is API testing?</summary><p>Checking an API's responses, data, rules, security and performance without the UI.</p></details><details><summary>REST vs SOAP?</summary><p>REST is a style that usually uses JSON over HTTP; SOAP is a strict XML protocol with a WSDL.</p></details><details><summary>PUT vs PATCH?</summary><p>PUT replaces the whole resource; PATCH changes only the fields sent.</p></details><details><summary>POST vs PUT?</summary><p>POST usually creates and is not idempotent; PUT replaces at a known address and is idempotent.</p></details><details><summary>401 vs 403?</summary><p>401 means not authenticated; 403 means authenticated but not allowed.</p></details><details><summary>400 vs 422?</summary><p>400 is a malformed or invalid request; 422 is well formed but breaks a rule. Follow the specification.</p></details><details><summary>What is idempotency and why test it?</summary><p>Repeats leave the same state; it matters for retries and payments.</p></details><details><summary>What do you validate in a response?</summary><p>Status, headers, values, schema, errors, side effects and time.</p></details><details><summary>How do you test without documentation?</summary><p>Ask developers, inspect the browser network tab, explore carefully and write down what you learn.</p></details><details><summary>How do you pass a token between requests in Postman?</summary><p>Save it in an environment variable from a post-response script and use it in the Authorization header.</p></details><details><summary>What is contract testing?</summary><p>Verifying provider and consumer agree on the interface.</p></details><details><summary>How do you test an asynchronous API?</summary><p>Check the 202, then poll or receive the callback, with a timeout and failure cases.</p></details><details><summary>How would you test pagination?</summary><p>First, last, out of range pages, limits, totals, no duplicates or gaps.</p></details><details><summary>How do you run Postman tests in CI?</summary><p>Postman CLI or Newman with an environment file and secrets from the pipeline.</p></details><details><summary>A request returns 200 but data is not saved. What do you do?</summary><p>Read it back, check logs and database, and report with request and response.</p></details><details><summary>What is the difference between a path and a query parameter?</summary><p>Path identifies a resource; query filters, sorts or pages it.</p></details>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Sample dekho, apni details bharo, PDF download karo.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -2999,7 +3410,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['manual','auto','perf','mobile','db','a11y','resume'];
+const PH=['manual','auto','api','perf','mobile','db','a11y','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -3037,7 +3448,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({api:'API',manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -3128,7 +3539,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start'};
+const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};

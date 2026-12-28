@@ -1,0 +1,661 @@
+{
+ "info": {
+  "name": "QA Practice API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "1 Setup",
+   "item": [
+    {
+     "name": "Reset data",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/reset"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Health",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/health"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Service is ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login as admin",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/token",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"qa@test.com\", \"password\": \"Pass@123\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "const json = pm.response.json();",
+         "pm.test(\"Token returned\", () => pm.expect(json.access_token).to.be.a(\"string\"));",
+         "pm.environment.set(\"token\", json.access_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login as viewer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/token",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"viewer@test.com\", \"password\": \"Pass@123\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "pm.environment.set(\"viewerToken\", pm.response.json().access_token);"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 CRUD happy path",
+   "item": [
+    {
+     "name": "GET products",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/products?category=furniture&limit=5"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "const json = pm.response.json();",
+         "pm.test(\"Only furniture\", () => json.data.forEach(p => pm.expect(p.category).to.eql(\"furniture\")));",
+         "pm.test(\"Fast enough\", () => pm.expect(pm.response.responseTime).to.be.below(1000));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "POST customer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Test User\", \"email\": \"{{email}}\", \"city\": \"London\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.environment.set(\"email\", \"user\" + Date.now() + \"@example.com\");"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+         "const json = pm.response.json();",
+         "pm.test(\"Id created\", () => pm.expect(json.id).to.be.a(\"number\"));",
+         "pm.test(\"Location header\", () => pm.response.to.have.header(\"Location\"));",
+         "pm.environment.set(\"customerId\", json.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "GET customer",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Same record\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.environment.get(\"customerId\"))));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "PATCH city",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"city\": \"Leeds\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "const json = pm.response.json();",
+         "pm.test(\"City changed\", () => pm.expect(json.city).to.eql(\"Leeds\"));",
+         "pm.test(\"Name kept\", () => pm.expect(json.name).to.eql(\"Test User\"));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "PUT replace",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"New Name\", \"email\": \"{{email}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+         "const json = pm.response.json();",
+         "pm.test(\"Omitted city is cleared\", () => pm.expect(json.city).to.eql(null));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "HEAD customer",
+     "request": {
+      "method": "HEAD",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "OPTIONS customer",
+     "request": {
+      "method": "OPTIONS",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));",
+         "pm.test(\"Allow lists DELETE\", () => pm.expect(pm.response.headers.get(\"Allow\")).to.include(\"DELETE\"));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "DELETE customer",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "GET after delete",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/{{customerId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Negative and security",
+   "item": [
+    {
+     "name": "Wrong password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/token",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"qa@test.com\", \"password\": \"nope\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "No token",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/customers"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Viewer cannot delete",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{viewerToken}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers/1"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Missing email",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"No Email\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+         "pm.test(\"Error code\", () => pm.expect(pm.response.json().error).to.eql(\"validation_failed\"));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Duplicate email",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Copy\", \"email\": \"asha@example.com\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Broken JSON",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": "
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong content type",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/customers"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 415\", () => pm.response.to.have.status(415));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Method not allowed",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/products/1"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 405\", () => pm.response.to.have.status(405));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Out of stock",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/orders",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"productId\": 4, \"quantity\": 1}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 422\", () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create order",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "url": "{{baseUrl}}/orders",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"productId\": 2, \"quantity\": 2}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+         "pm.test(\"Total is price x quantity\", () => pm.expect(pm.response.json().total).to.eql(30));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
