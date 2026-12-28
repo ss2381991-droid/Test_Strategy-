@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d3b42">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Testers Book">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tester's Handbook</title>
@@ -461,5 +467,16 @@ go(location.hash.slice(1)||'start');
 })();
 </script>
 
+<div class="pad" style="text-align:center;padding-block:0 30px"><button id="install" hidden>Install app</button><p id="ios" class="ui" hidden>To install on iPhone: open in Safari, tap Share, then Add to Home Screen.</p></div>
+<script>
+(function(){
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const btn=document.getElementById('install'),installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;btn.hidden=false});
+btn.onclick=()=>{ask.prompt();btn.hidden=true};
+if(!installed&&/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('ios').hidden=false;
+})();
+</script>
 </body>
 </html>

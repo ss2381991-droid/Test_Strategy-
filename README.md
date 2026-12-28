@@ -1,5 +1,11 @@
 # Tester's Handbook
 
-An interactive book on manual and functional testing: clickable index, search, flow diagrams, examples and light/dark mode.
+An interactive book on manual and functional testing. Installable on Android and iPhone, and works offline after the first visit.
 
-Open `index.html` in a browser. Phase 1: manual and functional testing.
+## Publish
+Repository **Settings → Pages → Deploy from a branch → main / (root)**. The app opens at
+https://ss2381991-droid.github.io/Test_Strategy-/
+
+## Install
+- **Android (Chrome):** open the link, then menu → Add to Home screen / Install app.
+- **iPhone (Safari):** open the link, tap Share → Add to Home Screen.
