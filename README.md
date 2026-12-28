@@ -1,6 +1,6 @@
 # Tester's Handbook
 
-An interactive book on manual and functional testing. Installable on Android and iPhone, and works offline after the first visit.
+An interactive book on manual, functional and performance testing. Installable on Android and iPhone, and works offline after the first visit.
 
 ## Publish
 Repository **Settings → Pages → Deploy from a branch → main / (root)**. The app opens at

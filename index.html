@@ -96,11 +96,11 @@ ol.flow li{border:1.5px solid var(--c);border-left-width:8px;background:color-mi
 ol.flow li b,ol.flow li b::before,ol.flow li:not(:last-child)::after{color:var(--c)}
 .vm div,.vm div:nth-child(even){border:2px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--paper))}
 .cards a{border:1px solid var(--c);border-top-width:6px;background:color-mix(in srgb,var(--c) 10%,var(--paper))}
-.quiz button{display:block;width:100%;text-align:left;margin:6px 0}.quiz button.ok{background:var(--passbg);border-color:var(--pass)}.quiz button.no{background:var(--failbg);border-color:var(--fail)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0}.quiz button.ok{background:var(--passbg);border-color:var(--pass)}.quiz button.no{background:var(--failbg);border-color:var(--fail)}.tabs{display:flex;gap:6px;padding-block:0 8px}.tabs button{flex:1}.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}@media(min-width:900px){nav,nav.open{top:115px;max-height:calc(100vh - 135px)}}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -111,7 +111,7 @@ ol.flow li b,ol.flow li b::before,ol.flow li:not(:last-child)::after{color:var(-
 <tr><td>Fresher</td><td>Modules 1 to 8 in order, then the walkthroughs and interview questions.</td></tr><tr><td>Moving from another career</td><td>Module 1, test cases, defects, walkthroughs, career roadmap. Then the rest.</td></tr><tr><td>1–3 years in testing</td><td>Modules 2, 4 and 6, then API and SQL basics.</td></tr><tr><td>5–10+ years</td><td>Modules 2, 3, 7 and 8.</td></tr></table></div>
 <h2>The complete testing flow</h2>
 <ol class="flow"><li><b>ROM and workshop</b>Estimate, ask questions, agree criteria. <a href="#early">Open chapter</a></li><li><b>Test planning</b>Scope, approach, risks, dates. <a href="#plan">Open chapter</a></li><li><b>Test design</b>Scenarios, cases, data, traceability. <a href="#cases">Open chapter</a></li><li><b>Environment and build</b>Setup, access, test data. <a href="#env">Open chapter</a></li><li><b>Smoke test</b>Is the build stable? <a href="#smoke">Open chapter</a></li><li><b>Execution</b>Run cases and record results. <a href="#execution">Open chapter</a></li><li><b>Defects</b>Log, triage, fix, retest. <a href="#defects">Open chapter</a></li><li><b>Regression</b>Nothing else broke. <a href="#regression">Open chapter</a></li><li><b>UAT</b>Business users accept. <a href="#uat">Open chapter</a></li><li><b>Sign-off</b>Report and go / no-go. <a href="#reporting">Open chapter</a></li><li><b>Production deployment</b>Deploy, verify, hypercare. <a href="#deploy">Open chapter</a></li></ol>
-<h2>Coming in later phases</h2><p>Automation testing, performance testing and accessibility testing are not covered yet.</p>
+<h2>Other phases</h2><p>Performance testing is in its own tab at the top. Automation and accessibility testing are not covered yet.</p>
 </section>
 <section id="basics" data-part="Module 1: Foundations" data-title="What is software testing">
 <p class="hi">Testing ka matlab sirf bug dhoondhna nahi. Ye quality ki information dena hai, taaki team sahi decision le sake.</p>
@@ -257,7 +257,7 @@ And the customer receives a confirmation email</pre>
 with partly returned orders
 to discover calculation problems
 Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
-<p>Performance, security, accessibility and automation are later phases.</p>
+<p>Performance has its own tab. Security, accessibility and automation are not covered yet.</p>
 </section>
 <section id="functional" data-part="Module 4: Test design" data-title="Functional testing concepts in depth">
 <p class="hi">Functional testing mein har feature ko in angles se check karo.</p>
@@ -598,6 +598,114 @@ Recommendation: fix both, retest, then regression</pre>
 <div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr>
 <tr><td>Test basis</td><td>What tests are derived from</td></tr><tr><td>Test condition</td><td>Something that can be tested</td></tr><tr><td>Test suite</td><td>A group of test cases</td></tr><tr><td>Test cycle</td><td>One round of execution</td></tr><tr><td>Testware</td><td>Everything testing produces</td></tr><tr><td>Test oracle</td><td>Source of expected results</td></tr><tr><td>Baseline</td><td>Approved version used as reference</td></tr><tr><td>Change request</td><td>Formal request to change scope</td></tr><tr><td>BRD / FRD</td><td>Business / functional requirement document</td></tr><tr><td>RTM</td><td>Requirement traceability matrix</td></tr><tr><td>UAT</td><td>User acceptance testing</td></tr><tr><td>SIT</td><td>System integration testing</td></tr><tr><td>RAID</td><td>Risks, assumptions, issues, dependencies</td></tr></table></div>
 </section>
+<section id="p-start" data-phase="perf" data-part="Start here" data-title="Performance testing: start here">
+<p class="hi">Ye Phase 2 hai. Performance testing = system kitna tez, stable aur scalable hai, load ke under.</p><h2>The performance testing flow</h2><ol class="flow"><li><b>Requirements</b>Agree measurable targets.</li><li><b>Workload model</b>Who does what, how often.</li><li><b>Plan and environment</b>Scope, tools, data, monitoring.</li><li><b>Script</b>Record or write, then validate.</li><li><b>Smoke and baseline</b>Small load first.</li><li><b>Execute</b>Load, stress, spike, soak.</li><li><b>Monitor and analyse</b>Find the bottleneck.</li><li><b>Tune and retest</b>Change one thing at a time.</li><li><b>Report</b>Result against targets and risk.</li></ol><p class="bad">Run load tests only on systems you own or have written permission to test. Load on someone else's website can be treated as an attack.</p>
+</section>
+<section id="p-what" data-phase="perf" data-part="Performance 1: Foundations" data-title="What is performance testing">
+<p class="hi">Functional poochta hai "kaam karta hai?", performance poochta hai "1000 log saath mein use karein tab bhi?"</p><div class="def"><b>Performance testing</b> evaluates speed, stability, scalability and resource use of a system under a defined workload.<br><br><i>In simple words:</i> is it fast enough and does it stay up when busy?</div><h2>Why it matters</h2><ul><li>Slow pages lose users and sales</li><li>Peak events can bring a system down</li><li>Capacity and cloud cost planning</li><li>Contractual service levels</li></ul><h2>Functional vs performance</h2><div class="scroll"><table><tr><th></th><th>Functional</th><th>Performance</th></tr><tr><td>Question</td><td>Correct result?</td><td>Fast and stable under load?</td></tr><tr><td>Users</td><td>Usually one</td><td>Many virtual users</td></tr><tr><td>Result</td><td>Pass or fail per case</td><td>Measurements against targets</td></tr><tr><td>Environment</td><td>Test env is usually fine</td><td>Should be close to production</td></tr></table></div><h2>Client side and server side</h2><ul><li><b>Server side:</b> APIs, application servers, database under load</li><li><b>Client side:</b> how quickly the page or app renders for one user</li></ul>
+</section>
+<section id="p-metrics" data-phase="perf" data-part="Performance 1: Foundations" data-title="Performance metrics and terms">
+<p class="hi">Ye numbers samajhna sabse zaroori hai.</p><div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Response time</td><td>Request sent until full response received</td></tr><tr><td>Latency</td><td>Delay before the first response arrives</td></tr><tr><td>Throughput</td><td>Work done per unit time</td></tr><tr><td>TPS / RPS</td><td>Transactions or requests per second</td></tr><tr><td>Concurrent users</td><td>Users active in the same period</td></tr><tr><td>Virtual user (VU)</td><td>Simulated user in a tool</td></tr><tr><td>Think time</td><td>Pause a real user takes between actions</td></tr><tr><td>Pacing</td><td>Time control between iterations</td></tr><tr><td>Ramp up / down</td><td>How fast users are added or removed</td></tr><tr><td>Steady state</td><td>Period at full, stable load</td></tr><tr><td>Error rate</td><td>Failed requests / total requests</td></tr><tr><td>CPU, memory, disk, network</td><td>Resources used by servers</td></tr><tr><td>Saturation</td><td>A resource has no spare capacity and work queues</td></tr></table></div><h2>Percentiles</h2><div class="def">The <b>95th percentile</b> is the value that 95% of requests are at or below.<br><br><i>In simple words:</i> only 5 in 100 were slower than this.</div><div class="ex">19 requests take 1 s and 1 takes 21 s. Average = 2 s, median = 1 s. The average hides that most users saw 1 s and one saw 21 s. Always read p90, p95, p99 and maximum too.</div><h2>Little's Law</h2><pre>Users = Throughput x (Response time + Think time)
+5 TPS x (2 s + 8 s) = 50 users</pre>
+</section>
+<section id="p-types" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Types at a glance">
+<p class="hi">Har type ek alag sawal ka jawab deta hai.</p><div class="scroll"><table><tr><th>Type</th><th>Question it answers</th></tr><tr><td>Smoke</td><td>Does the script and system work with tiny load?</td></tr><tr><td>Baseline</td><td>What is normal today?</td></tr><tr><td>Load</td><td>Does it meet targets at expected load?</td></tr><tr><td>Stress</td><td>What happens beyond expected load?</td></tr><tr><td>Breakpoint</td><td>Where exactly does it break?</td></tr><tr><td>Spike</td><td>Can it survive a sudden surge?</td></tr><tr><td>Soak (endurance)</td><td>Does it degrade over hours?</td></tr><tr><td>Volume</td><td>Does lots of data slow it?</td></tr><tr><td>Scalability</td><td>Does adding resources add capacity?</td></tr><tr><td>Capacity</td><td>How much can it take within targets?</td></tr></table></div>
+</section>
+<section id="p-load" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Load testing">
+<p class="hi">Expected load par system theek hai?</p><div class="def"><b>Load testing</b> checks behaviour under expected normal and peak workload.<br><br><i>In simple words:</i> a normal busy day.</div><svg viewBox="0 0 320 120" role="img" aria-label="Load shape: Load testing" style="width:100%;max-width:420px;display:block;margin:10px 0"><path d="M30 8V100H312" fill="none" stroke="var(--muted)"/><polyline points="30,100 90,30 250,30 310,100" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="16" font-size="11" fill="var(--muted)">users</text><text x="286" y="114" font-size="11" fill="var(--muted)">time</text></svg><h2>When to use</h2><p>Before release and after major changes.</p><h2>Example</h2><div class="ex">500 users on a shop for 1 hour. Target: p95 search under 2 s, errors under 1%.</div><h2>What to watch</h2><p>Response time, throughput, errors, CPU and memory.</p>
+</section>
+<section id="p-stress" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Stress testing">
+<p class="hi">Limit ke paar kya hota hai aur recover karta hai?</p><div class="def"><b>Stress testing</b> pushes the system beyond expected load to see how it fails and recovers.<br><br><i>In simple words:</i> push it too hard on purpose.</div><svg viewBox="0 0 320 120" role="img" aria-label="Load shape: Stress testing" style="width:100%;max-width:420px;display:block;margin:10px 0"><path d="M30 8V100H312" fill="none" stroke="var(--muted)"/><polyline points="30,100 80,70 120,70 160,45 200,45 240,18 280,18 310,100" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="16" font-size="11" fill="var(--muted)">users</text><text x="286" y="114" font-size="11" fill="var(--muted)">time</text></svg><h2>When to use</h2><p>To know the failure behaviour and recovery.</p><h2>Example</h2><div class="ex">Increase 500 → 750 → 1000 → 1500 users. Then drop back and check recovery.</div><h2>What to watch</h2><p>Errors, timeouts, data integrity, recovery time.</p>
+</section>
+<section id="p-spike" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Spike testing">
+<p class="hi">Achanak bheed aaye to?</p><div class="def"><b>Spike testing</b> applies a sudden, very large change in load.<br><br><i>In simple words:</i> everyone arrives at once.</div><svg viewBox="0 0 320 120" role="img" aria-label="Load shape: Spike testing" style="width:100%;max-width:420px;display:block;margin:10px 0"><path d="M30 8V100H312" fill="none" stroke="var(--muted)"/><polyline points="30,85 120,85 128,15 175,15 183,85 310,85" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="16" font-size="11" fill="var(--muted)">users</text><text x="286" y="114" font-size="11" fill="var(--muted)">time</text></svg><h2>When to use</h2><p>Sales, ticket releases, exam results, news events.</p><h2>Example</h2><div class="ex">100 users jump to 2,000 within 30 seconds for a flash sale.</div><h2>What to watch</h2><p>Autoscaling speed, queueing, errors, return to normal.</p>
+</section>
+<section id="p-soak" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Soak or endurance testing">
+<p class="hi">Lambe time tak chalne par slow to nahi hota?</p><div class="def"><b>Soak testing</b> holds a realistic load for a long period.<br><br><i>In simple words:</i> run it for hours and see what leaks.</div><svg viewBox="0 0 320 120" role="img" aria-label="Load shape: Soak or endurance testing" style="width:100%;max-width:420px;display:block;margin:10px 0"><path d="M30 8V100H312" fill="none" stroke="var(--muted)"/><polyline points="30,100 60,45 295,45 310,100" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="16" font-size="11" fill="var(--muted)">users</text><text x="286" y="114" font-size="11" fill="var(--muted)">time</text></svg><h2>When to use</h2><p>Systems that run continuously.</p><h2>Example</h2><div class="ex">Normal load for 8 to 24 hours.</div><h2>What to watch</h2><p>Memory leaks, connection leaks, disk filling with logs, slowly rising response time.</p>
+</section>
+<section id="p-breakpoint" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Breakpoint and capacity testing">
+<p class="hi">System kahan tootta hai?</p><div class="def"><b>Breakpoint testing</b> raises load steadily until a limit is crossed. <b>Capacity testing</b> finds the most load it handles while still meeting targets.<br><br><i>In simple words:</i> how much is too much?</div><svg viewBox="0 0 320 120" role="img" aria-label="Load shape: Breakpoint and capacity testing" style="width:100%;max-width:420px;display:block;margin:10px 0"><path d="M30 8V100H312" fill="none" stroke="var(--muted)"/><polyline points="30,100 280,12" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="16" font-size="11" fill="var(--muted)">users</text><text x="286" y="114" font-size="11" fill="var(--muted)">time</text></svg><h2>When to use</h2><p>Capacity planning and growth forecasts.</p><h2>Example</h2><div class="ex">Add 50 users a minute until p95 passes 3 s. That point was 1,200 users, so capacity is just below it.</div><h2>What to watch</h2><p>The first resource to saturate.</p>
+</section>
+<section id="p-volume" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Volume testing">
+<p class="hi">Data bahut ho jaye to?</p><div class="def"><b>Volume testing</b> checks behaviour with large amounts of data.<br><br><i>In simple words:</i> small database fast, big one slow?</div><h2>When to use</h2><p>Migrations and fast growing data.</p><h2>Example</h2><div class="ex">Search with 10 thousand and then 10 million customer records.</div><h2>What to watch</h2><p>Query time, indexes, batch duration, storage.</p>
+</section>
+<section id="p-scalability" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Scalability testing">
+<p class="hi">Server badhane se capacity badhti hai?</p><div class="def"><b>Scalability testing</b> measures how capacity changes when resources or load change.<br><br><i>In simple words:</i> double the servers, do we get double the work?</div><h2>When to use</h2><p>Cloud and growth planning.</p><h2>Example</h2><div class="ex">2 servers handle 100 TPS and 4 servers handle 170 TPS, so scaling is not linear. A shared database may be the limit.</div><h2>What to watch</h2><p>Vertical scaling (bigger machine) and horizontal scaling (more machines).</p>
+</section>
+<section id="p-other" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Other performance checks">
+<p class="hi">Kuch aur types jo projects mein milte hain.</p><div class="scroll"><table><tr><th>Type</th><th>Purpose</th></tr><tr><td>Smoke</td><td>1 to 5 users to validate script and environment</td></tr><tr><td>Baseline</td><td>Reference measurement for later comparison</td></tr><tr><td>Benchmark</td><td>Compare with a standard or another system</td></tr><tr><td>Configuration</td><td>Compare settings such as pool size</td></tr><tr><td>Component / isolation</td><td>Test one service or repeat one problem alone</td></tr><tr><td>Concurrency</td><td>Many users acting on the same record or function</td></tr><tr><td>Failover under load</td><td>A server fails during load</td></tr><tr><td>Network</td><td>Behaviour on slow or lossy connections</td></tr><tr><td>Performance regression</td><td>Compare each release with the baseline</td></tr></table></div>
+</section>
+<section id="p-nfr" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Performance requirements">
+<p class="hi">"Fast hona chahiye" requirement nahi hai. Number chahiye.</p><div class="def">A <b>non-functional requirement (NFR)</b> states how well the system must work. An <b>SLI</b> is a measurement, an <b>SLO</b> is its target, and an <b>SLA</b> is an agreement with consequences.<br><br><i>In simple words:</i> the number, the goal and the promise.</div><div class="bad">"The site should be fast."</div><div class="ex">At 500 concurrent users, p95 search response is 2 s or less, error rate below 1%, and server CPU stays under 70%.</div><h2>Questions to ask at ROM or workshop</h2><ul><li>How many users today, at peak, and in two years?</li><li>Which journeys matter most to the business?</li><li>When are the peaks?</li><li>What response time is acceptable?</li><li>Which third parties are involved, and can we load them or must we stub them?</li><li>Which environment can we use and when?</li><li>Who monitors the servers?</li></ul>
+</section>
+<section id="p-workload" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Workload modelling">
+<p class="hi">Real users jaisa load banana. Yahi sabse important skill hai.</p><div class="def">A <b>workload model</b> describes the mix of user journeys, their volumes and their timing.<br><br><i>In simple words:</i> a copy of a busy hour.</div><ol class="flow"><li><b>Collect data</b>Analytics, server logs, business forecasts.</li><li><b>Pick the peak hour</b></li><li><b>Choose key journeys</b></li><li><b>Set the mix</b></li><li><b>Calculate rates and users</b>Little's Law.</li></ol><div class="ex">Peak hour: 18,000 searches = 5 per second. With 2 s response and 8 s think time, about 50 users are needed for that step.</div><div class="scroll"><table><tr><th>Journey</th><th>Share</th><th>Iterations per hour</th></tr><tr><td>Browse</td><td>60%</td><td>6,000</td></tr><tr><td>Search</td><td>30%</td><td>3,000</td></tr><tr><td>Buy</td><td>10%</td><td>1,000</td></tr></table></div><h2>Open and closed models</h2><p><b>Closed:</b> a fixed number of users; a slow system also slows the request rate. <b>Open:</b> arrivals keep coming at a set rate, like public traffic.</p>
+</section>
+<section id="p-plan" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Plan, environment and data">
+<p class="hi">Galat environment = galat result.</p><h2>Plan contents</h2><ul><li>Objectives and targets</li><li>Scope and journeys</li><li>Workload model</li><li>Types of test and schedule</li><li>Environment, data and stubs</li><li>Monitoring</li><li>Entry, exit and stop conditions</li><li>Risks and contacts</li></ul><h2>Environment</h2><p>Keep it as close to production as possible: server size and count, configuration, data volume and integrations. If it is smaller, say so. Do not multiply results up and present them as fact.</p><h2>Data</h2><p>Use enough unique users and records, or caching makes results look better than reality. Mask personal data.</p><h2>Salesforce and other SaaS</h2><p class="tip">Vendors have their own rules. Check the current performance testing policy and get approval before loading a Salesforce org or any hosted service.</p>
+</section>
+<section id="p-script" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="Script design">
+<p class="hi">Record karna sirf shuruaat hai.</p><div class="scroll"><table><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr><tr><td>Parameterisation</td><td>Different data per user</td><td>Usernames from a CSV file</td></tr><tr><td>Correlation</td><td>Capture a server value and reuse it</td><td>Session token</td></tr><tr><td>Assertion / check</td><td>Confirm the response is right</td><td>Page contains "Order confirmed"</td></tr><tr><td>Think time</td><td>Realistic pauses</td><td>3 to 8 s</td></tr><tr><td>Transaction</td><td>Group and time a business step</td><td>"Checkout"</td></tr></table></div><p>A fast error page looks like great performance. Always check the content of responses.</p>
+</section>
+<section id="p-tools" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="Performance tools">
+<p class="hi">Tool se zyada concept important hai.</p><div class="scroll"><table><tr><th>Tool</th><th>Notes</th></tr><tr><td>Apache JMeter</td><td>Open source, GUI for design, command line for load</td></tr><tr><td>k6</td><td>Open source, scripts in JavaScript</td></tr><tr><td>Gatling</td><td>Code based scripts</td></tr><tr><td>Locust</td><td>Scripts in Python</td></tr><tr><td>OpenText LoadRunner</td><td>Commercial, many protocols</td></tr><tr><td>Tricentis NeoLoad</td><td>Commercial</td></tr><tr><td>BlazeMeter, Azure Load Testing</td><td>Cloud load generation</td></tr></table></div><h2>Monitoring</h2><p>Grafana with Prometheus, or APM tools such as Dynatrace, AppDynamics and New Relic.</p>
+</section>
+<section id="p-jmeter" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="JMeter step by step">
+<p class="hi">Pehla JMeter test.</p><ol class="flow"><li><b>Test Plan</b>Create and save.</li><li><b>Thread Group</b>Users, ramp-up, loops.</li><li><b>HTTP Request Defaults</b>Server name.</li><li><b>HTTP Request samplers</b>One per step.</li><li><b>Config elements</b>CSV Data Set, Cookie Manager.</li><li><b>Post processor</b>JSON or Regular Expression Extractor.</li><li><b>Assertions and timers</b></li><li><b>Run headless</b>Read the HTML report.</li></ol><pre>jmeter -n -t shop.jmx -l results.jtl -e -o report</pre><p class="tip">Use the GUI to build and debug. Run the real load from the command line.</p>
+</section>
+<section id="p-k6" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="k6 example script">
+<p class="hi">Code se performance test.</p><pre>import http from "k6/http";
+import { check, sleep } from "k6";
+
+export const options = {
+  stages: [
+    { duration: "30s", target: 5 },
+    { duration: "1m",  target: 5 },
+    { duration: "30s", target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ["p(95)&lt;2000"],
+    http_req_failed: ["rate&lt;0.01"],
+  },
+};
+
+export default function () {
+  const res = http.get("https://quickpizza.grafana.com");
+  check(res, { "status is 200": (r) =&gt; r.status === 200 });
+  sleep(3);
+}</pre><p>Run with <code>k6 run test.js</code>. The address is a public k6 demo site. Keep the load small and check its current terms.</p>
+</section>
+<section id="p-execute" data-phase="perf" data-part="Performance 5: Execution, analysis and reporting" data-title="Execution and monitoring">
+<p class="hi">Test ke dauran dono side dekho: tool aur server.</p><ol class="flow"><li><b>Check readiness</b>Build, data, monitoring, people informed.</li><li><b>Smoke run</b></li><li><b>Baseline</b></li><li><b>Full load</b></li><li><b>Watch live</b>Stop if the agreed stop condition is hit.</li><li><b>Save evidence</b>Results, graphs, logs, configuration, build version.</li><li><b>Reset data</b>Before the next run.</li></ol><p>Also check the load generator itself. If its CPU is full, your results are wrong.</p>
+</section>
+<section id="p-analyse" data-phase="perf" data-part="Performance 5: Execution, analysis and reporting" data-title="Analysis and bottlenecks">
+<p class="hi">Graph padhna seekho.</p><div class="def">A <b>bottleneck</b> is the part that limits the performance of the whole system.<br><br><i>In simple words:</i> the narrowest point of the pipe.</div><div class="scroll"><table><tr><th>Symptom</th><th>Possible cause</th></tr><tr><td>Response rises, throughput flat</td><td>A resource is saturated</td></tr><tr><td>CPU near 100%</td><td>Inefficient code or too few servers</td></tr><tr><td>Memory keeps growing</td><td>Memory leak</td></tr><tr><td>Low CPU but slow</td><td>Waiting on database, lock, pool or third party</td></tr><tr><td>Sudden errors at a fixed user count</td><td>Connection or thread limit, rate limit</td></tr><tr><td>Slow only with big data</td><td>Missing index or heavy query</td></tr></table></div><p>These are leads to investigate, not proof. Change one thing, rerun the same test and compare.</p>
+</section>
+<section id="p-report" data-phase="perf" data-part="Performance 5: Execution, analysis and reporting" data-title="Performance test report">
+<p class="hi">Manager ko simple jawab chahiye: ready hai ya nahi.</p><pre>Objective and verdict:
+Build, environment, data:
+Workload run:
+Target vs actual (p95, TPS, errors, CPU):
+Bottlenecks and evidence:
+Changes made and retest result:
+Limitations and risks:
+Recommendation:</pre><div class="scroll"><table><tr><th>Measure</th><th>Target</th><th>Actual</th><th>Result</th></tr><tr><td>p95 search</td><td>2.0 s</td><td>1.6 s</td><td>Pass</td></tr><tr><td>p95 checkout</td><td>3.0 s</td><td>4.8 s</td><td>Fail</td></tr><tr><td>Errors</td><td>< 1%</td><td>0.4%</td><td>Pass</td></tr></table></div>
+</section>
+<section id="p-client" data-phase="perf" data-part="Performance 6: Web, mobile and database" data-title="Web and mobile performance">
+<p class="hi">Ek user ko page kitna tez lagta hai.</p><h2>Core Web Vitals</h2><div class="scroll"><table><tr><th>Metric</th><th>Measures</th><th>Good</th></tr><tr><td>LCP</td><td>Main content appears</td><td>2.5 s or less</td></tr><tr><td>INP</td><td>Response to interaction</td><td>200 ms or less</td></tr><tr><td>CLS</td><td>Layout movement</td><td>0.1 or less</td></tr></table></div><p>These are judged at the 75th percentile of real visits. Tools: Lighthouse, browser developer tools, WebPageTest.</p><h2>Mobile</h2><ul><li>App start time</li><li>Battery, memory and data use</li><li>Scrolling smoothness</li><li>Slow network and low-end device</li></ul>
+</section>
+<section id="p-db" data-phase="perf" data-part="Performance 6: Web, mobile and database" data-title="Database and API performance">
+<p class="hi">Zyaadatar problems database ke aas paas milti hain.</p><ul><li>Slow queries and missing indexes</li><li>Too many queries for one page (N+1)</li><li>Locks and deadlocks</li><li>Connection pool size</li><li>Cache hit rate</li><li>Pagination for large API results</li></ul>
+</section>
+<section id="p-walk" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Walkthrough: online shop sale">
+<p class="hi">Poora example shuru se end tak.</p><p><b>Brief:</b> a shop expects 3 times normal traffic in a sale.</p><ol class="flow"><li><b>Targets</b>p95 under 2 s, errors under 1%.</li><li><b>Volume</b>Normal 4 orders per second, sale 12.</li><li><b>Journeys</b>Browse, search, buy.</li><li><b>Runs</b>Smoke, baseline, load at 12, spike, 4 hour soak.</li><li><b>Finding</b>Checkout slows at 9 orders per second; database connections are all in use.</li><li><b>Fix and retest</b>Fix the query and pool, run the same test again.</li></ol><details><summary>Your turn: 7,200 logins in the peak hour. How many per second, and how many users if each cycle takes 15 s?</summary><p>2 per second. 2 × 15 = 30 users.</p></details>
+</section>
+<section id="p-interview" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Performance interview questions">
+<p class="hi">Pehle khud jawab do.</p><details><summary>Load vs stress?</summary><p>Load checks expected traffic. Stress goes beyond it to study failure and recovery.</p></details><details><summary>Why p95 instead of average?</summary><p>Averages hide slow requests.</p></details><details><summary>What is correlation?</summary><p>Capturing a dynamic server value and sending it in later requests.</p></details><details><summary>How do you find a bottleneck?</summary><p>Line up load, response time, throughput and server metrics on the same timeline, then investigate the first saturated resource.</p></details><details><summary>Think time, why?</summary><p>Without it, each virtual user hits much harder than a real one.</p></details><details><summary>Response time is high but CPU is low?</summary><p>Look for waiting: database, locks, pools, external services.</p></details>
+</section>
+<section id="p-quiz" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Performance quiz">
+<p class="hi">Tap karke check karo.</p><div class="quiz"><h3>1. Which test holds load for many hours?</h3><button data-ok="0">Spike</button><button data-ok="1">Soak</button><button data-ok="0">Smoke</button></div><div class="quiz"><h3>2. A sudden jump in users is tested by</h3><button data-ok="1">Spike testing</button><button data-ok="0">Volume testing</button><button data-ok="0">Baseline</button></div><div class="quiz"><h3>3. 10 TPS, 1 s response, 4 s think time. Users needed?</h3><button data-ok="0">10</button><button data-ok="0">40</button><button data-ok="1">50</button></div><div class="quiz"><h3>4. p95 = 3 s means</h3><button data-ok="0">Average is 3 s</button><button data-ok="1">95% are 3 s or faster</button><button data-ok="0">95 users waited 3 s</button></div><div class="quiz"><h3>5. Capturing a session token is</h3><button data-ok="0">Parameterisation</button><button data-ok="1">Correlation</button><button data-ok="0">Pacing</button></div><div class="quiz"><h3>6. Very large database records are checked by</h3><button data-ok="1">Volume testing</button><button data-ok="0">Spike testing</button><button data-ok="0">Smoke testing</button></div><p class="ui qscore">Score: 0 of 0 answered</p>
+</section>
 </div>
 <script>
 (function(){
@@ -605,21 +713,21 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ph=s=>s.dataset.phase||'manual';
+const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
 document.documentElement.style.setProperty('--fs',size+'px');
 function toc(){
- let part='',n=0,h='<div class="ui">'+read.length+' of '+ch.length+' chapters read</div>';
- ch.forEach((s,i)=>{if(s.dataset.part!==part){part=s.dataset.part;h+='<h4>'+part+'</h4>'}
- h+='<a href="#'+s.id+'" class="'+(i===cur?'on ':'')+(read.includes(s.id)?'read':'')+'"><span>'+(i?i+'. ':'')+s.dataset.title+'</span></a>'});
+ let part='',n=0,h='<div class="ui">'+list().filter(s=>read.includes(s.id)).length+' of '+list().length+' chapters read</div>';
+ list().forEach((s,i)=>{if(s.dataset.part!==part){part=s.dataset.part;h+='<h4>'+part+'</h4>'}
+ h+='<a href="#'+s.id+'" class="'+(s===ch[cur]?'on ':'')+(read.includes(s.id)?'read':'')+'"><span>'+(i?i+'. ':'')+s.dataset.title+'</span></a>'});
  $('toc').innerHTML=h;
 }
 function show(i,term){
  cur=Math.max(0,Math.min(ch.length-1,i));const s=ch[cur];
  $('results').style.display='none';$('page').style.display='';document.querySelector('.pager').style.display='';
- $('page').innerHTML='<div class="chead"><div>'+s.dataset.part+(cur?' · Chapter '+cur:'')+'</div><h1>'+s.dataset.title+'</h1></div>'+s.innerHTML;
- if(!cur){const parts={};ch.slice(1).forEach(c=>(parts[c.dataset.part]=parts[c.dataset.part]||[]).push(c));
- $('page').querySelector('.chead').insertAdjacentHTML('afterend','<h2>Modules</h2><div class="cards">'+Object.entries(parts).map(([p,l])=>'<a href="#'+l[0].id+'">'+p+'<small>'+l.length+' chapter'+(l.length>1?'s':'')+'</small></a>').join('')+'</div>')}
- $('toc').classList.remove('open');$('prev').disabled=!cur;$('next').disabled=cur===ch.length-1;
+ $('page').innerHTML='<div class="part">'+s.dataset.part+(cur?' · Chapter '+cur:'')+'</div><h1>'+s.dataset.title+'</h1>'+s.innerHTML;
+ $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;['manual','perf'].forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
  $('done').textContent=read.includes(s.id)?'Read ✓':'Mark as read';
  toc();window.scrollTo(0,0);
  if(term)highlight(term);
@@ -640,7 +748,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+(ph(h.e.s)==='perf'?'Performance: ':'Functional: ')+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -653,7 +761,9 @@ const right=b.dataset.ok==='1';b.classList.add(right?'ok':'no');b.textContent+=r
 const all=[...$('page').querySelectorAll('.quiz')],done=all.filter(x=>x.dataset.done);
 $('page').querySelector('.qscore').textContent='Score: '+done.filter(x=>x.querySelector('button.ok')&&!x.querySelector('button.no')).length+' of '+done.length+' answered'});
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
-$('prev').onclick=()=>go(ch[cur-1].id);$('next').onclick=()=>go(ch[cur+1].id);
+const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const last={manual:'start',perf:'p-start'};
+['manual','perf'].forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
