@@ -103,7 +103,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </section>
 <section id="basics" data-part="Module 1: Foundations" data-title="What is software testing">
 <p class="hi">Testing ka matlab sirf bug dhoondhna nahi. Ye quality ki information dena hai, taaki team sahi decision le sake.</p>
-<div class="def"><b>Testing</b> is the planned activity of examining a product, by reviewing it or running it, to find defects, measure quality, reduce risk and give stakeholders the information they need to make release decisions. <b>Quality</b> is how well the product meets stated and implied needs.</div>
+<div class="def"><b>Testing</b> is the planned activity of examining a product, by reviewing it or running it, to find defects, measure quality, reduce risk and give stakeholders the information they need to make release decisions. <b>Quality</b> is how well the product meets stated and implied needs.<br><br><i>In simple words:</i> check the product and tell the team what works, what does not and what is risky.</div>
 <p><b>Software testing</b> is the set of activities that finds defects and gives information about the quality of a product, so people can decide whether it is ready to use.</p>
 <h2>Why we test</h2><ul><li>Find defects before users do.</li><li>Check the product meets requirements and real user needs.</li><li>Reduce business risk: money, reputation, legal and safety.</li><li>Prevent defects by reviewing requirements and designs early.</li></ul>
 <h2>Error, defect, failure</h2>
@@ -127,7 +127,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </section>
 <section id="principles" data-part="Module 1: Foundations" data-title="7 testing principles and tester mindset">
 <p class="hi">Ye 7 principles interview mein bahut poochhe jaate hain.</p>
-<div class="def">A <b>testing principle</b> is a general truth learned from many projects. It guides how you plan and design tests, whatever the tool or method.</div>
+<div class="def">A <b>testing principle</b> is a general truth learned from many projects. It guides how you plan and design tests, whatever the tool or method.<br><br><i>In simple words:</i> rules of thumb that stop you wasting effort.</div>
 <div class="scroll"><table><tr><th>Principle</th><th>What it means</th><th>Example</th></tr>
 <tr><td>1. Testing shows presence of defects</td><td>It cannot prove there are none.</td><td>All cases pass, a defect can still exist.</td></tr>
 <tr><td>2. Exhaustive testing is impossible</td><td>Use risk and design techniques.</td><td>You cannot try every possible password.</td></tr>
@@ -140,7 +140,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </section>
 <section id="sdlc" data-part="Module 2: Life cycles" data-title="SDLC and delivery models">
 <p class="hi">SDLC = software banane ka pura safar. Tester har stage mein kuch na kuch karta hai.</p>
-<div class="def">The <b>Software Development Life Cycle (SDLC)</b> is the structured set of stages used to plan, build, test, release and maintain software. A <b>delivery model</b> decides the order and repetition of those stages.</div>
+<div class="def">The <b>Software Development Life Cycle (SDLC)</b> is the structured set of stages used to plan, build, test, release and maintain software. A <b>delivery model</b> decides the order and repetition of those stages.<br><br><i>In simple words:</i> the journey of software from idea to support.</div>
 <ol class="flow"><li><b>Requirements</b>Tester reviews and asks questions.</li><li><b>Design</b>Tester reviews flows and plans integration tests.</li><li><b>Build</b>Tester writes cases and data.</li><li><b>Test</b>Tester executes and reports.</li><li><b>Deploy</b>Tester runs release checks.</li><li><b>Maintain</b>Tester covers fixes with regression.</li></ol>
 <h2>Waterfall</h2><p>Phases run one after another. Clear documents, but testing comes late and change is costly.</p>
 <h2>V-model</h2><p>Every build stage (left) has a matching test level (right). Test design starts at the same time as the left side.</p>
@@ -150,9 +150,17 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 <div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>User story</td><td>"As a [user] I want [goal] so that [benefit]."</td></tr><tr><td>Acceptance criteria</td><td>Conditions a story must meet.</td></tr><tr><td>Definition of Ready</td><td>Story is clear enough to start.</td></tr><tr><td>Definition of Done</td><td>Quality bar to call it finished.</td></tr></table></div>
 <h2>Kanban and DevOps</h2><p><b>Kanban:</b> continuous flow with limits on work in progress. <b>DevOps:</b> development and operations work together with frequent releases. <b>Shift left:</b> test earlier. <b>Shift right:</b> also learn from production.</p>
 </section>
+<section id="agile" data-part="Module 2: Life cycles" data-title="Testing inside an Agile team">
+<p class="hi">Sprint mein tester ka din kaise chalta hai.</p>
+<div class="def"><b>Agile testing</b> is continuous testing by the whole team, giving fast feedback on small increments.</div>
+<ol class="flow"><li><b>Refinement</b>Examples, questions, testability.</li><li><b>Planning</b>Include test effort in the estimate.</li><li><b>Early sprint</b>Scenarios and data ready.</li><li><b>Mid sprint</b>Test each story as it arrives.</li><li><b>Late sprint</b>Regression and demo support.</li><li><b>Retrospective</b>Raise quality problems with actions.</li></ol>
+<h2>Testing quadrants</h2><div class="vm"><div>Q2: business facing, guides the team (examples, story tests)</div><div>Q3: business facing, critiques the product (exploratory, UAT)</div><div>Q1: technology facing, guides the team (unit, component)</div><div>Q4: technology facing, critiques the product (performance, security)</div></div>
+<h2>Test pyramid</h2><p>Many fast unit tests, fewer service or API tests, few UI tests.</p>
+<h2>Mini waterfall warning</h2><p>If all testing lands on the last two days, make stories smaller and agree test examples earlier.</p>
+</section>
 <section id="stlc" data-part="Module 2: Life cycles" data-title="Software Testing Life Cycle (STLC)">
 <p class="hi">STLC testing ke steps hain. Har step ka entry aur exit criteria hota hai.</p>
-<div class="def">The <b>Software Testing Life Cycle (STLC)</b> is the sequence of testing activities, each with entry criteria, tasks and outputs, that runs inside the SDLC.</div>
+<div class="def">The <b>Software Testing Life Cycle (STLC)</b> is the sequence of testing activities, each with entry criteria, tasks and outputs, that runs inside the SDLC.<br><br><i>In simple words:</i> the steps testing follows, from understanding to closing.</div>
 <ol class="flow loop"><li><b>Requirement analysis</b>Understand what to test.</li><li><b>Test planning</b>Decide how, who, when.</li><li><b>Test design</b>Write scenarios, cases and data.</li><li><b>Environment setup</b>Prepare and smoke test.</li><li><b>Test execution</b>Run, log, retest.</li><li><b>Test closure</b>Report and lessons learned.</li></ol><p class="loopnote">↻ lessons feed the next release. Monitoring and control run throughout.</p>
 <div class="scroll"><table><tr><th>Phase</th><th>Entry</th><th>Activities</th><th>Output</th></tr>
 <tr><td>Analysis</td><td>Requirements available</td><td>Review, question, find testable conditions</td><td>Query log, draft traceability matrix</td></tr>
@@ -164,7 +172,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </section>
 <section id="early" data-part="Module 3: Before testing starts" data-title="Tester's approach from ROM and workshop stage">
 <p class="hi">Sabse important chapter. Achha tester code banne se pehle hi kaam shuru karta hai.</p>
-<div class="def">A <b>requirement</b> is a condition or capability that a user needs or a system must meet. A <b>tester's approach</b> at this stage is to find gaps, risks and untestable statements before effort is spent building them.</div>
+<div class="def">A <b>requirement</b> is a condition or capability that a user needs or a system must meet. A <b>tester's approach</b> at this stage is to find gaps, risks and untestable statements before effort is spent building them.<br><br><i>In simple words:</i> find the confusion before someone codes it.</div>
 <p><b>ROM (Rough Order of Magnitude)</b> is an early, rough estimate made when details are few. It is given as a range and can be far from the final figure.</p>
 <ol class="flow"><li><b>ROM stage</b>Size the testing as a range. State assumptions, risks and dependencies.</li><li><b>Before the workshop</b>Read the brief, learn the business process, prepare questions.</li><li><b>In the workshop</b>Ask, give examples, note decisions and open points.</li><li><b>After the workshop</b>Share a query log, draft scenarios, update estimate.</li><li><b>Refinement</b>Agree acceptance criteria with BA and developer (Three Amigos).</li><li><b>Sign-off of requirements</b>Baseline them and start the traceability matrix.</li></ol>
 <h2>ROM estimate example</h2><div class="ex">New online refund feature. Assumptions: 2 user roles, 1 payment integration, existing test environment. ROM for testing: <b>15–25 person-days</b>. Risk: payment sandbox not yet available. Say clearly that it will be re-estimated after requirements.</div>
@@ -189,7 +197,7 @@ And the customer receives a confirmation email</pre>
 </section>
 <section id="plan" data-part="Module 3: Before testing starts" data-title="Test strategy, plan, estimation and risk">
 <p class="hi">Strategy = organisation ya programme ka tareeka. Plan = is project/release mein kya, kab, kaun.</p>
-<div class="def">A <b>test plan</b> describes the scope, approach, resources and schedule of testing. <b>Estimation</b> predicts the effort needed. A <b>risk</b> is something that may happen and cause harm.</div>
+<div class="def">A <b>test plan</b> describes the scope, approach, resources and schedule of testing. <b>Estimation</b> predicts the effort needed. A <b>risk</b> is something that may happen and cause harm.<br><br><i>In simple words:</i> what we will test, who, when, and what could go wrong.</div>
 <div class="scroll"><table><tr><th></th><th>Test strategy</th><th>Test plan</th></tr><tr><td>Level</td><td>Organisation or programme</td><td>Project, release or level</td></tr><tr><td>Changes</td><td>Rarely</td><td>Often</td></tr><tr><td>Answers</td><td>How we test here</td><td>What we test now, who and when</td></tr></table></div>
 <h2>What goes in a test plan</h2><ul><li>Scope and out of scope</li><li>Objectives, test levels and types</li><li>Entry, exit, suspension and resumption criteria</li><li>Environments, data, tools</li><li>Roles, schedule, estimate</li><li>Risks, assumptions, dependencies</li><li>Defect process and reporting</li></ul>
 <h2>Entry and exit criteria example</h2><div class="ex"><b>Entry:</b> build deployed, smoke passed, cases reviewed, data ready.<br><b>Exit:</b> all high-priority cases run, no open critical or high defects, known issues accepted by the business.</div>
@@ -199,7 +207,7 @@ And the customer receives a confirmation email</pre>
 </section>
 <section id="env" data-part="Module 3: Before testing starts" data-title="Test environments, data and builds">
 <p class="hi">Environment = wo setup (server, database, configuration, integrations) jahan software chalta hai.</p>
-<div class="def">A <b>test environment</b> is the combination of hardware, software, network, configuration, integrations and data in which tests are run. The closer it is to production, the more you can trust the results.</div>
+<div class="def">A <b>test environment</b> is the combination of hardware, software, network, configuration, integrations and data in which tests are run. The closer it is to production, the more you can trust the results.<br><br><i>In simple words:</i> the place where you test.</div>
 <ol class="flow"><li><b>Development (Dev)</b>Developers build and unit test.</li><li><b>QA / Test</b>Testers run functional tests.</li><li><b>SIT</b>Connected systems are tested together.</li><li><b>UAT</b>Business users accept.</li><li><b>Pre-production / Staging</b>Close copy of live for final rehearsal.</li><li><b>Production</b>Real users and real data.</li></ol>
 <p>Names and number of environments differ between companies. Salesforce teams, for example, commonly use different sandbox types for these stages.</p>
 <h2>Environment readiness checklist</h2><ul><li>Correct build and version deployed</li><li>URLs and logins work for every role</li><li>Integrations connected or stubbed</li><li>Test data loaded</li><li>Jobs, emails and feature flags configured</li><li>Smoke test passed</li></ul>
@@ -208,7 +216,7 @@ And the customer receives a confirmation email</pre>
 </section>
 <section id="levels" data-part="Module 4: Levels and types" data-title="Test levels (phases of testing)">
 <p class="hi">Levels batate hain kis stage par aur kitne bade hisse ko test kar rahe hain.</p>
-<div class="def">A <b>test level</b> is a group of test activities organised around one stage of development, with its own objectives, basis, object and owner.</div>
+<div class="def">A <b>test level</b> is a group of test activities organised around one stage of development, with its own objectives, basis, object and owner.<br><br><i>In simple words:</i> how big a piece you are testing.</div>
 <ol class="flow"><li><b>Unit / component</b>One function or component. Usually developers.</li><li><b>Component integration</b>Components talking to each other.</li><li><b>System</b>The whole application end to end. Testers.</li><li><b>System integration (SIT)</b>Your system with other systems.</li><li><b>Acceptance (UAT)</b>Business users, before go-live.</li></ol>
 <div class="scroll"><table><tr><th>Integration approach</th><th>How</th></tr><tr><td>Big bang</td><td>Join everything at once. Hard to locate faults.</td></tr><tr><td>Top-down</td><td>Start from top modules, use stubs.</td></tr><tr><td>Bottom-up</td><td>Start from low modules, use drivers.</td></tr><tr><td>Sandwich</td><td>Both directions together.</td></tr></table></div>
 <h2>Kinds of acceptance testing</h2><ul><li><b>UAT:</b> business needs are met.</li><li><b>Operational:</b> backup, recovery, support readiness.</li><li><b>Contractual and regulatory:</b> agreed terms and laws.</li><li><b>Alpha:</b> at the maker's site. <b>Beta:</b> real users in their own setting.</li></ul>
@@ -237,7 +245,7 @@ And the customer receives a confirmation email</pre>
 </section>
 <section id="types" data-part="Module 4: Levels and types" data-title="All testing types">
 <p class="hi">Functional = system kya karta hai. Non-functional = kitna achha karta hai.</p>
-<div class="def">A <b>test type</b> is a group of activities aimed at a particular quality characteristic or objective. Any type can be performed at any level.</div>
+<div class="def">A <b>test type</b> is a group of activities aimed at a particular quality characteristic or objective. Any type can be performed at any level.<br><br><i>In simple words:</i> which quality you are checking.</div>
 <div class="scroll"><table><tr><th>Type</th><th>What it checks</th><th>Example</th></tr>
 <tr><td>Functional</td><td>Features against requirements</td><td>Transfer moves money</td></tr><tr><td>End-to-end</td><td>A full business journey</td><td>Order to invoice</td></tr><tr><td>UI / GUI</td><td>Layout, labels, controls</td><td>Button alignment</td></tr><tr><td>Usability</td><td>Ease of use</td><td>Can a new user check out?</td></tr><tr><td>Compatibility</td><td>Browsers, devices, OS</td><td>Safari and Chrome</td></tr><tr><td>Exploratory</td><td>Learn, design and test together</td><td>60 minute session on refunds</td></tr><tr><td>Ad hoc</td><td>Informal, no plan</td><td>Random clicking with experience</td></tr><tr><td>Monkey</td><td>Random input to break it</td><td>Rapid taps</td></tr><tr><td>Positive</td><td>Valid input works</td><td>Correct password</td></tr><tr><td>Negative</td><td>Invalid input handled</td><td>Wrong password</td></tr><tr><td>Data migration</td><td>Data moved correctly</td><td>Old and new record counts match</td></tr><tr><td>Database / back-end</td><td>Data stored correctly</td><td>Row created after submit</td></tr><tr><td>Localisation</td><td>Language, currency, date</td><td>DD/MM/YYYY in the UK</td></tr><tr><td>White, black, grey box</td><td>With, without or with partial knowledge of code</td><td>Testers mostly black or grey</td></tr></table></div>
 <h2>Exploratory testing charter</h2><pre>Explore the refund screen
@@ -248,7 +256,7 @@ Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
 </section>
 <section id="smoke" data-part="Module 4: Levels and types" data-title="Smoke testing and sanity testing">
 <p class="hi">Smoke: build test karne layak hai? Sanity: jo change hua wo area theek lag raha hai?</p>
-<div class="def"><b>Smoke testing</b> verifies that the most important functions of a build work well enough to justify further testing. <b>Sanity testing</b> verifies that a specific change or area behaves reasonably.</div>
+<div class="def"><b>Smoke testing</b> verifies that the most important functions of a build work well enough to justify further testing. <b>Sanity testing</b> verifies that a specific change or area behaves reasonably.<br><br><i>In simple words:</i> smoke asks "can we test this build?", sanity asks "does this change look right?".</div>
 <h2>Smoke testing</h2><p>A quick, broad check of the most critical functions in a new build. If it fails, the build is rejected and deeper testing does not start.</p>
 <div class="ex"><b>Shopping app smoke:</b> app opens → login → search product → add to cart → reach payment page → logout.</div>
 <h2>Sanity testing</h2><p>A short, narrow and focused check of a changed or fixed area, to confirm it behaves sensibly before spending more effort.</p>
@@ -259,7 +267,7 @@ Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
 </section>
 <section id="regression" data-part="Module 4: Levels and types" data-title="Regression testing and retesting">
 <p class="hi">Retest = bug fix hua ya nahi. Regression = fix ya naye change se kuch aur to nahi tuta.</p>
-<div class="def"><b>Regression</b> means something that used to work has stopped working. <b>Confirmation testing</b> (retesting) checks that a specific defect is gone.</div>
+<div class="def"><b>Regression</b> means something that used to work has stopped working. <b>Confirmation testing</b> (retesting) checks that a specific defect is gone.<br><br><i>In simple words:</i> did the change break something old?</div>
 <p><b>Regression testing</b> re-checks existing features after a change, to make sure nothing that worked before is now broken.</p>
 <p><b>When:</b> new feature, defect fix, configuration change, upgrade, integration change, environment move.</p>
 <h2>Selecting regression tests</h2><ol class="flow"><li><b>Find what changed</b>Release notes, developer input.</li><li><b>Impact analysis</b>What shares data, screens or rules with it?</li><li><b>Pick tests</b>Critical journeys, impacted areas, defect-prone areas.</li><li><b>Run and maintain</b>Remove obsolete cases, add new ones.</li></ol>
@@ -269,7 +277,7 @@ Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
 </section>
 <section id="techniques" data-part="Module 5: Test design" data-title="Test case design techniques">
 <p class="hi">Kam test cases mein zyada coverage, yahi design techniques ka kaam hai.</p>
-<div class="def">A <b>test design technique</b> is a systematic way to choose test conditions, values and cases, giving good coverage with a manageable number of tests.</div>
+<div class="def">A <b>test design technique</b> is a systematic way to choose test conditions, values and cases, giving good coverage with a manageable number of tests.<br><br><i>In simple words:</i> a smart way to pick fewer, better tests.</div>
 <div class="vm"><div>Black box: EP, BVA, decision table, state, use case, pairwise</div><div>Experience based: error guessing, exploratory, checklist</div><div>White box: statement and branch coverage</div><div>Choose by risk and input type</div></div>
 <h2>1. Equivalence partitioning (EP)</h2><p>Split inputs into groups that should behave the same, then test one value from each.</p>
 <div class="ex">Age field accepts 18–60. Partitions: below 18 (invalid) → <b>10</b>; 18–60 (valid) → <b>35</b>; above 60 (invalid) → <b>70</b>. Also: blank, text, decimals.</div>
@@ -319,7 +327,7 @@ if isExpress:          # decision B
 </section>
 <section id="cases" data-part="Module 5: Test design" data-title="Test scenarios and test cases">
 <p class="hi">Scenario = KYA test karna hai. Test case = KAISE test karna hai, step by step.</p>
-<div class="def">A <b>test scenario</b> is a high level statement of something to be tested. A <b>test case</b> is a set of preconditions, inputs, actions and expected results designed to check one condition.</div>
+<div class="def">A <b>test scenario</b> is a high level statement of something to be tested. A <b>test case</b> is a set of preconditions, inputs, actions and expected results designed to check one condition.<br><br><i>In simple words:</i> scenario is what to test, case is exactly how.</div>
 <ol class="flow"><li><b>Requirement</b>"Registered users can log in."</li><li><b>Scenario</b>"Verify login with invalid credentials."</li><li><b>Test case</b>Steps, data and expected result.</li><li><b>Execution result</b>Pass, Fail or Blocked, with evidence.</li></ol>
 <div class="scroll"><table><tr><th></th><th>Scenario</th><th>Test case</th></tr><tr><td>Detail</td><td>One line</td><td>Full steps</td></tr><tr><td>Count</td><td>Fewer</td><td>Many per scenario</td></tr><tr><td>Useful for</td><td>Coverage, Agile speed</td><td>Repeatability, audit</td></tr></table></div>
 <h2>Test case fields</h2><p>ID, title, requirement link, priority, preconditions, test data, steps, expected result, actual result, status.</p>
@@ -330,13 +338,13 @@ if isExpress:          # decision B
 </section>
 <section id="execution" data-part="Module 6: Execution" data-title="Test execution, step by step">
 <p class="hi">Execution mein discipline: smoke, priority, evidence, communication.</p>
-<div class="def"><b>Test execution</b> is running tests, comparing actual with expected results and recording the outcome with evidence.</div>
+<div class="def"><b>Test execution</b> is running tests, comparing actual with expected results and recording the outcome with evidence.<br><br><i>In simple words:</i> run it, compare it, record it.</div>
 <ol class="flow"><li><b>Check entry criteria</b></li><li><b>Smoke test the build</b></li><li><b>Run high priority cases first</b></li><li><b>Record result and evidence</b>Pass, Fail, Blocked, Not run.</li><li><b>Log defects immediately</b></li><li><b>Retest fixes</b></li><li><b>Regression</b></li><li><b>Report daily and check exit criteria</b></li></ol>
 <div class="scroll"><table><tr><th>Status</th><th>Meaning</th></tr><tr><td>Pass</td><td>Actual equals expected</td></tr><tr><td>Fail</td><td>It does not. Link a defect.</td></tr><tr><td>Blocked</td><td>Cannot run. Say what blocks it.</td></tr><tr><td>Not run</td><td>Not executed yet</td></tr><tr><td>N/A or deferred</td><td>Out of this cycle, with reason</td></tr></table></div>
 </section>
 <section id="defects" data-part="Module 6: Execution" data-title="Defects: life cycle, severity, priority">
 <p class="hi">Achhi bug report wo hai jise padhkar developer bina poochhe reproduce kar le.</p>
-<div class="def">A <b>defect</b> is a flaw in a work product that causes, or could cause, behaviour different from what is required. The <b>defect life cycle</b> is the set of states it passes through from discovery to closure.</div>
+<div class="def">A <b>defect</b> is a flaw in a work product that causes, or could cause, behaviour different from what is required. The <b>defect life cycle</b> is the set of states it passes through from discovery to closure.<br><br><i>In simple words:</i> something is wrong, and it is tracked until it is closed.</div>
 <ol class="flow loop"><li><b>New</b>Tester logs it.</li><li><b>Triage / Assigned</b>Team checks and assigns.</li><li><b>In progress</b>Developer works.</li><li><b>Fixed</b>Deployed to test environment.</li><li><b>Retest</b>Fail → Reopened.</li><li><b>Closed</b>Verified.</li></ol><p class="loopnote">Other outcomes: Rejected (not a defect), Duplicate, Deferred, Cannot reproduce</p>
 <h2>Severity and priority</h2><p><b>Severity:</b> how badly the system is affected. <b>Priority:</b> how soon to fix it.</p><div class="scroll"><table><tr><th></th><th>High priority</th><th>Low priority</th></tr><tr><th>High severity</th><td>Payment fails for everyone</td><td>Crash in a rarely used old report</td></tr><tr><th>Low severity</th><td>Company name misspelt on home page</td><td>Small alignment issue on a help page</td></tr></table></div>
 <h2>Bug report example</h2><div class="bad"><b>Poor:</b> "Cart not working."</div><pre>Title: Cart total not updated after removing coupon
@@ -353,7 +361,7 @@ Requirement: REQ-22</pre>
 </section>
 <section id="reporting" data-part="Module 6: Execution" data-title="Metrics, sign-off and production">
 <p class="hi">Report ka kaam decision mein madad karna hai, sirf numbers dikhana nahi.</p>
-<div class="def">A <b>metric</b> is a measurement used to judge progress or quality. <b>Sign-off</b> is the recorded decision that testing results and remaining risks are accepted.</div>
+<div class="def">A <b>metric</b> is a measurement used to judge progress or quality. <b>Sign-off</b> is the recorded decision that testing results and remaining risks are accepted.<br><br><i>In simple words:</i> give people facts so they can decide.</div>
 <div class="scroll"><table><tr><th>Metric</th><th>Formula</th></tr><tr><td>Execution progress</td><td>Executed / planned × 100</td></tr><tr><td>Pass rate</td><td>Passed / executed × 100</td></tr><tr><td>Requirement coverage</td><td>Requirements with tests / total × 100</td></tr><tr><td>Defect density</td><td>Defects / size (module, story points, KLOC)</td></tr><tr><td>Defect removal efficiency</td><td>Found before release / (before + after release) × 100</td></tr></table></div>
 <div class="ex">95 found before release, 5 in production: DRE = 95%.</div>
 <h2>Daily status example</h2><pre>Planned 120 | Run 80 | Pass 70 | Fail 6 | Blocked 4
@@ -363,9 +371,31 @@ Need: fix or new date by tomorrow</pre>
 <h2>Go / no-go and sign-off</h2><p>State what was tested, what was not, open defects, remaining risk and your recommendation. The accountable stakeholders make the decision.</p>
 <h2>After release</h2><ol class="flow"><li><b>Deploy</b></li><li><b>Production smoke</b>Safe checks, approved data only.</li><li><b>Monitor / hypercare</b></li><li><b>Retrospective</b>Turn escapes into new tests.</li></ol>
 </section>
+<section id="templates" data-part="Module 6: Execution" data-title="Test documents and templates">
+<p class="hi">Ye templates copy karke apne project mein use karein.</p>
+<div class="def">A <b>test document</b> records what will be tested, how, what happened and what is still at risk. Write only what someone will use.</div>
+<h2>Test plan (one page)</h2><pre>Project / release:
+In scope / out of scope:
+Levels and types:
+Environments and data:
+Entry / exit criteria:
+Roles and dates:
+Risks and mitigation:
+Defect and reporting process:</pre>
+<h2>Test case sheet</h2><pre>ID | Requirement | Title | Priority |
+Preconditions | Steps | Data |
+Expected | Actual | Status | Defect ID</pre>
+<h2>Test summary report</h2><pre>Scope tested and not tested:
+Execution: planned / run / pass / fail / blocked
+Defects by severity, open and closed:
+Known issues and workarounds:
+Residual risk:
+Recommendation: go / no-go</pre>
+<h2>Query log</h2><pre>No | Question | Raised to | Date | Answer | Status</pre>
+</section>
 <section id="tech" data-part="Module 7: Technical basics" data-title="Web, mobile, API and database basics">
 <p class="hi">Functional tester ko thoda technical knowledge bahut aage le jaata hai.</p>
-<div class="def">An <b>API</b> is an interface through which programs exchange requests and responses. A <b>database</b> is an organised store of data, queried with SQL.</div>
+<div class="def">An <b>API</b> is an interface through which programs exchange requests and responses. A <b>database</b> is an organised store of data, queried with SQL.<br><br><i>In simple words:</i> know what happens behind the screen.</div>
 <h2>How a web app works</h2><ol class="flow"><li><b>Browser / app</b>User action.</li><li><b>API request</b></li><li><b>Server</b>Applies business rules.</li><li><b>Database</b>Reads or saves.</li><li><b>Response</b>Screen updates.</li></ol>
 <p>Use browser developer tools (F12) to see console errors and network calls.</p>
 <h2>API status codes</h2><div class="scroll"><table><tr><th>Code</th><th>Meaning</th></tr><tr><td>200 / 201</td><td>OK / created</td></tr><tr><td>400</td><td>Bad request</td></tr><tr><td>401 / 403</td><td>Not authenticated / not allowed</td></tr><tr><td>404</td><td>Not found</td></tr><tr><td>500</td><td>Server error</td></tr></table></div>
@@ -378,6 +408,77 @@ JOIN customers c ON c.id = o.customer_id;</pre>
 <h2>Web checklist</h2><p>Links, forms, validation, Back and Refresh, cookies and session, different browsers, screen sizes.</p>
 <h2>Mobile checklist</h2><p>Install and update, permissions, rotate, incoming call, lose network, low battery, background and resume, different screen sizes.</p>
 <h2>Tools for manual testers</h2><p>Test management and tracking: Jira (with plugins such as Xray or Zephyr), Azure DevOps, TestRail. API: Postman. Evidence: screenshots and screen recording.</p>
+</section>
+<section id="extra" data-part="Module 7: Technical basics" data-title="Data, ETL, versions and session testing">
+<p class="hi">Ye topics aksar chhoot jaate hain.</p>
+<h2>Test data management</h2><div class="def">Creating, protecting, refreshing and cleaning the data that tests need.</div><p>Know the source, keep reusable sets, mask personal data, and avoid testers overwriting each other's records.</p>
+<h2>Data migration and ETL testing</h2><div class="def">ETL means extract, transform, load. Testing confirms data moved completely and correctly.</div><div class="scroll"><table><tr><th>Check</th><th>Example</th></tr><tr><td>Counts</td><td>10,000 source rows, loaded + rejected = 10,000</td></tr><tr><td>Mapping</td><td>"M" becomes "Male"</td></tr><tr><td>Truncation</td><td>Long names kept whole</td></tr><tr><td>Duplicates and nulls</td><td>Handled as agreed</td></tr></table></div>
+<h2>Version and configuration management</h2><p>Always record which build, configuration and data you tested. A result without a version cannot be trusted or reproduced.</p>
+<h2>Session based exploratory testing</h2><p>A time-boxed session with a charter, notes and a short debrief: what was covered, bugs found, open questions.</p>
+<h2>Intermittent defects</h2><p>Note time, user, data, device and logs. Report how often it happens, for example 2 of 10 attempts.</p>
+<h2>Communication</h2><p>Say facts, impact and what you need. "Payments are blocked since 11:00; 14 cases cannot run; we need the sandbox today to keep Friday's date."</p>
+</section>
+<section id="ex-login" data-part="Module 9: Walkthrough exercises" data-title="Walkthrough 1: Testing a login page">
+<p class="hi">Ek login page ko shuru se end tak test karna seekhiye. Har step par pehle khud socho, phir answer kholo.</p>
+<h2>Step 1: Read the requirement</h2><div class="ex"><b>US-101:</b> As a registered user I want to sign in with email and password so that I can see my account.<br>AC1: Valid details open the dashboard.<br>AC2: Wrong details show "Email or password is incorrect".<br>AC3: Both fields are mandatory.<br>AC4: Password is 8–20 characters and masked.<br>AC5: After 5 wrong attempts in a row the account is locked for 15 minutes.</div>
+<h2>Step 2: Ask questions</h2><details><summary>What would you ask before writing cases?</summary><ul><li>Is email case sensitive? Are leading and trailing spaces trimmed?</li><li>Does the attempt counter reset after a successful login?</li><li>What message appears while locked, even with the right password?</li><li>How long can a session stay idle?</li><li>Is there "Remember me", "Forgot password" or two-step verification?</li><li>Which browsers and devices?</li></ul></details>
+<p><b>Assumptions for this exercise:</b> spaces around email are trimmed, a successful login resets the counter, locked accounts show "Account locked. Try again in 15 minutes".</p>
+<h2>Step 3: Identify scenarios</h2><details><summary>Write your list, then compare</summary><ul><li>S1 Successful login</li><li>S2 Invalid credentials</li><li>S3 Mandatory fields</li><li>S4 Password length and masking</li><li>S5 Account lock and unlock</li><li>S6 Session and navigation</li><li>S7 Basic security and layout</li></ul></details>
+<h2>Step 4: Apply techniques</h2><p><b>Boundary values for password length:</b> 7, 8, 20, 21. <b>For lock:</b> 4th, 5th and 6th attempt; 14 and 15 minutes.</p>
+<div class="scroll"><table><tr><th>Decision table</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th></tr><tr><td>Account locked</td><td>Y</td><td>N</td><td>N</td><td>N</td></tr><tr><td>Email registered</td><td>–</td><td>N</td><td>Y</td><td>Y</td></tr><tr><td>Password correct</td><td>–</td><td>–</td><td>N</td><td>Y</td></tr><tr><td><b>Result</b></td><td>Lock message</td><td>Error</td><td>Error</td><td>Dashboard</td></tr></table></div>
+<h2>Step 5: Test cases</h2><div class="scroll"><table><tr><th>ID</th><th>Title</th><th>Steps and data</th><th>Expected</th><th>Priority</th></tr>
+<tr><td>TC01</td><td>Valid login</td><td>Registered email, correct password, Sign in</td><td>Dashboard opens with user's name</td><td>High</td></tr>
+<tr><td>TC02</td><td>Wrong password</td><td>Registered email, Wrong@123</td><td>Generic error, stays on page</td><td>High</td></tr>
+<tr><td>TC03</td><td>Unknown email</td><td>nobody@test.com, any password</td><td>Same generic error as TC02</td><td>High</td></tr>
+<tr><td>TC04</td><td>Both fields blank</td><td>Click Sign in</td><td>Mandatory messages on both fields</td><td>Medium</td></tr>
+<tr><td>TC05</td><td>Password of 7 characters</td><td>Enter 7 characters</td><td>Rejected with a length message or generic error, as agreed</td><td>Medium</td></tr>
+<tr><td>TC06</td><td>Masking</td><td>Type a password</td><td>Characters hidden</td><td>Medium</td></tr>
+<tr><td>TC07</td><td>Lock on 5th failure</td><td>5 wrong passwords</td><td>Lock message on the 5th</td><td>High</td></tr>
+<tr><td>TC08</td><td>Right password while locked</td><td>After TC07, correct password</td><td>Still locked</td><td>High</td></tr>
+<tr><td>TC09</td><td>Unlock</td><td>Wait 15 minutes, correct password</td><td>Dashboard opens</td><td>High</td></tr>
+<tr><td>TC10</td><td>Back after logout</td><td>Login, logout, browser Back</td><td>Protected page not usable</td><td>High</td></tr>
+<tr><td>TC11</td><td>Spaces around email</td><td>" user@test.com "</td><td>Login succeeds</td><td>Low</td></tr>
+<tr><td>TC12</td><td>Script-like input</td><td>' OR '1'='1 in password</td><td>Rejected safely, no system error shown</td><td>High</td></tr></table></div>
+<p class="tip">TC12 is only a basic input check. Run security style tests only on systems you are allowed to test.</p>
+<h2>Step 6: Execute</h2><p>Practise here. Imagine the build's behaviour in the "Observed" column and mark each result.</p>
+<div class="scroll"><table class="run"><tr><th>Case</th><th>Observed</th><th>Your result</th></tr>
+<tr data-a="Pass"><td>TC01</td><td>Dashboard opens with name</td><td><button>Not run</button></td></tr>
+<tr data-a="Fail"><td>TC03</td><td>Message says "This email is not registered"</td><td><button>Not run</button></td></tr>
+<tr data-a="Fail"><td>TC07</td><td>Lock appears on the 6th attempt</td><td><button>Not run</button></td></tr>
+<tr data-a="Pass"><td>TC08</td><td>Lock message still shown</td><td><button>Not run</button></td></tr>
+<tr data-a="Blocked"><td>TC09</td><td>Server restarted; environment unavailable</td><td><button>Not run</button></td></tr></table></div>
+<p class="ui score">Tap a button to change the result.</p>
+<h2>Step 7: Log the defects</h2><details><summary>Model bug report for TC07</summary><pre>Title: Account locks on 6th failed login, not 5th
+Environment: QA, build 1.3, Chrome
+Precondition: active user, counter at 0
+Steps: enter a wrong password 5 times
+Expected: lock message on 5th attempt (AC5)
+Actual: locked on 6th attempt
+Severity: Medium   Priority: High</pre><p>TC03 is also a defect: the message reveals which emails are registered.</p></details>
+<h2>Step 8: Summarise</h2><pre>Login testing, build 1.3
+Planned 12 | Run 11 | Pass 9 | Fail 2 | Blocked 1
+Defects: 2 (lockout count, error message)
+Not tested: unlock after 15 min (environment)
+Recommendation: fix both, retest, then regression</pre>
+<p>These summary figures are an example for the full set of 12, separate from your five-row practice.</p>
+</section>
+<section id="ex-web" data-part="Module 9: Walkthrough exercises" data-title="Walkthrough 2: Testing a practice website">
+<p class="hi">Ab ek real practice website par. Site: saucedemo.com, jo testing practice ke liye bani hai.</p>
+<p>Open <a href="https://www.saucedemo.com" target="_blank" rel="noopener">saucedemo.com</a>. Test usernames and the password are shown on its login page. The site can change, so treat the behaviour below as a guide and note what you actually see.</p>
+<h2>Step 1: Explore and map navigation</h2><ol class="flow"><li><b>Login</b>Use standard_user.</li><li><b>Products</b>Sort, open a product, add to cart.</li><li><b>Cart</b>Check items, remove, continue.</li><li><b>Checkout: your information</b>First name, last name, postal code.</li><li><b>Checkout: overview</b>Item total, tax, total.</li><li><b>Complete</b>Order confirmation.</li><li><b>Menu → Logout</b></li></ol>
+<p><b>How to explore:</b> click every link, button and menu item once, note each screen, its inputs and its outputs. That list is your test basis when there is no requirement document.</p>
+<h2>Step 2: Identify scenarios</h2><div class="scroll"><table><tr><th>Screen</th><th>Scenarios</th></tr><tr><td>Login</td><td>Valid, locked_out_user, wrong password, blank fields</td></tr><tr><td>Products</td><td>Each sort option, images, prices match detail page, add and remove</td></tr><tr><td>Cart</td><td>Badge count, remove item, items kept after navigation</td></tr><tr><td>Checkout</td><td>Each mandatory field, cancel, totals</td></tr><tr><td>Session</td><td>Logout, direct page address after logout, Back button</td></tr></table></div>
+<h2>Step 3: Write test cases</h2><div class="scroll"><table><tr><th>ID</th><th>Steps</th><th>Expected</th></tr><tr><td>WEB01</td><td>Log in as locked_out_user</td><td>Error says the user is locked out</td></tr><tr><td>WEB02</td><td>Add 2 products</td><td>Cart badge shows 2</td></tr><tr><td>WEB03</td><td>Sort price low to high</td><td>Prices ascend</td></tr><tr><td>WEB04</td><td>Checkout with blank postal code</td><td>Validation message, cannot continue</td></tr><tr><td>WEB05</td><td>Complete order with 2 items</td><td>Item total = sum of prices; total = item total + tax; confirmation shown</td></tr><tr><td>WEB06</td><td>Checkout with an empty cart</td><td>Should be prevented. Record what happens and discuss if it is a defect.</td></tr></table></div>
+<h2>Step 4: Execute and compare users</h2><p>Run the same cases with problem_user. It is built to misbehave. Find the differences yourself before reading on.</p><details><summary>Where to look</summary><p>Product images, sorting, add and remove buttons, and checkout fields.</p></details>
+<h2>Step 5: Document</h2><ul><li><b>Scenario and case sheet</b> with ID, steps, data, expected, actual, status.</li><li><b>Evidence:</b> screenshot for each failure.</li><li><b>Defect log:</b> one defect per report.</li><li><b>Summary:</b> tested, not tested, results, risks, recommendation.</li></ul>
+</section>
+<section id="ex-design" data-part="Module 9: Walkthrough exercises" data-title="Walkthrough 3: Design technique drills">
+<p class="hi">Chhote drills. Pehle paper par solve karo.</p>
+<h2>Drill 1: EP and BVA</h2><p>Order quantity must be 1 to 10.</p><details><summary>Answer</summary><p>Partitions: below 1, 1–10, above 10, non-numbers. Values: 0, 1, 10, 11, plus 5, -1, 2.5, blank, "abc".</p></details>
+<h2>Drill 2: Decision table</h2><p>10% off for members. £5 off with a coupon. Both can apply. Order £100.</p><details><summary>Answer (assume percentage first, then coupon)</summary><div class="scroll"><table><tr><th>Member</th><th>Coupon</th><th>Pay</th></tr><tr><td>N</td><td>N</td><td>£100</td></tr><tr><td>N</td><td>Y</td><td>£95</td></tr><tr><td>Y</td><td>N</td><td>£90</td></tr><tr><td>Y</td><td>Y</td><td>£85</td></tr></table></div><p>The order of discounts changes the result (coupon first gives £85.50). Ask the BA.</p></details>
+<h2>Drill 3: State transition</h2><p>Leave request: Draft → Submitted → Approved or Rejected. Draft can be deleted.</p><details><summary>Answer</summary><p>Valid: submit, approve, reject, delete draft. Invalid: approve a draft, delete an approved request, approve a rejected one, submit twice.</p></details>
+<h2>Drill 4: Scenarios for a search box</h2><details><summary>Answer</summary><p>Exact match, partial, no result, blank, different case, spaces, special characters, very long text, pagination, sort and filter with search.</p></details>
+<h2>Drill 5: ATM cash withdrawal</h2><details><summary>Answer</summary><p>Valid amount; more than balance; over daily limit; not a multiple of the note value; machine out of cash; wrong PIN; timeout; card left in; network drop after debit (money must not be lost).</p></details>
 </section>
 <section id="career" data-part="Module 8: Career" data-title="Career roadmap for freshers and switchers">
 <p class="hi">Career change karne walon ke liye: aapka purana domain knowledge aapki taakat hai.</p>
@@ -453,6 +554,9 @@ $('q').addEventListener('input',()=>{
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
 $('page').addEventListener('click',e=>{const a=e.target.closest('.cards a');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});
+$('page').addEventListener('click',e=>{const b=e.target.closest('.run button');if(!b)return;const o=['Not run','Pass','Fail','Blocked'];b.textContent=o[(o.indexOf(b.textContent)+1)%4];
+const r=[...$('page').querySelectorAll('.run tr[data-a]')],done=r.filter(x=>x.querySelector('button').textContent!=='Not run').length,ok=r.filter(x=>x.querySelector('button').textContent===x.dataset.a).length;
+$('page').querySelector('.score').textContent=done<r.length?done+' of '+r.length+' marked':ok+' of '+r.length+' correct'+(ok<r.length?'. Check the observed result against the requirement again.':'. Well done.')});
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 $('prev').onclick=()=>go(ch[cur-1].id);$('next').onclick=()=>go(ch[cur+1].id);
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
