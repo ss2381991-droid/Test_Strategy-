@@ -105,7 +105,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-plan">30-Day Plan</button><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -3550,6 +3550,9 @@ npx playwright test api.spec.ts</pre>
 <section id="iv-api" data-phase="api" data-part="API 6: Practice and interview" data-title="API testing interview questions">
 <p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is API testing?</summary><p>Checking an API's responses, data, rules, security and performance without the UI.</p></details><details><summary>REST vs SOAP?</summary><p>REST is a style that usually uses JSON over HTTP; SOAP is a strict XML protocol with a WSDL.</p></details><details><summary>PUT vs PATCH?</summary><p>PUT replaces the whole resource; PATCH changes only the fields sent.</p></details><details><summary>POST vs PUT?</summary><p>POST usually creates and is not idempotent; PUT replaces at a known address and is idempotent.</p></details><details><summary>401 vs 403?</summary><p>401 means not authenticated; 403 means authenticated but not allowed.</p></details><details><summary>400 vs 422?</summary><p>400 is a malformed or invalid request; 422 is well formed but breaks a rule. Follow the specification.</p></details><details><summary>What is idempotency and why test it?</summary><p>Repeats leave the same state; it matters for retries and payments.</p></details><details><summary>What do you validate in a response?</summary><p>Status, headers, values, schema, errors, side effects and time.</p></details><details><summary>How do you test without documentation?</summary><p>Ask developers, inspect the browser network tab, explore carefully and write down what you learn.</p></details><details><summary>How do you pass a token between requests in Postman?</summary><p>Save it in an environment variable from a post-response script and use it in the Authorization header.</p></details><details><summary>What is contract testing?</summary><p>Verifying provider and consumer agree on the interface.</p></details><details><summary>How do you test an asynchronous API?</summary><p>Check the 202, then poll or receive the callback, with a timeout and failure cases.</p></details><details><summary>How would you test pagination?</summary><p>First, last, out of range pages, limits, totals, no duplicates or gaps.</p></details><details><summary>How do you run Postman tests in CI?</summary><p>Postman CLI or Newman with an environment file and secrets from the pipeline.</p></details><details><summary>A request returns 200 but data is not saved. What do you do?</summary><p>Read it back, check logs and database, and report with request and response.</p></details><details><summary>What is the difference between a path and a query parameter?</summary><p>Path identifies a resource; query filters, sorts or pages it.</p></details>
 </section>
+<section id="sp-start" data-phase="plan" data-part="Start here" data-title="Interview study plan">
+<p class="hi">Interview kab hai aur kaunsa role hai, chuno. App har din ka target bana dega.</p><div class="splan"></div><h2>How each day works</h2><ol class="flow"><li><b>Read</b>The chapters for the day.</li><li><b>Say it aloud</b>Explain each topic in your own words, with an example from your work or practice.</li><li><b>Practise</b>Do the quiz or lab listed.</li><li><b>Tick it off</b>Your progress is saved on this device.</li></ol><p class="tip">If you miss a day, carry on from the oldest unticked task. Do not skip the revision days.</p>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Sample dekho, apni details bharo, PDF download karo.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -3587,7 +3590,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['manual','auto','api','perf','mobile','db','a11y','resume'];
+const PH=['plan','manual','auto','api','perf','mobile','db','a11y','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -3625,7 +3628,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+({api:'API',manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({plan:'Study plan',api:'API',manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -3637,6 +3640,74 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('.quiz button');
 const right=b.dataset.ok==='1';b.classList.add(right?'ok':'no');b.textContent+=right?' ✓':' ✗';if(!right){const c=q.querySelector('[data-ok="1"]');c.classList.add('ok');c.textContent+=' ✓'}
 const all=[...$('page').querySelectorAll('.quiz')],done=all.filter(x=>x.dataset.done);
 $('page').querySelector('.qscore').textContent='Score: '+done.filter(x=>x.querySelector('button.ok')&&!x.querySelector('button.no')).length+' of '+done.length+' answered'});
+const TRACKS={
+ fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9','db:1 2','api:1 2','auto:basics','perf:1','resume:1 2']],
+ auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6']],
+ sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6']],
+ lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10','auto:1 2 6','api:1 4','perf:1 3 5','a11y:1 4']]
+};
+const chapters=()=>[...document.querySelectorAll('#book section')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('template').forEach(t=>t.remove());
+ return{id:s.id,ph:s.dataset.phase||'manual',part:s.dataset.part,title:s.dataset.title,words:c.textContent.split(/\s+/).length}});
+function planDays(track,n){
+ const all=chapters(),study=[],iv=[],quizzes=[];
+ TRACKS[track][1].forEach(spec=>{const[ph,mods]=spec.split(':');
+  mods.split(' ').forEach(m=>all.filter(c=>c.ph===ph&&(m==='basics'?c.part.startsWith('Automation basics'):new RegExp(' '+m+':').test(c.part))).forEach(c=>{
+   if(/interview/i.test(c.title)){iv.push(c);return}
+   const quiz=c.id.startsWith('mq-');if(quiz)quizzes.push(c);
+   study.push({key:c.id,id:c.id,text:quiz?c.title+': '+c.part:c.title,min:quiz?15:Math.round(c.words/90)+4+(/lab|walkthrough|exercise/i.test(c.title)?20:0)});
+  }));
+ });
+ ['interview','iv-manual'].forEach(id=>{const c=all.find(x=>x.id===id);if(c&&!iv.some(x=>x.id===id))iv.unshift(c)});
+ const rev=Math.max(2,Math.round(n*.2)),sd=n-rev,total=study.reduce((a,t)=>a+t.min,0);
+ const days=Array.from({length:n},()=>[]);let cum=0;
+ study.forEach(t=>{days[Math.min(sd-1,Math.floor((cum+t.min/2)/total*sd))].push(t);cum+=t.min});
+ const add=(d,key,text,min,id)=>days[d].push({key,text,min,id});
+ for(let d=6;d<sd;d+=7)add(d,'week'+d,'Weekly review: retake the quizzes of the last 7 days and reread weak topics',30);
+ iv.forEach((c,i)=>add(sd+Math.floor(i*(rev-1)/iv.length),c.id,'Answer aloud: '+c.title,30,c.id));
+ quizzes.forEach((c,i)=>add(sd+i%(rev-1),'re-'+c.id,'Revision quiz: '+c.part,8,c.id));
+ const talk=['Practise "Tell me about yourself" in 2 minutes','Prepare 3 stories (situation, task, action, result): a serious defect, a tight deadline, a disagreement'];
+ if(track==='lead')talk.push('Prepare examples: estimating testing, reporting risk to stakeholders, mentoring and hiring, improving a process');
+ talk.forEach((t,i)=>add(sd+i%(rev-1),'talk'+i,t,25));
+ add(n-2,'mock','Full mock interview with a friend, or record yourself (45 minutes)',45);
+ add(n-1,'last1','Light revision only: your notes and weak topics',30);
+ add(n-1,'last2','Read the job description again and write 3 questions to ask them',15);
+ return{days,study:sd};
+}
+function planUI(){
+ const box=$('page').querySelector('.splan');
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const s=Object.assign({track:'fresher',n:30,start:iso(new Date()),done:{}},load('th-plan',{}));
+ if(!TRACKS[s.track])s.track='fresher';
+ const keep=()=>save('th-plan',s);
+ (function draw(){
+  box.textContent='';const form=el('div',null,'rform');
+  const field=(label,input)=>{const l=el('label',label);l.append(input);form.append(l)};
+  const sel=el('select');sel.id='sp-track';Object.entries(TRACKS).forEach(([k,v])=>{const o=el('option',v[0]);o.value=k;sel.append(o)});sel.value=s.track;
+  const num=el('input');num.id='sp-days';num.type='number';num.min=7;num.max=90;num.value=s.n;
+  const st=el('input');st.id='sp-start-date';st.type='date';st.value=s.start;
+  sel.onchange=()=>{s.track=sel.value;keep();draw()};
+  num.onchange=()=>{s.n=Math.min(90,Math.max(7,Math.round(+num.value)||30));keep();draw()};
+  st.onchange=()=>{if(st.value){s.start=st.value;keep();draw()}};
+  field('Your role',sel);field('Days until the interview (7 to 90)',num);field('Start date',st);box.append(form);
+  const p=planDays(s.track,s.n),all=p.days.flat(),mins=all.reduce((a,t)=>a+t.min,0),done=all.filter(t=>s.done[t.key]).length;
+  const first=new Date(s.start+'T00:00:00'),today=Math.round((new Date(iso(new Date())+'T00:00:00')-first)/864e5);
+  const late=p.days.slice(0,Math.max(0,today)).flat().filter(t=>!s.done[t.key]).length;
+  const per=Math.round(mins/s.n);
+  box.append(el('p','About '+Math.round(mins/60)+' hours in total, about '+per+' minutes a day. Done '+done+' of '+all.length+' tasks ('+Math.round(done/all.length*100)+'%).'+(late?' '+late+' tasks are overdue.':''),'tip'));
+  if(per>180)box.append(el('p','That is more than 3 hours a day. Add days, or do the main chapters first and leave tool labs.','bad'));
+  p.days.forEach((tasks,i)=>{
+   const d=new Date(first);d.setDate(d.getDate()+i);
+   const det=el('details'),left=tasks.filter(t=>!s.done[t.key]).length;det.open=i===Math.min(s.n-1,Math.max(0,today));
+   const head=()=>'Day '+(i+1)+' · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+(i>=p.study?' · Revision':'')+' · '+tasks.reduce((a,t)=>a+t.min,0)+' min'+(i===today?' · Today':'')+(tasks.every(t=>s.done[t.key])&&tasks.length?' ✓':'');
+   const sum=el('summary',head());det.append(sum);
+   if(!tasks.length)det.append(el('p','Catch up or rest.'));
+   tasks.forEach(t=>{const row=el('p'),c=el('input');c.type='checkbox';c.checked=!!s.done[t.key];c.setAttribute('aria-label','Done: '+t.text);
+    c.onchange=()=>{if(c.checked)s.done[t.key]=1;else delete s.done[t.key];keep();sum.textContent=head()};
+    const a=el(t.id?'a':'span',t.text);if(t.id)a.href='#'+t.id;row.append(c,' ',a,el('small',' ('+t.min+' min)'));det.append(row)});
+   box.append(det);
+  });
+ })();
+}
 const SAMPLES={"fresher": ["Fresher", "Computer science graduate seeking a junior tester role. Practised test design, defect reporting and SQL on a self built project.", "Manual testing, test case design, Jira, SQL basics, Agile awareness", "", "Testing portfolio: demo shopping site\nWrote 30 test cases and 5 defect reports", "B.Tech / BSc, University, Year"], "switcher": ["Career switcher", "Operations professional moving into testing, with strong domain knowledge and attention to detail. Trained in manual testing and SQL basics.", "Process analysis, UAT support, test case design, SQL basics, communication", "Operations Executive | Company | 2020 - 2026\nChecked daily records and resolved exceptions\nSupported UAT for a system change", "Practice project: test pack for a demo site", "Degree, University, Year"], "junior": ["1 to 3 years", "QA engineer with 2 years in functional and regression testing of web applications in Agile teams.", "Functional and regression testing, API testing with Postman, SQL, Jira", "QA Engineer | Company | 2024 - Present\nDesigned and ran test cases for each sprint\nLogged and retested defects\nMaintained the regression pack", "", "B.Tech, University, Year"], "senior": ["4 to 7 years", "Senior test analyst experienced in test planning, risk based testing and mentoring.", "Test planning, risk based testing, SIT and UAT support, API and database testing, mentoring", "Senior Test Analyst | Company | 2022 - Present\nOwned test approach for releases\nMentored junior testers\nReported quality risks to stakeholders\n\nTest Analyst | Company | 2019 - 2022\nRan functional and regression testing", "", "Degree, University, Year"], "lead": ["Lead or manager", "Test lead with 10 years in quality engineering, leading teams, planning releases and managing stakeholders.", "Test strategy, estimation, team leadership, UAT management, metrics, stakeholder management", "Test Lead | Company | 2021 - Present\nLed a QA team across releases\nOwned estimates, test plans and sign-off reporting\nRan hiring and onboarding\n\nQA Engineer | Company | 2016 - 2021\nDelivered testing in Scrum teams", "", "Degree, University, Year"]};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
@@ -3644,6 +3715,7 @@ function setup(){
  const t=$('page').querySelector('template.bank');
  if(t){const all=t.content.textContent.split('\n').map(l=>{const i=l.indexOf('=');return{a:l.slice(0,i),q:l.slice(i+1)}});run($('page').querySelector('.mq'),all,all)}
  if($('page').querySelector('.rform'))fill();
+ if($('page').querySelector('.splan'))planUI();
 }
 function run(box,all,set){
  const qs=shuffle(set.slice()),wrong=[];let n=0,score=0;
@@ -3716,7 +3788,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start'};
+const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start',plan:'sp-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
