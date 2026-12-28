@@ -3176,13 +3176,13 @@ Secret storage=Keeping keys in a vault or pipeline secrets</template><div class=
 <p class="hi">Jab do systems jude hon, to beech ki galtiyan test karo.</p><div class="scroll"><table><tr><th>Situation</th><th>Check</th></tr><tr><td>Dependency is down</td><td>Sensible error, no half saved data</td></tr><tr><td>Slow response</td><td>Timeout and message</td></tr><tr><td>Retry</td><td>No duplicate (idempotency key)</td></tr><tr><td>Async job (202)</td><td>Poll status until done or timeout</td></tr><tr><td>Webhook</td><td>Signature, retry, duplicate and out of order events</td></tr><tr><td>Rate limit</td><td>429 and Retry-After</td></tr><tr><td>Versioning</td><td>Old clients still work</td></tr><tr><td>Pagination while data changes</td><td>No missing or repeated rows</td></tr></table></div><div class="ex"><b>Mock or stub:</b> a fake version of a dependency that returns agreed answers, used when the real system is not ready or costs money.</div>
 </section>
 <section id="api-defect" data-phase="api" data-part="API 4: Test design and validation" data-title="Reporting an API defect">
-<p class="hi">Request aur response saath lagao.</p><pre>Title: POST /orders accepts quantity 0 and creates an order
-Environment: local practice API
-Request:  POST /orders   {"productId":1,"quantity":0}
+<p class="hi">Request aur response saath lagao.</p><pre>Title: POST /bookings accepts a date in the past
+Environment: test
+Request:  POST /bookings   {"roomId":4,"date":"2020-01-01"}
           Authorization: Bearer &lt;masked&gt;
 Expected: 400 validation_failed
-Actual:   201, order 1002 created with total 0
-Impact:   empty orders in reports and fulfilment
+Actual:   201, booking 512 created
+Impact:   invalid bookings in reports and billing
 Evidence: request, response, time, correlation id</pre><p class="tip">Mask tokens, passwords and personal data before attaching logs.</p>
 </section>
 <section id="api-salesforce" data-phase="api" data-part="API 4: Test design and validation" data-title="Salesforce REST API">
@@ -3337,7 +3337,9 @@ curl -i -X DELETE http://localhost:3000/customers/3 \
 <p class="hi">Khud banao, phir sample se compare karo.</p><ol class="flow"><li><b>Create environment</b>baseUrl = http://localhost:3000.</li><li><b>Login request</b>Save token with a script.</li><li><b>CRUD requests</b>POST, GET, PATCH, PUT, DELETE, GET.</li><li><b>Add at least two tests each</b></li><li><b>Negative folder</b>401, 403, 400, 409, 415, 405, 422.</li><li><b>Run the collection</b>All green.</li><li><b>Compare with api-collection.json</b>23 requests.</li></ol>
 </section>
 <section id="api-lab-bugs" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 3: find the planted bugs">
-<p class="hi">Server mein jaan boojh kar 2 bugs hain. Dhoondo.</p><ul><li>Hint 1: test the boundaries of order quantity</li><li>Hint 2: compare what POST and PATCH do with a duplicate value</li></ul><details><summary>Show answers</summary><ul><li>POST /orders accepts quantity 0 and creates an order with total 0 (expected 400)</li><li>PATCH /customers/{id} allows an email that another customer already uses (expected 409)</li></ul></details>
+<p class="hi">Server mein jaan boojh kar 2 bugs hain. Dhoondo.</p><ul><li>Hint 1: test the boundaries of order quantity</li><li>Hint 2: compare what POST and PATCH do with a duplicate value</li></ul><details><summary>Show answers</summary><p class="tip">Run node api-server.js. Send both requests with Authorization: Bearer admin-token-123 and Content-Type: application/json.</p><h2>Bug 1: quantity 0 creates an order</h2><pre>POST http://localhost:3000/orders
+{"productId": 1, "quantity": 0}</pre><div class="scroll"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Expected</td><td>400 validation_failed</td></tr><tr><td>Actual</td><td>201 Created, an order with total 0</td></tr><tr><td>Cause</td><td>The code rejects only q < 0; it should reject q < 1</td></tr><tr><td>Technique</td><td>Boundary values: -1, 0, 1</td></tr><tr><td>Impact</td><td>Empty orders in reports and fulfilment</td></tr></table></div><h2>Bug 2: PATCH saves a duplicate email</h2><pre>PATCH http://localhost:3000/customers/2
+{"email": "asha@example.com"}</pre><div class="scroll"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Expected</td><td>409 duplicate_email (customer 1 already uses it)</td></tr><tr><td>Actual</td><td>200 OK, two customers now share the email</td></tr><tr><td>Cause</td><td>POST and PUT check for duplicates, PATCH does not</td></tr><tr><td>Technique</td><td>Test each rule on every method that writes data</td></tr><tr><td>Impact</td><td>Mixed up login, notifications and records</td></tr></table></div><p class="tip">Afterwards send POST /reset to restore the data.</p></details>
 </section>
 <section id="api-lab-pw" data-phase="api" data-part="API 6: Practice and interview" data-title="Exercise 4: API test with Playwright">
 <p class="hi">Wahi test code mein.</p><pre>// Run the server first (node api-server.js), then: npx playwright test api.spec.ts
