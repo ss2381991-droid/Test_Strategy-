@@ -465,6 +465,9 @@ if isExpress:          # decision B
 <h2>7. RACI for testing</h2><p>R does, A is accountable (one person), C is consulted, I is informed.</p><div class="scroll"><table><tr><th>Task</th><th>Tester</th><th>Test lead</th><th>BA</th><th>Business</th></tr><tr><td>Test cases</td><td>R</td><td>A</td><td>C</td><td>I</td></tr><tr><td>UAT sign-off</td><td>C</td><td>C</td><td>C</td><td>A/R</td></tr></table></div>
 <h2>8. Test coverage matrix</h2><p>Modules against test types (smoke, functional, regression, UAT), with counts or status in each cell.</p>
 </section>
+<section id="rtm" data-phase="manual" data-part="Module 4: Test design" data-title="Traceability matrix (RTM) in detail">
+<p class="hi">RTM batata hai ki har requirement test hui ya nahi, aur defect kis requirement se juda hai.</p><div class="def">A <b>Requirements Traceability Matrix</b> is a table that links each requirement to its test cases, results and defects.<br><br><i>In simple words:</i> proof that nothing was missed.</div><div class="scroll"><table><tr><th>Type</th><th>Direction</th><th>Answers</th></tr><tr><td>Forward</td><td>Requirement to test case</td><td>Is every requirement tested?</td></tr><tr><td>Backward</td><td>Test case to requirement</td><td>Is any test or feature not asked for?</td></tr><tr><td>Bidirectional</td><td>Both ways</td><td>Coverage and impact of change</td></tr></table></div><h2>Example</h2><div class="scroll"><table><tr><th>Req ID</th><th>Requirement</th><th>Test cases</th><th>Run status</th><th>Defects</th><th>Coverage</th></tr><tr><td>REQ-01</td><td>Log in with email and password</td><td>TC-01, TC-02</td><td>Passed</td><td>None</td><td>Covered and passed</td></tr><tr><td>REQ-02</td><td>Lock after 5 wrong tries</td><td>TC-03</td><td>Failed</td><td>DEF-12</td><td>Covered, failing</td></tr><tr><td>REQ-03</td><td>Reset password by email</td><td>TC-04, TC-05</td><td>Not run</td><td>None</td><td>Covered, not run</td></tr><tr><td>REQ-04</td><td>Remember me for 30 days</td><td>None</td><td>-</td><td>-</td><td>GAP</td></tr></table></div><h2>How to build one</h2><ol class="flow"><li><b>List requirements with ids</b>From stories, BRD or FRD.</li><li><b>Link test cases</b>One requirement may need many.</li><li><b>Add results after execution</b></li><li><b>Link defects</b></li><li><b>Review gaps</b>Before sign off.</li><li><b>Update on every change</b></li></ol><div class="ex"><b>Coverage</b> = requirements with at least one test case / total requirements. Here 3 / 4 = 75%. Passed = 1 / 4 = 25%.</div><ul><li>Used in sign off and audits</li><li>Used for impact analysis: REQ-02 changes, so rerun TC-03</li><li>In Jira, Azure DevOps or a test tool, links create it automatically</li></ul>
+</section>
 <section id="mq-4" data-phase="manual" data-part="Module 4: Test design" data-title="Module quiz: Test design">
 <p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Equivalence partitioning=Test one value from each group that behaves alike
 Boundary value analysis=Test values at the edges of ranges
@@ -598,6 +601,18 @@ Evidence: screenshot, video, logs
 Requirement: REQ-22</pre>
 <h2>Triage and root cause</h2><p>Triage decides validity, severity, priority and owner. Root cause analysis asks why it happened: unclear requirement, coding, configuration, data, environment or missed test. The "5 whys" keeps asking why until you reach a process fix.</p>
 <p><b>Defect leakage:</b> defects that escape to a later stage, especially production.</p>
+</section>
+<section id="def-life" data-phase="manual" data-part="Module 6: Test execution" data-title="Defect life cycle in detail">
+<p class="hi">Bug log hone se close hone tak ka poora safar.</p><ol class="flow"><li><b>New</b>Tester logs it with evidence.</li><li><b>Triage</b>Valid? Severity, priority, owner.</li><li><b>Assigned / Open</b>Developer accepts it.</li><li><b>In progress</b>Developer fixes.</li><li><b>Fixed</b>Code change done.</li><li><b>Ready for test</b>Deployed to the test environment.</li><li><b>Retest</b>Tester repeats the steps.</li><li><b>Closed or Reopened</b>Pass closes it; fail reopens it.</li></ol><div class="scroll"><table><tr><th>Status</th><th>Meaning</th><th>Who moves it</th><th>Tester action</th></tr><tr><td>New</td><td>Just raised</td><td>Tester</td><td>Give clear steps</td></tr><tr><td>Assigned</td><td>Has an owner</td><td>Lead or triage</td><td>Answer questions</td></tr><tr><td>In progress</td><td>Being fixed</td><td>Developer</td><td>Prepare retest data</td></tr><tr><td>Fixed</td><td>Fix made</td><td>Developer</td><td>Wait for deployment</td></tr><tr><td>Retest</td><td>In test environment</td><td>Tester</td><td>Retest and check around it</td></tr><tr><td>Closed</td><td>Verified</td><td>Tester</td><td>Add to regression if useful</td></tr><tr><td>Reopened</td><td>Still fails</td><td>Tester</td><td>Attach new evidence</td></tr><tr><td>Rejected</td><td>Not a defect</td><td>Developer or triage</td><td>Check requirement; agree or explain</td></tr><tr><td>Duplicate</td><td>Already logged</td><td>Triage</td><td>Link to the original</td></tr><tr><td>Deferred</td><td>Fix in a later release</td><td>Product owner</td><td>Record the risk in the report</td></tr><tr><td>Cannot reproduce</td><td>Developer cannot see it</td><td>Developer</td><td>Share data, build, video</td></tr></table></div><p class="tip">Status names differ between tools and teams. Follow your project workflow.</p>
+</section>
+<section id="def-sevpri" data-phase="manual" data-part="Module 6: Test execution" data-title="Severity and priority in detail">
+<p class="hi">Severity = nuksaan kitna bada. Priority = kitni jaldi theek karna.</p><div class="scroll"><table><tr><th>Severity</th><th>Meaning</th><th>Example</th></tr><tr><td>S1 Critical</td><td>Crash, data loss or main journey blocked, no workaround</td><td>Nobody can pay</td></tr><tr><td>S2 Major</td><td>Important feature broken, hard workaround</td><td>Discount calculated wrongly</td></tr><tr><td>S3 Moderate</td><td>Feature partly wrong, easy workaround</td><td>Sort order incorrect</td></tr><tr><td>S4 Minor</td><td>Cosmetic</td><td>Spacing or small text issue</td></tr></table></div><div class="scroll"><table><tr><th>Priority</th><th>Fix when</th></tr><tr><td>P1</td><td>Immediately</td></tr><tr><td>P2</td><td>In this sprint or release</td></tr><tr><td>P3</td><td>Soon, when capacity allows</td></tr><tr><td>P4</td><td>Backlog</td></tr></table></div><div class="scroll"><table><tr><th></th><th>Severity</th><th>Priority</th></tr><tr><td>Question</td><td>How bad?</td><td>How soon?</td></tr><tr><td>Usually set by</td><td>Tester</td><td>Product owner or triage</td></tr><tr><td>Changes with time?</td><td>Rarely</td><td>Often, near a release</td></tr></table></div><h2>The four combinations</h2><div class="scroll"><table><tr><th>Combination</th><th>Example</th></tr><tr><td>High severity, high priority</td><td>Login fails for all users</td></tr><tr><td>High severity, low priority</td><td>Crash in a report used once a year</td></tr><tr><td>Low severity, high priority</td><td>Wrong company logo on the home page</td></tr><tr><td>Low severity, low priority</td><td>Misaligned icon on a help page</td></tr></table></div><p class="tip">Scales differ by project. Write the definitions in the test plan so people stop arguing about them.</p>
+</section>
+<section id="def-triage" data-phase="manual" data-part="Module 6: Test execution" data-title="Defect triage">
+<p class="hi">Triage meeting mein tay hota hai: kaun sa bug pehle, kaun fix karega.</p><div class="def"><b>Defect triage</b> is a regular review where the team checks new and open defects and decides validity, severity, priority, owner and target release.</div><div class="scroll"><table><tr><th>Who attends</th><th>What they bring</th></tr><tr><td>Test lead or manager</td><td>Runs the meeting, risk and test impact</td></tr><tr><td>Product owner or BA</td><td>Business impact and priority</td></tr><tr><td>Dev lead</td><td>Cause, effort, owner</td></tr><tr><td>Tester</td><td>Steps and evidence</td></tr></table></div><ol class="flow"><li><b>Before</b>Remove duplicates, check steps and evidence.</li><li><b>Review critical and new first</b></li><li><b>Decide</b>Fix now, later, reject, or need more information.</li><li><b>Assign owner and target</b></li><li><b>Review old and reopened items</b></li><li><b>Share actions</b>Short notes after the meeting.</li></ol><h2>Sample triage board</h2><div class="scroll"><table><tr><th>Defect</th><th>Severity</th><th>Priority</th><th>Decision</th><th>Owner</th></tr><tr><td>DEF-12 account not locking</td><td>S2</td><td>P1</td><td>Fix in this sprint</td><td>Ravi</td></tr><tr><td>DEF-15 footer typo</td><td>S4</td><td>P3</td><td>Backlog</td><td>Meera</td></tr><tr><td>DEF-16 cannot reproduce</td><td>S3</td><td>-</td><td>Tester to add video</td><td>Tester</td></tr></table></div><ul><li>Time box it, for example 30 minutes</li><li>Discuss decisions, fix problems outside the meeting</li><li>Track: open by severity, age, reopen rate</li></ul><h2>Questions triage asks</h2><ul><li>Who is affected and how often?</li><li>Is there a workaround?</li><li>What is the risk of the fix?</li><li>Can we release with it?</li></ul>
+</section>
+<section id="def-5whys" data-phase="manual" data-part="Module 6: Test execution" data-title="Root cause analysis and 5 whys">
+<p class="hi">"Kyun?" baar baar poochho jab tak asli wajah na mile.</p><div class="def"><b>5 whys</b> is a root cause technique: ask why repeatedly until you reach a cause you can act on. Five is a guide; it may take three or seven.</div><h2>Example</h2><div class="scroll"><table><tr><th>Step</th><th>Answer</th></tr><tr><td>Problem</td><td>Customers were charged twice</td></tr><tr><td>Why 1</td><td>The Pay button sent two requests</td></tr><tr><td>Why 2</td><td>The button stayed active while waiting</td></tr><tr><td>Why 3</td><td>The story did not say what happens on double click</td></tr><tr><td>Why 4</td><td>Nobody raised it in refinement</td></tr><tr><td>Why 5</td><td>The team has no checklist for payment stories</td></tr><tr><td>Action</td><td>Add a payment checklist; disable button; make the API idempotent; add a regression test</td></tr></table></div><div class="scroll"><table><tr><th>Do</th><th>Avoid</th></tr><tr><td>Use facts and logs</td><td>Guessing</td></tr><tr><td>Look at the process</td><td>Blaming a person</td></tr><tr><td>Give each action an owner and date</td><td>Stopping at "human error"</td></tr><tr><td>Check the action worked</td><td>Writing it and forgetting</td></tr></table></div><h2>Fishbone categories</h2><div class="scroll"><table><tr><th>Category</th><th>Ask</th></tr><tr><td>Requirements</td><td>Unclear or missing?</td></tr><tr><td>Code</td><td>Logic or review gap?</td></tr><tr><td>Test</td><td>Scenario or data missed?</td></tr><tr><td>Environment</td><td>Configuration different?</td></tr><tr><td>Process</td><td>Step skipped?</td></tr><tr><td>People</td><td>Knowledge or time gap?</td></tr></table></div>
 </section>
 <section id="regression" data-part="Module 6: Test execution" data-title="Regression testing and retesting">
 <p class="hi">Retest = bug fix hua ya nahi. Regression = fix ya naye change se kuch aur to nahi tuta.</p>
@@ -2068,6 +2083,166 @@ Nightly run=Scheduled full suite outside working hours
 Secrets store=Safe place for passwords used by pipelines
 Flaky rate=Share of results that are unreliable</template><div class="mq"></div>
 </section>
+<section id="js-start" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="JavaScript basics: variables and types">
+<p class="hi">Automation ke liye itna JavaScript aana chahiye.</p><ol class="flow"><li><b>Install Node.js</b>From nodejs.org.</li><li><b>Save code as demo.js</b></li><li><b>Run: node demo.js</b></li></ol><pre>const name = "Asha";       // cannot be reassigned
+let count = 1;             // can change
+count = count + 1;
+
+const price = 9.5;         // number
+const active = true;       // boolean
+const nothing = null;      // empty on purpose
+let later;                 // undefined
+
+console.log(typeof name, typeof price, typeof active);   // string number boolean
+console.log(`${name} has ${count} items`);               // Asha has 2 items</pre><div class="scroll"><table><tr><th>Keyword</th><th>Use</th></tr><tr><td>const</td><td>Default choice</td></tr><tr><td>let</td><td>When the value changes</td></tr><tr><td>var</td><td>Old style; avoid</td></tr></table></div>
+</section>
+<section id="js-flow" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Conditions, loops and functions">
+<p class="hi">Test mein decision aur repeat.</p><pre>console.log(5 == "5");      // true  (converts the type)
+console.log(5 === "5");     // false (use === in tests)
+
+const total = 120;
+if (total &gt;= 100) {
+  console.log("Free delivery");
+} else {
+  console.log("Delivery 5");
+}
+
+for (let i = 1; i &lt;= 3; i++) console.log("Attempt " + i);</pre><pre>function add(a, b) {
+  return a + b;
+}
+const vat = (amount, rate = 0.2) =&gt; amount * rate;   // arrow function
+
+console.log(add(2, 3));   // 5
+console.log(vat(50));     // 10</pre>
+</section>
+<section id="js-data" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Arrays and objects">
+<p class="hi">Test data zyaadatar array aur object hota hai.</p><pre>const users = [
+  { email: "a@test.com", role: "admin" },
+  { email: "b@test.com", role: "viewer" }
+];
+
+console.log(users.length);                               // 2
+console.log(users[0].email);                             // a@test.com
+console.log(users.find(u =&gt; u.role === "viewer").email); // b@test.com
+console.log(users.map(u =&gt; u.role));                     // [ 'admin', 'viewer' ]
+console.log(users.filter(u =&gt; u.role === "admin").length); // 1
+
+for (const { email, role } of users) console.log(email, role);</pre><div class="scroll"><table><tr><th>Method</th><th>Gives</th></tr><tr><td>find</td><td>First match</td></tr><tr><td>filter</td><td>All matches</td></tr><tr><td>map</td><td>New list from each item</td></tr><tr><td>forEach / for of</td><td>Do something with each</td></tr></table></div>
+</section>
+<section id="js-str" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Strings, numbers and JSON">
+<p class="hi">Screen se text nikal kar compare karna.</p><pre>const msg = "  Order #1001 placed  ";
+console.log(msg.trim());                       // Order #1001 placed
+console.log(msg.includes("placed"));           // true
+console.log(msg.match(/\d+/)[0]);              // 1001
+console.log(Number("£45.50".replace("£", "")));  // 45.5
+console.log("A,B,C".split(","));               // [ 'A', 'B', 'C' ]
+console.log(JSON.parse('{"id":7}').id);        // 7
+console.log(JSON.stringify({ ok: true }));     // {"ok":true}</pre>
+</section>
+<section id="js-async" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="async, await and error handling">
+<p class="hi">Sabse important: browser ka kaam time leta hai, isliye await.</p><div class="def">A <b>promise</b> is a result that arrives later. <b>await</b> pauses the async function until it arrives.</div><pre>const wait = ms =&gt; new Promise(done =&gt; setTimeout(done, ms));
+
+async function run() {
+  console.log("start");
+  await wait(100);          // pause until the promise finishes
+  console.log("after wait");
+  try {
+    throw new Error("Element not found");
+  } catch (err) {
+    console.log("Caught: " + err.message);
+  } finally {
+    console.log("clean up");
+  }
+}
+run();</pre><p class="tip">A missing await is a very common cause of flaky or falsely passing Playwright tests.</p>
+</section>
+<section id="js-pom" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Classes and modules (Page Object)">
+<p class="hi">Ek page = ek class.</p><pre>class LoginPage {
+  constructor(page) {
+    this.page = page;
+  }
+  async login(email, password) {
+    await this.page.getByLabel("Email").fill(email);
+    await this.page.getByLabel("Password").fill(password);
+    await this.page.getByRole("button", { name: "Log in" }).click();
+  }
+}
+module.exports = { LoginPage };   // other files can require() it</pre><pre>const { LoginPage } = require("./login-page");
+// inside a test
+await new LoginPage(page).login("qa@test.com", "Pass@123");</pre>
+</section>
+<section id="loc-dom" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Element identification: DOM and locator choice">
+<p class="hi">Locator = element dhoondne ka address.</p><div class="def">The <b>DOM</b> is the tree of elements the browser builds from the page. A <b>locator</b> picks an element from that tree.</div><ol class="flow"><li><b>Open DevTools</b>F12, or right click and Inspect.</li><li><b>Pick the element</b></li><li><b>Read its tag, attributes and text</b></li><li><b>Write a locator</b></li><li><b>Check it matches exactly one</b>Ctrl+F in the Elements tab, or $x("...") and $$("...") in the Console.</li></ol><h2>Sample page used in the next chapters</h2><pre>&lt;form id="login-form"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="text" data-testid="email"&gt;
+  &lt;label for="pwd"&gt;Password&lt;/label&gt;
+  &lt;input id="pwd" name="password" type="password"&gt;
+  &lt;button type="submit" class="btn primary"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;
+&lt;a href="/forgot"&gt;Forgot password?&lt;/a&gt;
+&lt;table id="orders"&gt;
+  &lt;tr&gt;&lt;th&gt;Order&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1001&lt;/td&gt;&lt;td&gt;Paid&lt;/td&gt;&lt;td&gt;&lt;button&gt;View&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1002&lt;/td&gt;&lt;td&gt;Pending&lt;/td&gt;&lt;td&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="scroll"><table><tr><th>Preference</th><th>Example</th></tr><tr><td>1 Role, label or text the user sees</td><td>getByRole("button", { name: "Log in" })</td></tr><tr><td>2 Test id</td><td>[data-testid="email"]</td></tr><tr><td>3 Stable id or name</td><td>#email</td></tr><tr><td>4 CSS</td><td>form .btn</td></tr><tr><td>5 XPath</td><td>when you must move around the tree</td></tr></table></div>
+</section>
+<section id="loc-xpath" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="XPath step by step">
+<p class="hi">XPath se tree mein upar, neeche, side mein ja sakte hain.</p><pre>//tag[@attribute="value"]
+
+/   direct child          //  anywhere below
+@   attribute             *   any tag
+..  parent                [1] position (starts at 1)</pre><div class="scroll"><table><tr><th>XPath (on the sample page)</th><th>Meaning</th></tr><tr><td>//input[@id="email"]</td><td>By attribute</td></tr><tr><td>//input[@name="password"]</td><td>Another attribute</td></tr><tr><td>//button[text()="Log in"]</td><td>Exact text</td></tr><tr><td>//a[contains(text(),"Forgot")]</td><td>Part of the text</td></tr><tr><td>//a[starts-with(@href,"/for")]</td><td>Attribute starts with</td></tr><tr><td>//button[contains(@class,"primary")]</td><td>Part of a class</td></tr><tr><td>//input[@type="text" and @name="email"]</td><td>Two conditions</td></tr><tr><td>//form[@id="login-form"]//input</td><td>Any input inside the form</td></tr><tr><td>//label[text()="Email"]/following-sibling::input[1]</td><td>Input after a label</td></tr><tr><td>//td[text()="1002"]/following-sibling::td[1]</td><td>Cell next to order 1002</td></tr><tr><td>//td[text()="1002"]/parent::tr//button</td><td>Button in the row of order 1002</td></tr><tr><td>//button[text()="View"]/ancestor::tr</td><td>Row that holds a button</td></tr><tr><td>//table[@id="orders"]//tr[last()]</td><td>Last row</td></tr><tr><td>(//table[@id="orders"]//button)[1]</td><td>First of all matches</td></tr><tr><td>//table[@id="orders"]//tr[td]</td><td>Data rows only</td></tr></table></div><div class="scroll"><table><tr><th>Absolute XPath</th><th>Relative XPath</th></tr><tr><td>/html/body/form/input[1]</td><td>//input[@id="email"]</td></tr><tr><td>Breaks when layout changes</td><td>Preferred</td></tr></table></div><div class="scroll"><table><tr><th>Axis</th><th>Moves to</th></tr><tr><td>parent::</td><td>One level up</td></tr><tr><td>ancestor::</td><td>Any level up</td></tr><tr><td>child::</td><td>One level down</td></tr><tr><td>descendant::</td><td>Any level down</td></tr><tr><td>following-sibling::</td><td>Next on the same level</td></tr><tr><td>preceding-sibling::</td><td>Earlier on the same level</td></tr></table></div>
+</section>
+<section id="loc-css" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="CSS selectors and Playwright locators">
+<p class="hi">CSS chhota aur tez padhne wala.</p><div class="scroll"><table><tr><th>CSS selector</th><th>Meaning</th></tr><tr><td>#email</td><td>By id</td></tr><tr><td>.btn.primary</td><td>By classes</td></tr><tr><td>input[name="password"]</td><td>By attribute</td></tr><tr><td>[data-testid="email"]</td><td>By test id</td></tr><tr><td>#login-form input</td><td>Inside another element</td></tr><tr><td>#orders tr:last-child button</td><td>Button in the last row</td></tr><tr><td>a[href^="/for"]</td><td>Attribute starts with</td></tr></table></div><pre>page.getByRole("button", { name: "Log in" })
+page.getByLabel("Email")
+page.getByTestId("email")
+page.locator("#email")
+page.locator('//td[text()="1002"]/parent::tr//button')
+page.getByRole("row", { name: /1002/ }).getByRole("button")</pre><div class="scroll"><table><tr><th>XPath</th><th>CSS</th></tr><tr><td>Can go up to a parent</td><td>Mainly goes down</td></tr><tr><td>Can match by text</td><td>Cannot match by text</td></tr><tr><td>Often longer</td><td>Shorter</td></tr></table></div>
+</section>
+<section id="loc-hard" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Tricky elements and other basic concepts">
+<p class="hi">Dynamic id, iframe, shadow DOM, waits.</p><div class="scroll"><table><tr><th>Problem</th><th>Approach</th></tr><tr><td>Id changes every load</td><td>Use label, role, text or a stable part: contains(@id,"email")</td></tr><tr><td>Many matches</td><td>Narrow by parent row or section</td></tr><tr><td>Inside an iframe</td><td>Switch to the frame: page.frameLocator("iframe")</td></tr><tr><td>Shadow DOM (common in Salesforce)</td><td>XPath does not cross it; Playwright CSS and role locators pierce open shadow roots</td></tr><tr><td>Loads late</td><td>Wait for a condition, never a fixed sleep</td></tr><tr><td>New tab or popup</td><td>Wait for the new page event</td></tr><tr><td>Native alert</td><td>Register a dialog handler</td></tr></table></div><h2>Words every automation tester should know</h2><div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Assertion</td><td>Check of expected against actual</td></tr><tr><td>Fixture</td><td>Setup and clean up shared by tests</td></tr><tr><td>Hook</td><td>Code run before or after tests</td></tr><tr><td>Headless</td><td>Browser without a window</td></tr><tr><td>Git</td><td>Version control for test code</td></tr><tr><td>Pipeline</td><td>Automatic build and test steps</td></tr><tr><td>Flaky test</td><td>Passes and fails without a code change</td></tr><tr><td>Data driven</td><td>Same test with many data rows</td></tr></table></div>
+</section>
+<section id="mq-32" data-phase="auto" data-part="Automation basics: JavaScript and XPath" data-title="Module quiz: JavaScript and XPath">
+<p class="hi">37 sawal. Har baar order badalta hai.</p><template class="bank">const=Declares a name that cannot be reassigned
+let=Declares a variable that can change
+var=Old style declaration best avoided
+Strict equality=Compares value and type
+typeof=Tells the type of a value
+Template literal=Backtick string that can include variables
+Arrow function=Short function written with an arrow
+Array=Ordered list of values
+Object=Named properties and their values
+find=Returns the first matching item
+filter=Returns all matching items
+map=Builds a new list from each item
+JSON.parse=Turns JSON text into an object
+JSON.stringify=Turns an object into JSON text
+trim=Removes spaces at both ends
+split=Breaks a string into a list
+Promise=Result that becomes available later
+await=Pauses an async function until a promise settles
+async=Marks a function that returns a promise
+try catch=Handles an error without stopping the run
+finally=Block that runs whether or not an error happened
+Class=Blueprint for creating objects
+module.exports=Makes code available to other files
+DOM=Tree of elements built by the browser
+Locator=Address used to find an element
+XPath double slash=Search anywhere below
+XPath at sign=Refers to an attribute
+contains()=Matches part of a value
+text()=Matches the text of an element
+following-sibling=Later element on the same level
+ancestor=Any element higher up the tree
+Absolute XPath=Path that starts at the html root
+CSS hash sign=Selects by id
+CSS dot=Selects by class
+data-testid=Attribute added to help testing
+iframe=Page embedded inside another page
+Shadow DOM=Hidden subtree inside a component</template><div class="mq"></div>
+</section>
 <section id="pw-1" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 1: setup and first run">
 <p class="hi">Playwright Microsoft ka open source web automation tool hai.</p><div class="def"><b>Playwright</b> drives Chromium, Firefox and WebKit, and its test runner adds assertions, parallel runs, retries and reports. It is also available for Python, Java and .NET.</div><p>This training uses TypeScript. You need a current Node.js (22, 24 or 26).</p><pre>npm init playwright@latest
 npx playwright test
@@ -3004,7 +3179,7 @@ Location: /customers/3
   &lt;city&gt;London&lt;/city&gt;
 &lt;/customer&gt;</pre><p class="tip">null, missing key and empty string "" are three different things. Test all three.</p>
 </section>
-<section id="mq-32" data-phase="api" data-part="API 1: Foundations" data-title="Module quiz: Foundations">
+<section id="mq-33" data-phase="api" data-part="API 1: Foundations" data-title="Module quiz: Foundations">
 <p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">API=Agreed way for programs to talk to each other
 Client=Side that sends the request
 Server=Side that processes and answers
@@ -3076,7 +3251,7 @@ OPTIONS /customers/1     -&gt; 204, Allow: GET, HEAD, PUT, PATCH, DELETE, OPTION
 <section id="api-status" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="Status codes">
 <p class="hi">2 = ho gaya, 3 = kahin aur dekho, 4 = aapki galti, 5 = server ki galti.</p><div class="scroll"><table><tr><th>Code</th><th>Name</th><th>When</th></tr><tr><td>200</td><td>OK</td><td>Successful read or update</td></tr><tr><td>201</td><td>Created</td><td>New resource made</td></tr><tr><td>202</td><td>Accepted</td><td>Work will finish later</td></tr><tr><td>204</td><td>No Content</td><td>Success, nothing to return</td></tr><tr><td>301</td><td>Moved Permanently</td><td>New address</td></tr><tr><td>304</td><td>Not Modified</td><td>Use your cached copy</td></tr><tr><td>400</td><td>Bad Request</td><td>Malformed or invalid input</td></tr><tr><td>401</td><td>Unauthorized</td><td>Not authenticated</td></tr><tr><td>403</td><td>Forbidden</td><td>Authenticated but not allowed</td></tr><tr><td>404</td><td>Not Found</td><td>No such resource</td></tr><tr><td>405</td><td>Method Not Allowed</td><td>Wrong method for this URL</td></tr><tr><td>409</td><td>Conflict</td><td>Duplicate or clashing state</td></tr><tr><td>412</td><td>Precondition Failed</td><td>Record changed since you read it</td></tr><tr><td>415</td><td>Unsupported Media Type</td><td>Wrong Content-Type</td></tr><tr><td>422</td><td>Unprocessable Content</td><td>Valid format but breaks a business rule</td></tr><tr><td>429</td><td>Too Many Requests</td><td>Rate limit hit</td></tr><tr><td>500</td><td>Internal Server Error</td><td>Unhandled server problem</td></tr><tr><td>502</td><td>Bad Gateway</td><td>Upstream gave a bad answer</td></tr><tr><td>503</td><td>Service Unavailable</td><td>Down or overloaded</td></tr><tr><td>504</td><td>Gateway Timeout</td><td>Upstream too slow</td></tr></table></div><div class="ex"><b>Defect examples:</b> 200 with {"error":"failed"} in the body. 500 for a missing field. 404 where 401 is documented.</div><p class="tip">The API specification decides the exact code. Test against it, and raise unclear cases early.</p>
 </section>
-<section id="mq-33" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="Module quiz: HTTP methods and status codes">
+<section id="mq-34" data-phase="api" data-part="API 2: HTTP methods and status codes" data-title="Module quiz: HTTP methods and status codes">
 <p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">GET=Method that reads data
 POST=Method that creates a resource or runs an action
 PUT=Method that replaces the whole resource
@@ -3120,7 +3295,7 @@ CRUD=Create, read, update and delete
 <section id="api-security" data-phase="api" data-part="API 3: Authentication and security" data-title="Security basics for API testers">
 <p class="hi">Screen par button chhupana security nahi hai.</p><div class="scroll"><table><tr><th>Risk (from OWASP API Security Top 10)</th><th>Simple test</th></tr><tr><td>Broken object level authorisation</td><td>Change the id to someone else's</td></tr><tr><td>Broken authentication</td><td>Weak, reused or expired tokens</td></tr><tr><td>Broken object property level authorisation</td><td>Send extra fields such as isAdmin; look for secret fields in responses</td></tr><tr><td>Unrestricted resource consumption</td><td>Huge limit, large body, rapid calls</td></tr><tr><td>Broken function level authorisation</td><td>Call admin methods as a normal user</td></tr><tr><td>Server side request forgery</td><td>Where the API fetches a URL you give</td></tr><tr><td>Security misconfiguration</td><td>Stack traces, debug endpoints, open CORS</td></tr><tr><td>Improper inventory</td><td>Old versions such as /v1 still open</td></tr></table></div><p class="tip">Only security test systems you have written permission to test. Specialist testing is a separate skill.</p><p><a href="https://owasp.org/API-Security/" target="_blank" rel="noopener">OWASP API Security project</a></p>
 </section>
-<section id="mq-34" data-phase="api" data-part="API 3: Authentication and security" data-title="Module quiz: Authentication and security">
+<section id="mq-35" data-phase="api" data-part="API 3: Authentication and security" data-title="Module quiz: Authentication and security">
 <p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Authentication=Proving who you are
 Authorisation=Deciding what you may do
 API key=Secret string that identifies a calling application
@@ -3188,7 +3363,7 @@ Evidence: request, response, time, correlation id</pre><p class="tip">Mask token
 <section id="api-salesforce" data-phase="api" data-part="API 4: Test design and validation" data-title="Salesforce REST API">
 <p class="hi">Salesforce QA ke liye sabse kaam ki cheez.</p><div class="scroll"><table><tr><th>Action</th><th>Method and path</th><th>Success</th></tr><tr><td>List API versions</td><td>GET /services/data/</td><td>200</td></tr><tr><td>Create record</td><td>POST /services/data/vXX.0/sobjects/Account/</td><td>201</td></tr><tr><td>Read record</td><td>GET .../sobjects/Account/{id}</td><td>200</td></tr><tr><td>Update fields</td><td>PATCH .../sobjects/Account/{id}</td><td>204</td></tr><tr><td>Delete</td><td>DELETE .../sobjects/Account/{id}</td><td>204</td></tr><tr><td>Upsert by external id</td><td>PATCH .../sobjects/Account/Ext_Id__c/{value}</td><td>201 created, 200 updated</td></tr><tr><td>SOQL query</td><td>GET .../query?q=SELECT+Id,Name+FROM+Account</td><td>200</td></tr></table></div><ul><li>Get an OAuth access token through a connected or external client app, then send it as a Bearer token</li><li>Use the instance URL returned with the token</li><li>Test as different profiles: object, field and record access must be respected</li><li>Check validation rules, flows and triggers fire for API changes too</li><li>Watch API limits; use Composite or Bulk API for volume</li></ul><p class="tip">Replace vXX.0 with a version from the first call. Use a sandbox, never production.</p><p><a href="https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/" target="_blank" rel="noopener">Salesforce REST API Developer Guide</a></p>
 </section>
-<section id="mq-35" data-phase="api" data-part="API 4: Test design and validation" data-title="Module quiz: Test design and validation">
+<section id="mq-36" data-phase="api" data-part="API 4: Test design and validation" data-title="Module quiz: Test design and validation">
 <p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Positive test=Valid input that should succeed
 Negative test=Invalid input that should be rejected cleanly
 Boundary value test=Values at and next to the limits
@@ -3281,7 +3456,7 @@ newman run api-collection.json -e api-environment.json -d customers.csv</pre><di
 <section id="api-pm-more" data-phase="api" data-part="API 5: Postman" data-title="Mocks, documentation, monitors and other tools">
 <p class="hi">Backend ready nahi? Mock se testing shuru karo.</p><div class="scroll"><table><tr><th>Feature</th><th>Use</th></tr><tr><td>Mock server</td><td>Returns saved examples before the real API exists</td></tr><tr><td>Import OpenAPI or cURL</td><td>Creates requests for you</td></tr><tr><td>Documentation</td><td>Readable docs from a collection</td></tr><tr><td>Monitor</td><td>Runs a collection on a schedule</td></tr><tr><td>Cookies and Console</td><td>Debug sessions and real traffic</td></tr><tr><td>Code snippet</td><td>Turns a request into cURL or other languages</td></tr></table></div><h2>Other API tools</h2><div class="scroll"><table><tr><th>Tool</th><th>Good for</th></tr><tr><td>cURL</td><td>Quick command line calls</td></tr><tr><td>Bruno, Insomnia</td><td>Alternative clients</td></tr><tr><td>SoapUI, ReadyAPI</td><td>SOAP and REST</td></tr><tr><td>REST Assured</td><td>Java automation</td></tr><tr><td>Playwright request</td><td>API and UI in one test</td></tr><tr><td>JMeter, k6</td><td>API performance</td></tr><tr><td>Swagger UI</td><td>Try an API from its specification</td></tr></table></div>
 </section>
-<section id="mq-36" data-phase="api" data-part="API 5: Postman" data-title="Module quiz: Postman">
+<section id="mq-37" data-phase="api" data-part="API 5: Postman" data-title="Module quiz: Postman">
 <p class="hi">33 sawal. Har baar order badalta hai.</p><template class="bank">Postman=Tool to build, send, test and automate API requests
 Workspace=Area that holds your collections and environments
 Collection=Saved group of requests
