@@ -105,7 +105,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -116,7 +116,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 <tr><td>Fresher</td><td>Modules 1 to 8 in order, then the walkthroughs and interview questions.</td></tr><tr><td>Moving from another career</td><td>Module 1, test cases, defects, walkthroughs, career roadmap. Then the rest.</td></tr><tr><td>1–3 years in testing</td><td>Modules 2, 4 and 6, then API and SQL basics.</td></tr><tr><td>5–10+ years</td><td>Modules 2, 3, 7 and 8.</td></tr></table></div>
 <h2>The complete testing flow</h2>
 <ol class="flow"><li><b>ROM and workshop</b>Estimate, ask questions, agree criteria. <a href="#early">Open chapter</a></li><li><b>Test planning</b>Scope, approach, risks, dates. <a href="#plan">Open chapter</a></li><li><b>Test design</b>Scenarios, cases, data, traceability. <a href="#cases">Open chapter</a></li><li><b>Environment and build</b>Setup, access, test data. <a href="#env">Open chapter</a></li><li><b>Smoke test</b>Is the build stable? <a href="#smoke">Open chapter</a></li><li><b>Execution</b>Run cases and record results. <a href="#execution">Open chapter</a></li><li><b>Defects</b>Log, triage, fix, retest. <a href="#defects">Open chapter</a></li><li><b>Regression</b>Nothing else broke. <a href="#regression">Open chapter</a></li><li><b>UAT</b>Business users accept. <a href="#uat">Open chapter</a></li><li><b>Sign-off</b>Report and go / no-go. <a href="#reporting">Open chapter</a></li><li><b>Production deployment</b>Deploy, verify, hypercare. <a href="#deploy">Open chapter</a></li></ol>
-<h2>Other phases</h2><p>Performance testing is in its own tab at the top. Accessibility has its own tab. Automation testing is not covered yet.</p>
+<h2>Other phases</h2><p>Performance testing is in its own tab at the top. Accessibility and automation have their own tabs.</p>
 </section>
 <section id="basics" data-part="Module 1: Foundations" data-title="What is software testing">
 <p class="hi">Testing ka matlab sirf bug dhoondhna nahi. Ye quality ki information dena hai, taaki team sahi decision le sake.</p>
@@ -327,7 +327,7 @@ Refinement=Session to clarify and size upcoming work</template><div class="mq"><
 with partly returned orders
 to discover calculation problems
 Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
-<p>Performance has its own tab. Accessibility has its own tab. Security and automation are not covered yet.</p>
+<p>Performance has its own tab. Accessibility and automation have their own tabs. Security testing is not covered yet.</p>
 </section>
 <section id="mq-3" data-phase="manual" data-part="Module 3: Test planning" data-title="Module quiz: Test planning">
 <p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Test strategy=High level testing approach for an organisation or programme
@@ -1963,6 +1963,409 @@ Overlay widget=Add-on that does not by itself make a site conform</template><div
 <section id="iv-a11y" data-phase="a11y" data-part="Accessibility 5: Practice and interview" data-title="Accessibility interview questions">
 <p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is accessibility testing?</summary><p>Checking that people with disabilities can use the product.</p></details><details><summary>What are the POUR principles?</summary><p>Perceivable, operable, understandable, robust.</p></details><details><summary>Difference between A, AA and AAA?</summary><p>Increasing conformance levels; AA is the usual target.</p></details><details><summary>Which version of WCAG would you test against?</summary><p>2.2 AA unless the contract or law names another.</p></details><details><summary>Can automation cover accessibility?</summary><p>Only partly. Keyboard, screen reader and judgement checks are manual.</p></details><details><summary>How do you test keyboard access?</summary><p>Tab through the journey checking order, visible focus, activation and traps.</p></details><details><summary>What contrast is required?</summary><p>4.5:1 for normal text, 3:1 for large text and UI parts.</p></details><details><summary>What is ARIA and when do you use it?</summary><p>Attributes for assistive technology, used when native HTML cannot do the job.</p></details><details><summary>Which screen readers have you used?</summary><p>Answer honestly and describe a flow you tested.</p></details><details><summary>How do you handle an image?</summary><p>Meaningful images need a text alternative; decorative ones an empty alt.</p></details><details><summary>How do you prioritise accessibility defects?</summary><p>By whether users can finish key tasks, how many journeys are hit and the legal level.</p></details><details><summary>What is new in WCAG 2.2?</summary><p>Focus not obscured, dragging, target size, consistent help, redundant entry, accessible authentication.</p></details><details><summary>What is an accessibility statement?</summary><p>A published account of conformance, gaps, alternatives and contact.</p></details><details><summary>Accessibility vs usability?</summary><p>Accessibility removes barriers for disabled people; usability is ease of use for intended users. They overlap.</p></details><details><summary>How do you shift accessibility left?</summary><p>Targets in requirements, design review, criteria in stories and checked components.</p></details><details><summary>How do you test on mobile?</summary><p>TalkBack and VoiceOver, large text, orientation, target size and gesture alternatives.</p></details>
 </section>
+<section id="au-start" data-phase="auto" data-part="Start here" data-title="Automation testing: start here">
+<p class="hi">Automation = software se software test karwana, baar baar, jaldi.</p><ol class="flow"><li><b>Understand why</b>Goals and value.</li><li><b>Select what to automate</b></li><li><b>Choose a tool</b></li><li><b>Design a framework</b></li><li><b>Write and review tests</b></li><li><b>Run in CI</b></li><li><b>Analyse results</b></li><li><b>Maintain</b></li></ol><p class="tip">Tool training: Playwright (web), Copado Robotic Testing and Provar (mainly Salesforce).</p>
+</section>
+<section id="au-why" data-phase="auto" data-part="Automation 1: Foundations" data-title="Why automation testing">
+<p class="hi">Kyun karein, aur kab nahi.</p><div class="def"><b>Test automation</b> uses software to run tests, compare actual with expected results and report them.<br><br><i>In simple words:</i> the computer repeats the checks for you.</div><div class="scroll"><table><tr><th>Benefit</th><th>Meaning</th></tr><tr><td>Fast feedback</td><td>Results on every build</td></tr><tr><td>Repeatable</td><td>Same steps every time</td></tr><tr><td>Coverage</td><td>More data, browsers and combinations</td></tr><tr><td>Frees testers</td><td>More time for exploratory testing</td></tr><tr><td>Earlier detection</td><td>Runs inside the pipeline</td></tr></table></div><div class="scroll"><table><tr><th>Limit</th><th>Meaning</th></tr><tr><td>Cost</td><td>Building and maintaining takes effort</td></tr><tr><td>Only checks what you wrote</td><td>No curiosity or judgement</td></tr><tr><td>Flakiness</td><td>Unstable tests destroy trust</td></tr><tr><td>Not a replacement</td><td>Manual and exploratory testing still matter</td></tr></table></div><h2>Return on investment</h2><pre>Saving per run   = manual hours - automated run and analysis hours
+Break even runs  = build hours / (saving per run - maintenance per run)
+
+Example: build 40 h, manual 8 h, automated analysis 1 h,
+maintenance 1 h per run
+40 / (7 - 1) = 6.7, so it pays back on the 7th run</pre>
+</section>
+<section id="au-what" data-phase="auto" data-part="Automation 1: Foundations" data-title="What to automate and what not">
+<p class="hi">Sab kuch automate karna galti hai.</p><div class="scroll"><table><tr><th>Automate</th><th>Keep manual</th></tr><tr><td>Smoke and regression</td><td>Exploratory testing</td></tr><tr><td>Stable, business critical journeys</td><td>Features still changing daily</td></tr><tr><td>Data driven checks</td><td>One time checks</td></tr><tr><td>API and business rules</td><td>Usability and look and feel</td></tr><tr><td>Cross browser repeats</td><td>Judgement such as clear wording</td></tr><tr><td>Repetitive data setup</td><td>Captcha and similar human checks (use a test bypass)</td></tr></table></div><h2>Scoring a candidate (1 to 5 each)</h2><div class="scroll"><table><tr><th>Case</th><th>Frequency</th><th>Risk</th><th>Stability</th><th>Ease</th><th>Total</th></tr><tr><td>Login</td><td>5</td><td>5</td><td>5</td><td>5</td><td>20</td></tr><tr><td>Yearly archive report</td><td>1</td><td>3</td><td>4</td><td>2</td><td>10</td></tr></table></div><p>Automate the highest totals first.</p><h2>Test pyramid</h2><p>Many unit tests, a good layer of API tests, a few UI journeys.</p>
+</section>
+<section id="au-types" data-phase="auto" data-part="Automation 1: Foundations" data-title="Types of test automation">
+<p class="hi">Sirf UI automation nahi hota.</p><div class="scroll"><table><tr><th>Type</th><th>What it automates</th><th>Common tools</th></tr><tr><td>Unit</td><td>Functions and classes</td><td>JUnit, pytest, Jest, Apex tests</td></tr><tr><td>API</td><td>Requests and responses</td><td>Postman and Newman, REST Assured, Playwright</td></tr><tr><td>UI web</td><td>Browser journeys</td><td>Playwright, Selenium, Cypress</td></tr><tr><td>Salesforce</td><td>Lightning UI and metadata</td><td>Provar, Copado Robotic Testing, ACCELQ, Tosca</td></tr><tr><td>Mobile</td><td>App journeys</td><td>Appium, Espresso, XCUITest</td></tr><tr><td>Smoke and regression</td><td>Selected suites</td><td>Any of the above</td></tr><tr><td>Data</td><td>Database and ETL checks</td><td>SQL with a test runner</td></tr><tr><td>Performance</td><td>Load</td><td>JMeter, k6 (see Performance tab)</td></tr><tr><td>Accessibility</td><td>Rule scans</td><td>axe</td></tr><tr><td>Visual</td><td>Screenshot differences</td><td>Playwright screenshots</td></tr></table></div>
+</section>
+<section id="mq-27" data-phase="auto" data-part="Automation 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Test automation=Using software to run tests and compare results
+ROI=Value gained compared with the cost of automating
+Break even=Point where savings cover the build effort
+Regression suite=The most common first target for automation
+Smoke suite=Short automated check run on every build
+Exploratory testing=Activity best kept manual
+Usability=Quality that needs human judgement
+Unit test=Automates a single function or class
+API test=Automates requests and responses
+UI test=Automates a browser or app journey
+Test pyramid=Many unit, fewer API, fewest UI tests
+Flakiness=Passing and failing without a code change
+Maintenance=Ongoing effort to keep scripts working
+Stable feature=Better automation candidate than a changing one
+Data driven check=Same logic repeated with many inputs
+Repeatability=Same steps executed identically each time
+Fast feedback=Knowing quickly that a build broke something
+Selenium=Long established open source browser automation
+Cypress=JavaScript web testing tool
+Playwright=Browser automation from Microsoft
+Appium=Open source mobile automation
+Espresso=Android native UI test framework
+XCUITest=Apple native UI test framework
+Tosca=Model based commercial tool from Tricentis
+ACCELQ=Commercial codeless automation platform
+JUnit=Unit test framework for Java
+pytest=Test framework for Python
+REST Assured=Java library for API testing
+Newman=Runs Postman collections from the command line
+Apex test=Unit testing inside Salesforce
+Visual testing=Comparing screenshots for unintended change</template><div class="mq"></div>
+</section>
+<section id="au-life" data-phase="auto" data-part="Automation 2: Framework and design" data-title="Automation life cycle">
+<p class="hi">Automation bhi ek project hai.</p><ol class="flow"><li><b>Feasibility</b>Can the app be automated? Stable locators?</li><li><b>Tool selection</b>Proof of concept on a hard scenario.</li><li><b>Plan</b>Scope, people, environment, data.</li><li><b>Framework design</b></li><li><b>Script and review</b></li><li><b>Execute in CI</b></li><li><b>Report and maintain</b></li></ol><h2>Tool selection questions</h2><ul><li>Which technologies must it test?</li><li>Who will write and maintain tests?</li><li>Licence and running cost</li><li>CI and reporting integration</li><li>Support and community</li></ul>
+</section>
+<section id="au-frame" data-phase="auto" data-part="Automation 2: Framework and design" data-title="Framework types">
+<p class="hi">Framework = tests ko organise karne ka tareeka.</p><div class="scroll"><table><tr><th>Type</th><th>Idea</th><th>Trade off</th></tr><tr><td>Linear (record and playback)</td><td>Steps in one script</td><td>Fast to start, hard to maintain</td></tr><tr><td>Modular</td><td>Reusable functions</td><td>Less repetition</td></tr><tr><td>Data driven</td><td>Same test, many data rows</td><td>Great coverage</td></tr><tr><td>Keyword driven</td><td>Readable action words</td><td>Needs a keyword library</td></tr><tr><td>Hybrid</td><td>Mix of the above</td><td>Most common</td></tr><tr><td>BDD</td><td>Given / When / Then linked to code</td><td>Good only if business reads it</td></tr><tr><td>Page Object Model</td><td>One class per screen</td><td>UI change fixed in one place</td></tr></table></div><h2>Folder example</h2><pre>tests/        test cases
+pages/        page objects
+data/         test data
+fixtures/     setup and teardown
+reports/      results
+config        environments</pre>
+</section>
+<section id="au-design" data-phase="auto" data-part="Automation 2: Framework and design" data-title="Locators, waits and flaky tests">
+<p class="hi">Zyaadatar automation yahin tootta hai.</p><div class="scroll"><table><tr><th>Locator priority</th><th>Why</th></tr><tr><td>Role, label, visible text</td><td>What the user sees</td></tr><tr><td>Dedicated test id</td><td>Stable and intentional</td></tr><tr><td>CSS</td><td>Acceptable when stable</td></tr><tr><td>XPath by position</td><td>Last resort</td></tr></table></div><h2>Waits</h2><p>Wait for a condition, such as an element being visible or a response arriving. Avoid fixed sleeps.</p><h2>Why tests are flaky</h2><ul><li>Fixed sleeps</li><li>Tests depending on each other</li><li>Shared or changing data</li><li>Animations and slow environments</li><li>Weak locators</li></ul><p>Fix or quarantine a flaky test. Do not keep rerunning until it passes.</p><h2>Good test rules</h2><ul><li>Independent</li><li>One clear purpose</li><li>Creates and cleans its own data</li><li>Has a real assertion</li><li>Secrets never stored in code</li></ul>
+</section>
+<section id="au-ci" data-phase="auto" data-part="Automation 2: Framework and design" data-title="CI/CD, Git and reporting">
+<p class="hi">Automation ka asli fayda pipeline mein.</p><ol class="flow"><li><b>Commit</b></li><li><b>Build</b></li><li><b>Unit and API tests</b></li><li><b>Deploy to test</b></li><li><b>UI smoke</b></li><li><b>Nightly regression</b></li><li><b>Report and gate</b></li></ol><h2>Git basics</h2><pre>git clone &lt;url&gt;
+git switch -c feature/login-tests
+git add .
+git commit -m "Add login tests"
+git push -u origin feature/login-tests
+# then open a pull request</pre><h2>Metrics worth reporting</h2><ul><li>Pass rate and real failures</li><li>Flaky rate</li><li>Run time</li><li>Coverage of critical journeys</li><li>Maintenance effort</li></ul>
+</section>
+<section id="mq-28" data-phase="auto" data-part="Automation 2: Framework and design" data-title="Module quiz: Framework and design">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Framework=Structure and rules for organising automated tests
+Linear framework=Recorded steps in one script
+Modular framework=Tests built from reusable functions
+Data driven framework=Test logic separated from data rows
+Keyword driven framework=Tests written as action words
+Hybrid framework=Combination of framework styles
+BDD=Given When Then scenarios linked to code
+Page Object Model=One class for each screen
+Assertion=Check that compares actual with expected
+Locator=Way to identify an element
+Test id=Attribute added for stable automation
+Explicit wait=Waiting for a specific condition
+Fixed sleep=Common cause of slow and flaky tests
+Setup=Steps run before a test
+Teardown=Cleanup run after a test
+Test isolation=Tests do not depend on each other
+Quarantine=Setting aside an unstable test until fixed
+Proof of concept=Trial of a tool on a hard scenario
+Feasibility study=Deciding whether the app can be automated
+CI=Automatically building and testing each change
+CD=Automatically delivering builds to environments
+Quality gate=Result that must pass before promotion
+Git=Version control system
+Branch=Separate line of work in Git
+Pull request=Request to review and merge changes
+Commit=Saved set of changes
+Headless=Running a browser without a visible window
+Parallel execution=Running tests at the same time
+Nightly run=Scheduled full suite outside working hours
+Secrets store=Safe place for passwords used by pipelines
+Flaky rate=Share of results that are unreliable</template><div class="mq"></div>
+</section>
+<section id="pw-1" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 1: setup and first run">
+<p class="hi">Playwright Microsoft ka open source web automation tool hai.</p><div class="def"><b>Playwright</b> drives Chromium, Firefox and WebKit, and its test runner adds assertions, parallel runs, retries and reports. It is also available for Python, Java and .NET.</div><p>This training uses TypeScript. You need a current Node.js (22, 24 or 26).</p><pre>npm init playwright@latest
+npx playwright test
+npx playwright test --headed
+npx playwright test --ui
+npx playwright show-report
+npx playwright codegen https://www.saucedemo.com</pre><p><b>codegen</b> records your clicks into code. Clean up what it produces and add assertions.</p><p>Docs: <a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">playwright.dev</a></p>
+</section>
+<section id="pw-2" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 2: first tests">
+<p class="hi">Yeh file kahin bhi chalegi, website ki zaroorat nahi.</p><p>Save as <code>tests/login.spec.ts</code> and run <code>npx playwright test</code>.</p><pre>import { test, expect } from '@playwright/test';
+
+const page_html = `
+&lt;h1&gt;Sign in&lt;/h1&gt;
+&lt;label&gt;Email &lt;input id="email" type="email"&gt;&lt;/label&gt;
+&lt;label&gt;Password &lt;input id="pwd" type="password"&gt;&lt;/label&gt;
+&lt;button onclick="
+  msg.textContent = (email.value === 'qa@test.com' &amp;&amp; pwd.value === 'Pass@123')
+    ? 'Welcome' : 'Email or password is incorrect'"&gt;Sign in&lt;/button&gt;
+&lt;p role="status" id="msg"&gt;&lt;/p&gt;`;
+
+test.beforeEach(async ({ page }) =&gt; {
+  await page.setContent(page_html);
+});
+
+test('valid login shows welcome', async ({ page }) =&gt; {
+  await page.getByLabel('Email').fill('qa@test.com');
+  await page.getByLabel('Password').fill('Pass@123');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('status')).toHaveText('Welcome');
+});
+
+test('wrong password shows error', async ({ page }) =&gt; {
+  await page.getByLabel('Email').fill('qa@test.com');
+  await page.getByLabel('Password').fill('wrong');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('status')).toContainText('incorrect');
+});</pre><details><summary>Exercise: add a test for blank fields</summary><p>Click Sign in without filling anything, then expect the status to contain "incorrect".</p></details>
+</section>
+<section id="pw-3" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 3: locators, actions and assertions">
+<p class="hi">Ye roz use honge.</p><div class="scroll"><table><tr><th>Locator</th><th>Finds by</th></tr><tr><td>getByRole('button', { name: 'Save' })</td><td>Role and accessible name</td></tr><tr><td>getByLabel('Email')</td><td>Form label</td></tr><tr><td>getByPlaceholder('Username')</td><td>Placeholder</td></tr><tr><td>getByText('Welcome')</td><td>Visible text</td></tr><tr><td>getByTestId('total')</td><td>data-testid attribute (configurable)</td></tr><tr><td>locator('.row').filter({ hasText: 'Asha' })</td><td>CSS plus filter</td></tr></table></div><div class="scroll"><table><tr><th>Action</th><th>Code</th></tr><tr><td>Type</td><td>await field.fill("abc")</td></tr><tr><td>Click</td><td>await button.click()</td></tr><tr><td>Tick</td><td>await box.check()</td></tr><tr><td>Choose</td><td>await list.selectOption("UK")</td></tr><tr><td>Upload</td><td>await input.setInputFiles("cv.pdf")</td></tr><tr><td>Key</td><td>await page.keyboard.press("Tab")</td></tr></table></div><div class="scroll"><table><tr><th>Assertion</th><th>Checks</th></tr><tr><td>toBeVisible()</td><td>Element shown</td></tr><tr><td>toHaveText()</td><td>Exact text</td></tr><tr><td>toContainText()</td><td>Part of text</td></tr><tr><td>toHaveValue()</td><td>Input value</td></tr><tr><td>toHaveURL()</td><td>Page address</td></tr><tr><td>toHaveCount()</td><td>Number of elements</td></tr><tr><td>toBeEnabled()</td><td>Control usable</td></tr></table></div><p>Playwright waits for elements to be actionable and retries web assertions, so fixed sleeps are rarely needed. Always <code>await</code> them.</p>
+</section>
+<section id="pw-4" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 4: page objects and data">
+<p class="hi">Code ko reusable banao.</p><pre>import { test, expect, type Page } from '@playwright/test';
+
+class LoginPage {
+  constructor(private page: Page) {}
+  async open() {
+    await this.page.setContent(`
+      &lt;label&gt;Email &lt;input id="email"&gt;&lt;/label&gt;
+      &lt;button onclick="msg.textContent = email.value ? 'OK' : 'Email is required'"&gt;Sign in&lt;/button&gt;
+      &lt;p role="status" id="msg"&gt;&lt;/p&gt;`);
+  }
+  async signIn(email: string) {
+    await this.page.getByLabel('Email').fill(email);
+    await this.page.getByRole('button', { name: 'Sign in' }).click();
+  }
+  message() {
+    return this.page.getByRole('status');
+  }
+}
+
+const cases = [
+  { name: 'blank email', email: '', expected: 'Email is required' },
+  { name: 'filled email', email: 'qa@test.com', expected: 'OK' },
+];
+
+for (const c of cases) {
+  test(`login: ${c.name}`, async ({ page }) =&gt; {
+    const login = new LoginPage(page);
+    await login.open();
+    await login.signIn(c.email);
+    await expect(login.message()).toHaveText(c.expected);
+  });
+}</pre><p>The page object keeps locators in one place. The loop creates one test per data row.</p>
+</section>
+<section id="pw-5" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 5: API, mocking and login reuse">
+<p class="hi">Network ko control karo.</p><pre>import { test, expect } from '@playwright/test';
+
+// Mocking: answer the network call yourself
+test('shows orders from a mocked API', async ({ page }) =&gt; {
+  await page.route('**/api/orders', route =&gt;
+    route.fulfill({ json: [{ id: 101 }, { id: 102 }] }));
+  await page.route('https://shop.test/', route =&gt;
+    route.fulfill({ contentType: 'text/html', body: `&lt;ul&gt;&lt;/ul&gt;&lt;script&gt;
+      fetch('/api/orders').then(r =&gt; r.json()).then(list =&gt;
+        list.forEach(o =&gt; document.querySelector('ul')
+          .insertAdjacentHTML('beforeend', '&lt;li&gt;Order ' + o.id + '&lt;/li&gt;')));
+    &lt;/script&gt;` }));
+  await page.goto('https://shop.test/');
+  await expect(page.getByRole('listitem')).toHaveCount(2);
+});</pre><h2>Calling a real API</h2><pre>test('order exists', async ({ request }) =&gt; {
+  const res = await request.get(`${process.env.API_URL}/orders/101`);
+  expect(res.status()).toBe(200);
+  expect((await res.json()).id).toBe(101);
+});</pre><h2>Log in once</h2><pre>// in a setup test, after logging in
+await page.context().storageState({ path: 'auth.json' });
+// in the config
+use: { storageState: 'auth.json' }</pre><p>Add auth.json to .gitignore because it holds session data. The real API example needs your own API_URL.</p>
+</section>
+<section id="pw-6" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 6: config, debugging and CI">
+<p class="hi">Project level setup.</p><h2>playwright.config.ts</h2><pre>import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  retries: process.env.CI ? 2 : 0,
+  reporter: 'html',
+  use: {
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+});</pre><h2>Debugging</h2><pre>npx playwright test --debug
+npx playwright test -g "wrong password"
+npx playwright show-trace trace.zip</pre><h2>GitHub Actions</h2><pre>name: tests
+on: [push, pull_request]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test</pre><h2>Practice project</h2><p>On saucedemo.com automate: valid login, locked out user, add two items, checkout totals and logout. Use page objects.</p>
+</section>
+<section id="mq-29" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Module quiz: Playwright training">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">npm init playwright@latest=Command that sets up a new project
+npx playwright test=Runs the tests
+--headed=Shows the browser window
+--ui=Opens UI Mode
+show-report=Opens the HTML report
+codegen=Records actions into code
+--debug=Steps through a test with the inspector
+show-trace=Opens a recorded trace
+getByRole=Locates by role and accessible name
+getByLabel=Locates a field by its label
+getByPlaceholder=Locates by placeholder text
+getByTestId=Locates by a test id attribute
+fill=Types a value into a field
+click=Activates a button
+check=Ticks a checkbox
+selectOption=Chooses from a select list
+setInputFiles=Uploads a file
+toHaveText=Asserts exact text
+toContainText=Asserts part of the text
+toBeVisible=Asserts an element is shown
+toHaveURL=Asserts the page address
+toHaveCount=Asserts number of matches
+page.route=Intercepts network requests
+route.fulfill=Returns a mocked response
+request fixture=Sends API calls from a test
+storageState=Saves login state for reuse
+beforeEach=Runs before every test
+retries=Config option to rerun failures
+playwright.config.ts=Main configuration file
+trace=Recording of actions for investigating failures
+projects=Config list of browsers or setups</template><div class="mq"></div>
+</section>
+<section id="crt-1" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 1: what it is and setup">
+<p class="hi">CRT Salesforce aur web ke liye keyword based testing hai.</p><div class="def"><b>Copado Robotic Testing (CRT)</b> is Copado's test automation service built on <b>Robot Framework</b>, with libraries such as <b>QWeb</b> (web), <b>QForce</b> (Salesforce Lightning) and <b>QMobile</b>.</div><ol class="flow"><li><b>Get access</b>CRT licence and project.</li><li><b>Create a robot and test job</b></li><li><b>Connect to Git or create files</b></li><li><b>Set variables</b>URL, username; keep secrets protected.</li><li><b>Write or record</b>Using Live Testing or the recorder.</li><li><b>Run and read logs</b></li><li><b>Schedule or link to pipeline</b></li></ol><p>Screens and names change between versions, so follow your project's current Copado documentation.</p>
+</section>
+<section id="crt-2" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 2: anatomy of a test">
+<p class="hi">Robot file ke parts samjho.</p><pre>*** Settings ***
+Library           QForce
+Suite Setup       Open Browser    about:blank    chrome
+Suite Teardown    Close All Browsers
+
+*** Variables ***
+# login_url, username and password come from job variables
+
+*** Test Cases ***
+Create a lead
+    [Tags]           smoke    lead
+    Go To            ${login_url}
+    Type Text        Username    ${username}
+    Type Secret      Password    ${password}
+    Click Text       Log In
+    Launch App       Sales
+    Click Text       Leads
+    Click Text       New
+    Use Modal        On
+    Type Text        Last Name    Tester
+    Type Text        Company      Demo Ltd
+    Pick List        Lead Status    Open - Not Contacted
+    Click Text       Save    partial_match=False
+    Use Modal        Off
+    Verify Text      Tester</pre><p class="tip">This example is for learning and has not been run here. Picklist values, apps and layouts differ by org, and multi factor login needs extra steps.</p><p>Spaces matter: separate keyword and arguments by at least two spaces.</p>
+</section>
+<section id="crt-3" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 3: keywords you will use">
+<p class="hi">Common QWords.</p><div class="scroll"><table><tr><th>Keyword</th><th>Purpose</th></tr><tr><td>OpenBrowser / CloseAllBrowsers</td><td>Start and end</td></tr><tr><td>GoTo</td><td>Open an address</td></tr><tr><td>ClickText</td><td>Click by visible text</td></tr><tr><td>TypeText / TypeSecret</td><td>Enter value or hidden value</td></tr><tr><td>VerifyText / VerifyNoText</td><td>Check presence or absence</td></tr><tr><td>GetText</td><td>Read a value</td></tr><tr><td>ClickElement</td><td>Click by locator</td></tr><tr><td>DropDown</td><td>Standard HTML select</td></tr><tr><td>ClickCheckbox</td><td>Set a checkbox</td></tr><tr><td>PickList</td><td>Salesforce picklist (QForce)</td></tr><tr><td>ComboBox</td><td>Salesforce lookup style field (QForce)</td></tr><tr><td>LaunchApp</td><td>Open an app from the launcher (QForce)</td></tr><tr><td>VerifyField</td><td>Check a record field (QForce)</td></tr><tr><td>UseModal</td><td>Limit actions to the open dialog</td></tr><tr><td>UseTable / ClickCell</td><td>Work with tables</td></tr><tr><td>LogScreenshot</td><td>Capture evidence</td></tr></table></div><p>When the same text appears twice, use an <b>anchor</b>, a nearby text or an index. Prefer text over XPath. Check arguments in the QWords reference for your version.</p>
+</section>
+<section id="crt-4" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 4: reuse, data and pipelines">
+<p class="hi">Maintainable suite banao.</p><h2>Own keywords</h2><pre>*** Keywords ***
+Open New Record
+    [Arguments]    ${tab}
+    Click Text     ${tab}
+    Click Text     New
+    Use Modal      On</pre><h2>Data driven</h2><pre>*** Settings ***
+Test Template    Search Account
+
+*** Test Cases ***        NAME
+First account             Acme
+Second account            Globex
+
+*** Keywords ***
+Search Account
+    [Arguments]    ${name}
+    Type Text      Search this list...    ${name}\n
+    Verify Text    ${name}</pre><ul><li>Keep login and setup in a shared resource file</li><li>Tag tests: smoke, regression</li><li>Create data with a unique value and remove it</li><li>Link jobs to Copado pipeline steps as quality gates</li><li>Read the log and screenshots before calling a failure a defect</li></ul><p>Docs: <a href="https://developer.copado.com/guides/robotic-testing" target="_blank" rel="noopener">Copado developer guide</a></p>
+</section>
+<section id="mq-30" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="Module quiz: Copado Robotic Testing training">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Robot Framework=Keyword framework underneath CRT
+QWeb=Library for general web keywords
+QForce=Library for Salesforce Lightning keywords
+QMobile=Library for mobile keywords
+QWords=Name for CRT keywords
+.robot=File extension for test suites
+*** Settings ***=Section that imports libraries
+*** Variables ***=Section that defines values
+*** Test Cases ***=Section that holds tests
+*** Keywords ***=Section for your own reusable steps
+Two spaces=Minimum separator between keyword and argument
+Suite Setup=Runs once before the suite
+Suite Teardown=Runs once after the suite
+[Tags]=Labels used to select tests
+[Arguments]=Declares inputs of a keyword
+Test Template=Turns rows into data driven tests
+OpenBrowser=Starts a browser
+CloseAllBrowsers=Ends the browser session
+GoTo=Opens a web address
+ClickText=Clicks visible text
+TypeText=Enters a value in a field
+TypeSecret=Enters a password without logging it
+VerifyText=Checks that text is present
+VerifyNoText=Checks that text is absent
+GetText=Reads text into a variable
+PickList=Selects a Salesforce picklist value
+LaunchApp=Opens a Salesforce app
+UseModal=Restricts actions to a dialog
+UseTable=Selects a table to work with
+LogScreenshot=Captures evidence in the log
+anchor=Nearby text that picks between duplicates</template><div class="mq"></div>
+</section>
+<section id="pv-1" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 1: what it is and setup">
+<p class="hi">Provar Salesforce ke metadata ko samajhne wala automation tool hai.</p><div class="def"><b>Provar Automation</b> is a commercial low code test automation tool focused on Salesforce. It uses Salesforce metadata to locate fields, and also covers web and API steps.</div><ol class="flow"><li><b>Get a licence and install</b>Follow Provar's installation guide.</li><li><b>Create a test project</b></li><li><b>Add a Salesforce connection</b></li><li><b>Create a test case</b></li><li><b>Run and review results</b></li><li><b>Commit to Git</b></li></ol><p>The Summer '26 release notes list V3 3.0.7.1 and V2 2.19.1.1, and say V2 updates end on 31 December 2026. Check the current <a href="https://documentation.provar.com/provar-automation-v3/" target="_blank" rel="noopener">Provar documentation</a>.</p>
+</section>
+<section id="pv-2" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 2: connections and first test">
+<p class="hi">Connection se pehla test tak.</p><ol class="flow"><li><b>Settings view</b>Add a Salesforce connection.</li><li><b>Name it by user role</b>For example AdminUser.</li><li><b>Choose environment and login method</b>Use OAuth: Salesforce has disabled SOAP username and password login.</li><li><b>Test the connection</b></li><li><b>Add new test case</b>Pick connection and application.</li><li><b>Launch Test Builder</b>Click through the UI to add steps.</li><li><b>Add asserts</b>Field values and messages.</li><li><b>Run</b>Check the result log.</li></ol><p class="bad">Never use a production org for practice, and never commit credentials.</p>
+</section>
+<section id="pv-3" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 3: steps, data and reuse">
+<p class="hi">Test ko powerful banao.</p><div class="scroll"><table><tr><th>Building block</th><th>Use</th></tr><tr><td>UI Connect and On Screen</td><td>Open a screen and act on it</td></tr><tr><td>Apex / API steps</td><td>Create, read, query and delete test data fast</td></tr><tr><td>Assert steps</td><td>Compare actual and expected</td></tr><tr><td>Variables</td><td>Pass values such as record ids</td></tr><tr><td>Data driven table or file</td><td>Repeat with many rows</td></tr><tr><td>Callable test</td><td>Reuse a flow such as login or create account</td></tr><tr><td>Environments</td><td>Run the same tests against different sandboxes</td></tr><tr><td>Page objects</td><td>Custom screens that need their own mapping</td></tr><tr><td>Tags</td><td>Select suites</td></tr></table></div><h2>Example design</h2><div class="ex">Create an Account by API, create the Opportunity through the UI, verify stage by query, delete the data.</div>
+</section>
+<section id="pv-4" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 4: execution, CI and good practice">
+<p class="hi">Regression ko pipeline mein chalao.</p><ul><li>Run a single case in the tool, suites through ANT in CI</li><li>Use Provar Grid or Quality Hub if your licence includes them</li><li>Run after sandbox refresh and before Salesforce seasonal releases</li><li>Keep connections out of source control</li><li>Review failures: product defect, data, environment or script</li></ul><h2>Exercises</h2><ul><li>Create a Lead and convert it</li><li>Check a validation rule with a negative case</li><li>Verify a profile cannot see a restricted field</li><li>Make the Lead test data driven</li></ul>
+</section>
+<section id="mq-31" data-phase="auto" data-part="Automation 5: Provar training" data-title="Module quiz: Provar training">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Provar Automation=Salesforce focused low code test tool
+Salesforce connection=Stored details used to log in to an org
+OAuth=Login method to use instead of SOAP password login
+Test Builder=Adds UI steps by working through the screens
+Test case=Ordered set of steps with checks
+Metadata=Salesforce information used to locate fields
+Callable test=Reusable test invoked by others
+Environment=Target org settings for a run
+Apex step=Creates or reads data without the UI
+Assert step=Compares a value with the expected one
+Variable=Holds a value such as a record id
+Data driven=Repeats a test for each data row
+Page object=Mapping for a custom screen
+ANT=Build tool used to run Provar in CI
+Provar Grid=Provar option for running tests at scale
+Quality Hub=Provar test management product
+Sandbox=Org where tests should be run
+Seasonal release=Salesforce upgrade that calls for regression
+Connection name=Often named after the user role
+Git=Where the test project is versioned
+Lead conversion=Typical Salesforce end to end exercise
+Validation rule=Salesforce logic tested with negative data
+Profile=Controls what a user can see and do
+Permission set=Grants extra access to users
+Lightning=Modern Salesforce user interface
+SOQL=Query language for Salesforce data
+Record type=Variation of an object with its own layout
+Page layout=Arrangement of fields on a record
+Test data cleanup=Removing records the test created
+Result log=Where to read what passed or failed
+Sandbox refresh=Event after which connections need checking</template><div class="mq"></div>
+</section>
+<section id="au-compare" data-phase="auto" data-part="Automation 6: Practice and interview" data-title="Playwright vs CRT vs Provar">
+<p class="hi">Konsa kab?</p><div class="scroll"><table><tr><th></th><th>Playwright</th><th>Copado Robotic Testing</th><th>Provar</th></tr><tr><td>Cost</td><td>Open source</td><td>Commercial</td><td>Commercial</td></tr><tr><td>Style</td><td>Code</td><td>Keywords (Robot Framework)</td><td>Low code, visual</td></tr><tr><td>Best for</td><td>Web and API</td><td>Salesforce and web, Copado users</td><td>Salesforce heavy teams</td></tr><tr><td>Salesforce awareness</td><td>You handle it</td><td>QForce library</td><td>Metadata driven</td></tr><tr><td>Skills</td><td>TypeScript, JS, Python, Java or .NET</td><td>Basic keyword scripting</td><td>Salesforce knowledge</td></tr></table></div><p>Choose after a proof of concept on your own hardest screens.</p>
+</section>
+<section id="au-walk" data-phase="auto" data-part="Automation 6: Practice and interview" data-title="Walkthrough: automate a login regression">
+<p class="hi">Plan se report tak.</p><ol class="flow"><li><b>Pick cases</b>Valid, wrong password, blank, locked.</li><li><b>Prepare data</b>Dedicated test users.</li><li><b>Choose the layer</b>Rules by API, a few journeys by UI.</li><li><b>Build</b>Page object and data rows.</li><li><b>Review</b>Assertions, no sleeps, no secrets.</li><li><b>Run in CI</b>On each build.</li><li><b>Report</b>Real failures versus script issues.</li></ol>
+</section>
+<section id="iv-auto" data-phase="auto" data-part="Automation 6: Practice and interview" data-title="Automation interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>Why automate?</summary><p>Fast, repeatable feedback on stable and risky areas.</p></details><details><summary>What would you not automate?</summary><p>Unstable, one off and judgement based checks.</p></details><details><summary>How do you calculate ROI?</summary><p>Compare build and maintenance effort with manual effort saved over expected runs.</p></details><details><summary>What is the Page Object Model?</summary><p>A class per screen holding locators and actions.</p></details><details><summary>How do you handle flaky tests?</summary><p>Find the cause, fix waits, data or locators, and quarantine meanwhile.</p></details><details><summary>Data driven vs keyword driven?</summary><p>Varying data versus readable action words.</p></details><details><summary>Which locators do you prefer?</summary><p>Role, label and test id before CSS; positional XPath last.</p></details><details><summary>How does Playwright wait?</summary><p>It checks actionability before actions and retries web assertions.</p></details><details><summary>How do you reuse login in Playwright?</summary><p>Save storageState and load it in other tests.</p></details><details><summary>What is QForce?</summary><p>The CRT library for Salesforce Lightning.</p></details><details><summary>How do you manage secrets in automation?</summary><p>Protected variables or a secrets store, never in the repository.</p></details><details><summary>Why is Salesforce hard to automate?</summary><p>Dynamic ids, shadow DOM, frames, seasonal releases and org specific layouts.</p></details><details><summary>How do Provar and Playwright differ?</summary><p>Low code and Salesforce metadata aware versus code based general web testing.</p></details><details><summary>How do you decide the automation scope?</summary><p>Score frequency, risk, stability and ease with stakeholders.</p></details><details><summary>Lead: how do you report automation value?</summary><p>Coverage of critical journeys, time saved, defects caught and trustworthiness.</p></details><details><summary>Lead: a suite takes six hours. What do you do?</summary><p>Remove duplicates, move checks to API, run in parallel and split by risk.</p></details>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Sample dekho, apni details bharo, PDF download karo.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -2000,7 +2403,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['manual','perf','mobile','db','a11y','resume'];
+const PH=['manual','auto','perf','mobile','db','a11y','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -2038,7 +2441,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -2129,7 +2532,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start',mobile:'mb-start',a11y:'ax-start',db:'db-start',resume:'rs-start'};
+const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
