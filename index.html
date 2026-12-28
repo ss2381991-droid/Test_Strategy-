@@ -2194,6 +2194,122 @@ jobs:
       - run: npx playwright install --with-deps
       - run: npx playwright test</pre><h2>Practice project</h2><p>On saucedemo.com automate: valid login, locked out user, add two items, checkout totals and logout. Use page objects.</p>
 </section>
+<section id="pw-7" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 7: TypeScript basics for testers">
+<p class="hi">Playwright likhne ke liye itni coding kaafi hai.</p><h2>Key concepts</h2><ul><li>const for values that do not change, let for ones that do</li><li>Types: string, number, boolean, arrays, objects</li><li>Functions and arrow functions</li><li>async functions return a promise; await waits for it</li><li>import and export share code between files</li></ul><h2>Example</h2><pre>const user: { email: string; active: boolean } = { email: 'qa@test.com', active: true };
+const prices: number[] = [20, 45, 180];
+const total = prices.reduce((sum, p) =&gt; sum + p, 0);
+
+async function greet(name: string): Promise&lt;string&gt; {
+  return `Hello ${name}`;
+}
+console.log(total, await greet('Asha'));</pre><div class="tip"><b>Try it:</b> Write a function that returns only prices above 30.</div>
+</section>
+<section id="pw-8" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 8: browser, context and page">
+<p class="hi">Har test ko saaf, alag browser session milta hai.</p><h2>Key concepts</h2><ul><li>Browser: the running engine</li><li>Context: an isolated session with its own cookies and storage</li><li>Page: one tab</li><li>The test runner creates a fresh context and page per test</li><li>Two contexts let you test two users together</li></ul><h2>Example</h2><pre>test('two users', async ({ browser }) =&gt; {
+  const admin = await browser.newContext();
+  const agent = await browser.newContext();
+  const adminPage = await admin.newPage();
+  const agentPage = await agent.newPage();
+  // act as each user
+  await admin.close();
+  await agent.close();
+});</pre><div class="tip"><b>Try it:</b> Sign in on one page and check the other is still signed out.</div>
+</section>
+<section id="pw-9" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 9: hooks, groups and annotations">
+<p class="hi">Tests ko organise karo.</p><h2>Key concepts</h2><ul><li>describe groups related tests</li><li>beforeEach and afterEach run around every test</li><li>beforeAll and afterAll run once per worker</li><li>test.skip, test.fixme, test.fail and test.only change how a test runs</li><li>Tags such as @smoke select tests with --grep</li></ul><h2>Example</h2><pre>test.describe('Cart', () =&gt; {
+  test.beforeEach(async ({ page }) =&gt; { await signIn(page); });
+
+  test('starts empty @smoke', async ({ page }) =&gt; {
+    await expect(page.getByTestId('count')).toHaveText('0');
+  });
+
+  test.skip('coupon', async () =&gt; { /* not built yet */ });
+});</pre><div class="tip"><b>Try it:</b> Run only the @smoke tests. Never commit test.only.</div>
+</section>
+<section id="pw-10" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 10: locators in depth">
+<p class="hi">Ek hi element ko pakadna.</p><h2>Key concepts</h2><ul><li>Locators are evaluated again at each use</li><li>Strict mode: an action fails if more than one element matches</li><li>filter({ hasText }) and filter({ has }) narrow a list</li><li>Chain locators to search inside an area</li><li>first(), last() and nth() are a last choice</li><li>or() and and() combine locators</li></ul><h2>Example</h2><pre>const row = page.getByRole('row').filter({ hasText: '101' });
+await row.getByRole('button', { name: 'Delete' }).click();
+const item = page.getByRole('listitem')
+  .filter({ has: page.getByRole('button', { name: 'Add' }) })
+  .filter({ hasText: 'Monitor' });</pre><div class="tip"><b>Try it:</b> Trigger a strict mode error on purpose with getByRole button Add, then fix it.</div>
+</section>
+<section id="pw-11" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 11: auto-waiting and timeouts">
+<p class="hi">Flaky tests ka sabse bada ilaaj.</p><h2>Key concepts</h2><ul><li>Actions wait until the element is visible, stable, enabled and able to receive events</li><li>fill also needs it to be editable</li><li>Web assertions retry until the expect timeout (5 s by default)</li><li>Each test has its own timeout (30 s by default)</li><li>waitForURL and waitForResponse wait for events</li><li>Avoid waitForTimeout</li></ul><h2>Example</h2><pre>await expect(page.getByRole('row')).toHaveCount(3, { timeout: 10_000 });
+test.setTimeout(60_000);</pre><div class="tip"><b>Try it:</b> Explain why a fixed 2 second sleep can be both too long and too short.</div>
+</section>
+<section id="pw-12" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 12: assertions in depth">
+<p class="hi">Sahi cheez verify karo.</p><h2>Key concepts</h2><ul><li>Web assertions such as toHaveText retry</li><li>Plain expect on a value does not retry</li><li>expect.soft records a failure and continues</li><li>expect.poll retries your own function</li><li>toPass retries a whole block</li><li>Use not to assert absence</li></ul><h2>Example</h2><pre>await expect.soft(page.getByTestId('count')).toHaveText('0');
+await expect.soft(page.getByTestId('total')).toHaveText('0');
+await expect.poll(async () =&gt; page.getByRole('listitem').count()).toBe(3);
+await expect(page.getByRole('alert')).toBeHidden();</pre><div class="tip"><b>Try it:</b> Find a place where isVisible() would give a flaky result and replace it.</div>
+</section>
+<section id="pw-13" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 13: keyboard, mouse and forms">
+<p class="hi">Har tarah ka user action.</p><h2>Key concepts</h2><ul><li>press sends keys to an element</li><li>pressSequentially types key by key for autocomplete</li><li>hover opens menus</li><li>dragTo moves one element onto another</li><li>dblclick and right click are available</li><li>selectOption, check and uncheck for controls</li></ul><h2>Example</h2><pre>await page.getByLabel('Password').press('Enter');
+await page.getByLabel('Search').pressSequentially('mon', { delay: 50 });
+await page.getByText('Menu').hover();
+await page.getByText('Card A').dragTo(page.getByText('Done'));</pre><div class="tip"><b>Try it:</b> Sign in on the practice page using only the keyboard.</div>
+</section>
+<section id="pw-14" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 14: network control">
+<p class="hi">Server ke jawab ko dekho aur badlo.</p><h2>Key concepts</h2><ul><li>page.route intercepts matching requests</li><li>fulfill returns your own response</li><li>abort simulates a failure</li><li>continue lets the request go</li><li>waitForResponse captures a real response: start waiting before the click</li></ul><h2>Example</h2><pre>await page.route('**/api/orders', r =&gt; r.fulfill({ status: 500, body: 'error' }));
+await page.route('**/*.png', r =&gt; r.abort());
+
+const wait = page.waitForResponse('**/api/orders');
+await page.getByRole('button', { name: 'Load' }).click();
+expect((await wait).status()).toBe(200);</pre><div class="tip"><b>Try it:</b> Which error message should a user see when an API returns 500? Write that test for your app.</div>
+</section>
+<section id="pw-15" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 15: API testing">
+<p class="hi">UI ke bina server test karo.</p><h2>Key concepts</h2><ul><li>The request fixture sends GET, POST, PUT, PATCH and DELETE</li><li>Set baseURL and headers in the config</li><li>Assert status, body and headers</li><li>Use the API to create data, then check it in the UI</li></ul><h2>Example</h2><pre>test('create and read order', async ({ request }) =&gt; {
+  const created = await request.post('/orders', { data: { item: 'Mouse' } });
+  expect(created.status()).toBe(201);
+  const { id } = await created.json();
+  const got = await request.get(`/orders/${id}`);
+  await expect(got).toBeOK();
+});</pre><div class="tip"><b>Try it:</b> Add a negative case with missing data. This needs an API of your own.</div>
+</section>
+<section id="pw-16" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 16: authentication setup">
+<p class="hi">Har test mein dobara login mat karo.</p><h2>Key concepts</h2><ul><li>A setup project logs in once and saves storageState</li><li>Other projects depend on it</li><li>Keep the state file out of Git</li><li>Use one account per role</li><li>Accounts that change shared data may need one per worker</li></ul><h2>Example</h2><pre>// playwright.config.ts
+projects: [
+  { name: 'setup', testMatch: /auth\.setup\.ts/ },
+  { name: 'e2e', dependencies: ['setup'],
+    use: { storageState: 'playwright/.auth/user.json' } },
+]</pre><div class="tip"><b>Try it:</b> Plan the files for an admin and an agent role.</div>
+</section>
+<section id="pw-17" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 17: fixtures and environments">
+<p class="hi">Reusable setup aur alag environments.</p><h2>Key concepts</h2><ul><li>test.extend adds your own fixtures</li><li>Code before use() is setup, code after is teardown</li><li>Worker fixtures are shared by tests in one worker</li><li>Read URLs and secrets from environment variables</li><li>baseURL lets tests use short paths</li></ul><h2>Example</h2><pre>const test = base.extend&lt;{ order: number }&gt;({
+  order: async ({ request }, use) =&gt; {
+    const res = await request.post('/orders', { data: { item: 'Mouse' } });
+    const { id } = await res.json();
+    await use(id);
+    await request.delete(`/orders/${id}`);
+  },
+});</pre><div class="tip"><b>Try it:</b> Which data in your tests needs teardown?</div>
+</section>
+<section id="pw-18" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 18: visual, accessibility tree and mobile">
+<p class="hi">Look aur layout bhi test karo.</p><h2>Key concepts</h2><ul><li>toHaveScreenshot compares with a saved baseline; the first run creates it and fails</li><li>Mask changing areas</li><li>Update baselines only after review with --update-snapshots</li><li>toMatchAriaSnapshot checks roles and names</li><li>devices such as Pixel or iPhone emulate size and touch, not a real phone</li></ul><h2>Example</h2><pre>await expect(page).toHaveScreenshot('login.png');
+
+// config
+{ name: 'phone', use: { ...devices['Pixel 7'] } }
+
+await expect(page.locator('#login')).toMatchAriaSnapshot(`
+  - heading "Sign in"
+`);</pre><div class="tip"><b>Try it:</b> Run the labs with a phone project.</div>
+</section>
+<section id="pw-19" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 19: parallel runs, retries and reports">
+<p class="hi">Suite ko tez aur samajhne layak banao.</p><h2>Key concepts</h2><ul><li>Test files run in parallel in separate workers</li><li>fullyParallel also splits tests inside a file</li><li>retries reruns failures and marks them flaky</li><li>--shard splits a suite across machines</li><li>Reporters: list, html, junit, blob</li><li>merge-reports joins sharded results</li></ul><h2>Example</h2><pre>npx playwright test --workers=4
+npx playwright test --shard=1/3
+npx playwright test --retries=2
+npx playwright test --last-failed
+npx playwright merge-reports --reporter html ./blob-report</pre><div class="tip"><b>Try it:</b> Find one test that would fail if run in parallel, and why.</div>
+</section>
+<section id="pw-20" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright 20: framework design and debugging">
+<p class="hi">Professional suite kaisi dikhti hai.</p><h2>Key concepts</h2><ul><li>Folders: tests, pages, fixtures, data, utils</li><li>Independent tests with their own data</li><li>Lint for missing await</li><li>Review tests like production code</li><li>Debug with UI mode, trace viewer and page.pause()</li><li>Track flaky tests and fix them</li></ul><h2>Example</h2><pre>tests/
+  auth.setup.ts
+  checkout.spec.ts
+pages/ShopPage.ts
+fixtures/index.ts
+data/users.ts
+playwright.config.ts</pre><div class="tip"><b>Try it:</b> Restructure your ten labs into this layout.</div>
+</section>
 <section id="pwlab1" data-phase="auto" data-part="Automation 3: Playwright training" data-title="Playwright lab 1: setup and first run">
 <p class="hi">Project banao aur pehla test chalao.</p><h2>Steps</h2><ol><li>Install the current Node.js LTS and VS Code</li><li>In an empty folder run <code>npm init playwright@latest</code> and choose TypeScript and <code>tests</code></li><li>Download <a href="practice.html" target="_blank" rel="noopener">practice.html</a> from the handbook web app or repository into the project root</li><li>Create <code>tests/helpers.ts</code> with the code below</li><li>Create <code>tests/lab01.spec.ts</code> and run <code>npx playwright test lab01 --project=chromium</code></li><li>Delete the sample test file if you do not need it</li></ol><h2>Solution</h2><details><summary>Pehle khud try karo, phir kholo</summary><pre>import { pathToFileURL } from 'url';
 import type { Page } from '@playwright/test';
@@ -2473,6 +2589,113 @@ Search Account
     Type Text      Search this list...    ${name}\n
     Verify Text    ${name}</pre><ul><li>Keep login and setup in a shared resource file</li><li>Tag tests: smoke, regression</li><li>Create data with a unique value and remove it</li><li>Link jobs to Copado pipeline steps as quality gates</li><li>Read the log and screenshots before calling a failure a defect</li></ul><p>Docs: <a href="https://developer.copado.com/guides/robotic-testing" target="_blank" rel="noopener">Copado developer guide</a></p>
 </section>
+<section id="crt-5" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 5: Robot Framework syntax">
+<p class="hi">Robot file likhne ke niyam.</p><h2>Key concepts</h2><ul><li>Cells are separated by two or more spaces</li><li>Indent steps under a test or keyword</li><li>Lines starting with # are comments</li><li>... continues a line</li><li>Keyword names ignore case and spaces</li></ul><h2>Example</h2><pre>*** Test Cases ***
+Long line
+    Verify Text    QA Practice Shop
+    ...            timeout=10</pre><div class="tip"><b>Try it:</b> Introduce a single space mistake and read the error.</div>
+</section>
+<section id="crt-6" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 6: variables">
+<p class="hi">Values ko ek jagah rakho.</p><h2>Key concepts</h2><ul><li>${scalar}, @{list} and &amp;{dictionary}</li><li>Set Variable and Set Suite Variable</li><li>Job variables override file defaults</li><li>${EMPTY}, ${TRUE} and ${None} are built in</li><li>Protect secrets</li></ul><h2>Example</h2><pre>*** Variables ***
+${city}        London
+@{items}       Mouse    Monitor
+&amp;{user}        email=qa@test.com    role=tester
+
+*** Test Cases ***
+Show
+    Log    ${user}[email] ${items}[0] ${city}</pre><div class="tip"><b>Try it:</b> Move every hard coded value of one test into variables.</div>
+</section>
+<section id="crt-7" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 7: loops and conditions">
+<p class="hi">Logic kab chahiye.</p><h2>Key concepts</h2><ul><li>FOR ... END repeats steps</li><li>IF, ELSE IF, ELSE, END</li><li>WHILE with a limit</li><li>Keep logic small in tests</li></ul><h2>Example</h2><pre>FOR    ${item}    IN    @{items}
+    Click Text    Add    anchor=${item}
+END
+
+${present}=    Is Text    Account locked
+IF    ${present}
+    Log    Locked
+ELSE
+    Log    Open
+END</pre><div class="tip"><b>Try it:</b> Add all products with a loop and verify the total.</div>
+</section>
+<section id="crt-8" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 8: keywords and resource files">
+<p class="hi">Ek baar likho, baar baar use karo.</p><h2>Key concepts</h2><ul><li>User keywords take arguments and can return values</li><li>A .resource file shares keywords and variables</li><li>Name keywords in business language</li><li>Keep one level of intent per keyword</li></ul><h2>Example</h2><pre># common.resource
+*** Keywords ***
+Cart Total
+    ${line}=    Get Text    Items:
+    RETURN      ${line}
+
+# test.robot
+*** Settings ***
+Resource    common.resource</pre><div class="tip"><b>Try it:</b> Move Sign In into a resource file.</div>
+</section>
+<section id="crt-9" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 9: finding elements">
+<p class="hi">Text, anchor, index aur XPath.</p><h2>Key concepts</h2><ul><li>Visible text first</li><li>anchor picks the element near another text</li><li>A number as anchor picks the nth match</li><li>partial_match=False for exact text</li><li>ClickElement with attributes or XPath as last resort</li></ul><h2>Example</h2><pre>Click Text       Add       anchor=Keyboard
+Click Text       Add       anchor=3
+Click Text       Save      partial_match=False
+Click Element    xpath=//button[@id='signin']</pre><div class="tip"><b>Try it:</b> Click the third Add button two different ways.</div>
+</section>
+<section id="crt-10" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 10: waits and timeouts">
+<p class="hi">Slow page handle karna.</p><h2>Key concepts</h2><ul><li>QWords wait and retry until the timeout</li><li>Set Config DefaultTimeout changes it</li><li>Pass timeout on one step for slow actions</li><li>Verify something that proves the page is ready</li><li>Avoid Sleep</li></ul><h2>Example</h2><pre>Set Config     DefaultTimeout    20s
+Click Text     Load orders
+Verify Text    Delivered    timeout=10</pre><div class="tip"><b>Try it:</b> Remove every Sleep from a suite and replace it with a check.</div>
+</section>
+<section id="crt-11" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 11: inputs, dropdowns and checkboxes">
+<p class="hi">Form controls.</p><h2>Key concepts</h2><ul><li>TypeText clears and enters by default</li><li>DropDown for HTML select</li><li>PickList and ComboBox for Salesforce</li><li>ClickCheckbox with on or off</li><li>VerifyInputValue reads back a field</li></ul><h2>Example</h2><pre>Type Text             Full name    Asha
+Verify Input Value    Full name    Asha
+Drop Down             Country      United Kingdom
+Click Checkbox        Accept terms    on</pre><div class="tip"><b>Try it:</b> Which of these apply to your Salesforce page?</div>
+</section>
+<section id="crt-12" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 12: tables">
+<p class="hi">Rows aur columns.</p><h2>Key concepts</h2><ul><li>UseTable selects a table by nearby text</li><li>Cell coordinates look like r2c3</li><li>r?text finds the row containing text</li><li>GetCellText reads a cell</li><li>VerifyTable checks a value</li></ul><h2>Example</h2><pre>Use Table       Id
+Verify Table    r?101/c2    Delivered
+${status}=      Get Cell Text    r?102/c2</pre><div class="tip"><b>Try it:</b> Verify both order rows.</div>
+</section>
+<section id="crt-13" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 13: windows, frames and alerts">
+<p class="hi">Popup aur naye tab.</p><h2>Key concepts</h2><ul><li>SwitchWindow moves between tabs, NEW is the latest</li><li>CloseWindow closes the current one</li><li>QWeb searches inside frames by default</li><li>CloseAlert accepts or dismisses</li></ul><h2>Example</h2><pre>Click Text       Open help
+Switch Window    NEW
+Verify Text      Help: use the test account
+Close Window</pre><div class="tip"><b>Try it:</b> Open help, close it and continue the test.</div>
+</section>
+<section id="crt-14" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 14: files and evidence">
+<p class="hi">Upload, download aur screenshot.</p><h2>Key concepts</h2><ul><li>UploadFile attaches a file to a field</li><li>ExpectFileDownload and VerifyFileDownload check downloads</li><li>LogScreenshot adds evidence</li><li>Keep test files small and free of personal data</li></ul><h2>Example</h2><pre>Upload File             Upload receipt    ${CURDIR}/receipt.txt
+Expect File Download
+Click Text              Export CSV
+${path}=                Verify File Download</pre><div class="tip"><b>Try it:</b> Add a screenshot after each key step.</div>
+</section>
+<section id="crt-15" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 15: Salesforce navigation">
+<p class="hi">Lightning mein ghoomna.</p><h2>Key concepts</h2><ul><li>LaunchApp opens an app</li><li>Go directly to object pages by URL to save time</li><li>VerifyPageHeader confirms the page</li><li>UseModal for New and Edit dialogs</li><li>Setup changes need an admin user</li></ul><h2>Example</h2><pre>Launch App            Sales
+Click Text            Accounts
+Verify Page Header    Accounts
+Go To                 ${login_url}/lightning/o/Opportunity/list</pre><div class="tip"><b>Try it:</b> Navigate to Leads two different ways.</div>
+</section>
+<section id="crt-16" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 16: records and fields">
+<p class="hi">Record create, edit, verify.</p><h2>Key concepts</h2><ul><li>PickList and ComboBox for field types</li><li>VerifyField checks a label and value</li><li>GetFieldValue reads a value</li><li>Related lists need the related tab or scrolling</li><li>Record types change the layout</li></ul><h2>Example</h2><pre>Click Text          New
+Use Modal           On
+Type Text           Account Name    ${name}
+Pick List           Type            Prospect
+Click Text          Save            partial_match=False
+Use Modal           Off
+Verify Field        Account Name    ${name}</pre><div class="tip"><b>Try it:</b> Edit the record and verify the new value.</div>
+</section>
+<section id="crt-17" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 17: API keywords for test data">
+<p class="hi">UI se data banana slow hai.</p><h2>Key concepts</h2><ul><li>QForce can authenticate to Salesforce APIs with a connected app</li><li>Create, query and delete records by keyword</li><li>Store ids for teardown</li><li>Never log client secrets</li></ul><h2>Example</h2><pre>Authenticate     ${client_id}    ${client_secret}    ${username}    ${password}
+${id}=           Create Record    Account    Name=${name}
+Delete Record    Account    ${id}</pre><div class="tip"><b>Try it:</b> Ask your admin which OAuth flow your org allows, then check the QForce reference for matching arguments.</div>
+</section>
+<section id="crt-18" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 18: setup, teardown and errors">
+<p class="hi">Fail hone par bhi cleanup.</p><h2>Key concepts</h2><ul><li>Test Teardown runs even when a step fails</li><li>Run Keyword And Return Status returns true or false</li><li>TRY, EXCEPT, FINALLY handle errors</li><li>Do not hide real failures</li></ul><h2>Example</h2><pre>TRY
+    Click Text    Close banner    timeout=3
+EXCEPT
+    Log           No banner shown
+END</pre><div class="tip"><b>Try it:</b> Add teardown that deletes the data created by a test.</div>
+</section>
+<section id="crt-19" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 19: debugging and logs">
+<p class="hi">Fail kyun hua?</p><h2>Key concepts</h2><ul><li>Read log.html: step, arguments and screenshot</li><li>Use Live Testing to try one keyword at a time</li><li>Check timing, anchor, org data and permissions</li><li>Rerun once to study, not to hide flakiness</li></ul><h2>Example</h2><pre>Log Screenshot
+Log To Console    Current step: save lead</pre><div class="tip"><b>Try it:</b> Classify your last five failures: product, data, environment or script.</div>
+</section>
+<section id="crt-20" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT 20: CI, scheduling and good practice">
+<p class="hi">Suite ko zinda rakho.</p><h2>Key concepts</h2><ul><li>Keep tests in Git with review</li><li>Tags for smoke and regression</li><li>Schedule nightly runs</li><li>Trigger from a pipeline and use results as a quality gate</li><li>Run before and after Salesforce seasonal releases</li><li>Remove duplicate and dead tests</li></ul><h2>Example</h2><pre>robot --include smoke --outputdir results tests/</pre><div class="tip"><b>Try it:</b> Write the run plan for one sprint. The command is standard Robot Framework for local runs.</div>
+</section>
 <section id="crtlab1" data-phase="auto" data-part="Automation 4: Copado Robotic Testing training" data-title="CRT lab 1: project, robot and first run">
 <p class="hi">Workspace ready karo.</p><h2>Steps</h2><ol><li>Publish <a href="practice.html" target="_blank" rel="noopener">practice.html</a> and open the public link in a browser</li><li>In CRT create or open a project, then a robot</li><li>Create a test job and a <code>.robot</code> file</li><li>Add the job variable <code>app_url</code></li><li>Paste the solution, run, open the log</li></ol><h2>Solution</h2><details><summary>Pehle khud try karo, phir kholo</summary><p class="tip">These labs have not been run here. CRT needs your licence, and the practice page must be at a public address, for example your GitHub Pages link ending in /practice.html. Put it in a job variable called app_url.</p><pre>*** Settings ***
 Library           QWeb
@@ -2606,6 +2829,69 @@ anchor=Nearby text that picks between duplicates</template><div class="mq"></div
 </section>
 <section id="pv-4" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 4: execution, CI and good practice">
 <p class="hi">Regression ko pipeline mein chalao.</p><ul><li>Run a single case in the tool, suites through ANT in CI</li><li>Use Provar Grid or Quality Hub if your licence includes them</li><li>Run after sandbox refresh and before Salesforce seasonal releases</li><li>Keep connections out of source control</li><li>Review failures: product defect, data, environment or script</li></ul><h2>Exercises</h2><ul><li>Create a Lead and convert it</li><li>Check a validation rule with a negative case</li><li>Verify a profile cannot see a restricted field</li><li>Make the Lead test data driven</li></ul>
+</section>
+<section id="pv-5" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 5: project structure">
+<p class="hi">Project ke andar kya hota hai.</p><h2>Key concepts</h2><ul><li>Test cases organised in folders</li><li>Connections and environments</li><li>Page objects for custom screens</li><li>Data files</li><li>Results and build files</li><li>Version everything except secrets</li></ul><h2>Example</h2><pre>tests/
+  smoke/
+  regression/
+  callable/
+data/
+src/pageobjects/</pre><div class="tip"><b>Try it:</b> Draw the folder plan for your Salesforce project.</div>
+</section>
+<section id="pv-6" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 6: connections and environments">
+<p class="hi">Ek test, kai sandboxes.</p><h2>Key concepts</h2><ul><li>A connection stores how to reach an org</li><li>One per user role</li><li>Environments swap values for QA, UAT and pre production</li><li>OAuth for login</li><li>Retest connections after a sandbox refresh</li></ul><div class="tip"><b>Try it:</b> List the roles your tests need.</div>
+</section>
+<section id="pv-7" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 7: anatomy of a test case">
+<p class="hi">Steps ka structure.</p><h2>Key concepts</h2><ul><li>Connect, prepare data, act, assert, clean up</li><li>Group steps with clear names</li><li>Each step has inputs and can save a result</li><li>A test should prove one business outcome</li><li>Add a summary and tags</li></ul><h2>Example</h2><pre>UI Connect (AdminUser)
+  On Account New screen
+    Set Name
+    Save
+  Assert record Name
+Delete test record</pre><div class="tip"><b>Try it:</b> Rewrite a manual case as this outline.</div>
+</section>
+<section id="pv-8" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 8: Salesforce locators and metadata">
+<p class="hi">Metadata locators kyun stable hain.</p><h2>Key concepts</h2><ul><li>Provar identifies standard fields through metadata instead of brittle XPath</li><li>Custom components may need page objects or other locators</li><li>Field labels can differ by profile and language</li><li>Refresh cached metadata after changes to the org</li></ul><div class="tip"><b>Try it:</b> Find one custom component in your org and decide how to map it.</div>
+</section>
+<section id="pv-9" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 9: Salesforce UI actions">
+<p class="hi">Picklist, lookup, related list.</p><h2>Key concepts</h2><ul><li>Record types change available fields</li><li>Lookups search then select</li><li>Picklists may depend on another field</li><li>Related lists are separate screens or sections</li><li>Toasts disappear quickly, so assert the record too</li></ul><div class="tip"><b>Try it:</b> Automate a dependent picklist.</div>
+</section>
+<section id="pv-10" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 10: assertions">
+<p class="hi">Kya sach mein hua?</p><h2>Key concepts</h2><ul><li>UI assert for what the user sees</li><li>API or SOQL assert for what is stored</li><li>Assert error messages in negative tests</li><li>Compare types correctly for dates and amounts</li><li>A test without an assertion proves little</li></ul><h2>Example</h2><pre>SELECT Id, StageName, Amount
+FROM Opportunity
+WHERE Name = 'Deal A'</pre><div class="tip"><b>Try it:</b> Add a stored data assert to lab 3.</div>
+</section>
+<section id="pv-11" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 11: variables and expressions">
+<p class="hi">Dynamic values.</p><h2>Key concepts</h2><ul><li>Save ids and names from steps</li><li>Use them in later steps</li><li>Build unique names with a date or random part</li><li>Keep expected values separate from actual ones</li></ul><div class="tip"><b>Try it:</b> Make account names unique so reruns never clash.</div>
+</section>
+<section id="pv-12" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 12: API steps">
+<p class="hi">Fast setup aur verification.</p><h2>Key concepts</h2><ul><li>Connect once, then create, read, update and delete records</li><li>SOQL query steps fetch results</li><li>Respect required fields and validation rules</li><li>API steps run with that user's permissions</li></ul><h2>Example</h2><pre>SELECT Id, Name FROM Account WHERE Name LIKE 'QA-%'</pre><div class="tip"><b>Try it:</b> Create a parent and child record through the API.</div>
+</section>
+<section id="pv-13" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 13: control flow and waiting">
+<p class="hi">If, loop aur wait.</p><h2>Key concepts</h2><ul><li>If steps branch on a value</li><li>Loops repeat over lists or query results</li><li>Prefer waiting for an element or a result over sleeping</li><li>Keep branching small</li></ul><div class="tip"><b>Try it:</b> Loop over a query result and assert each row.</div>
+</section>
+<section id="pv-14" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 14: data driven testing">
+<p class="hi">Ek flow, kai rows.</p><h2>Key concepts</h2><ul><li>Rows from a table, spreadsheet or CSV</li><li>Include positive, negative and boundary rows</li><li>Name the data so failures are readable</li><li>Keep data with the test in Git</li></ul><h2>Example</h2><pre>Name,Amount,Expected
+Low,9999.99,Saved
+Edge,10000,Saved
+Over,10000.01,Error</pre><div class="tip"><b>Try it:</b> Explain these boundaries for your validation rule.</div>
+</section>
+<section id="pv-15" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 15: callable tests">
+<p class="hi">Reuse.</p><h2>Key concepts</h2><ul><li>Put login, record creation and cleanup in callable tests</li><li>Pass inputs and return outputs</li><li>Change once, fix many</li><li>Avoid deep chains that are hard to debug</li></ul><div class="tip"><b>Try it:</b> List three flows you repeat.</div>
+</section>
+<section id="pv-16" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 16: page objects and custom components">
+<p class="hi">Lightning Web Components.</p><h2>Key concepts</h2><ul><li>Page objects map custom screens</li><li>Shadow DOM and dynamic ids need care</li><li>Ask developers for stable attributes</li><li>Keep mapping separate from test steps</li></ul><div class="tip"><b>Try it:</b> Agree one stable attribute rule with your developers.</div>
+</section>
+<section id="pv-17" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 17: personas and permissions">
+<p class="hi">Security bhi functional hai.</p><h2>Key concepts</h2><ul><li>Test with real profiles and permission sets, not only admin</li><li>Assert what must not be visible or editable</li><li>Check record sharing as well as field access</li></ul><div class="tip"><b>Try it:</b> Build a small role permission matrix and automate two cells.</div>
+</section>
+<section id="pv-18" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 18: debugging and maintenance">
+<p class="hi">Failures ko samjho.</p><h2>Key concepts</h2><ul><li>Read the result tree and screenshots</li><li>Run a single step or test while fixing</li><li>Check data, permissions, org changes and locators</li><li>Remap after layout changes</li><li>Treat self healing suggestions as something to review</li></ul><div class="tip"><b>Try it:</b> Break a field label and repair the test.</div>
+</section>
+<section id="pv-19" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 19: test suite design">
+<p class="hi">Kya, kab chalana hai.</p><h2>Key concepts</h2><ul><li>Smoke after deployment</li><li>Regression nightly or per release</li><li>Tags and folders select tests</li><li>Independent tests allow parallel runs</li><li>Track run time</li></ul><div class="tip"><b>Try it:</b> Choose ten smoke tests for a Sales Cloud app.</div>
+</section>
+<section id="pv-20" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar 20: CI, reporting and releases">
+<p class="hi">Pipeline aur seasonal release.</p><h2>Key concepts</h2><ul><li>Run with ANT or the options your version supports</li><li>Store secrets in the CI tool</li><li>Publish results where the team sees them</li><li>Test seasonal releases early in a preview sandbox</li><li>Report coverage, failures, causes and risk</li></ul><div class="tip"><b>Try it:</b> Write a one page seasonal release test plan.</div>
 </section>
 <section id="pvlab1" data-phase="auto" data-part="Automation 5: Provar training" data-title="Provar lab 1: prepare org and project">
 <p class="hi">Setup.</p><h2>Steps</h2><ol><li>Sign up for a Developer Edition org at developer.salesforce.com</li><li>Create test users with different profiles</li><li>Install Provar following its installation guide</li><li>Create a new test project and put it in Git</li><li>Add a .gitignore rule for local secrets and results</li></ol><h2>Solution</h2><details><summary>Pehle khud try karo, phir kholo</summary><p class="tip">These labs have not been run here. You need Provar (licence or trial from Provar) and a Salesforce Developer Edition org or sandbox. Menu names can differ between versions.</p></details><h2>Check yourself</h2><ul><li>Project opens without errors</li><li>You can log in to the org by hand</li></ul><div class="tip"><b>Challenge:</b> Write down the objects and fields you will test.</div>
