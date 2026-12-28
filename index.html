@@ -105,7 +105,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-resume">Resume</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -116,7 +116,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 <tr><td>Fresher</td><td>Modules 1 to 8 in order, then the walkthroughs and interview questions.</td></tr><tr><td>Moving from another career</td><td>Module 1, test cases, defects, walkthroughs, career roadmap. Then the rest.</td></tr><tr><td>1–3 years in testing</td><td>Modules 2, 4 and 6, then API and SQL basics.</td></tr><tr><td>5–10+ years</td><td>Modules 2, 3, 7 and 8.</td></tr></table></div>
 <h2>The complete testing flow</h2>
 <ol class="flow"><li><b>ROM and workshop</b>Estimate, ask questions, agree criteria. <a href="#early">Open chapter</a></li><li><b>Test planning</b>Scope, approach, risks, dates. <a href="#plan">Open chapter</a></li><li><b>Test design</b>Scenarios, cases, data, traceability. <a href="#cases">Open chapter</a></li><li><b>Environment and build</b>Setup, access, test data. <a href="#env">Open chapter</a></li><li><b>Smoke test</b>Is the build stable? <a href="#smoke">Open chapter</a></li><li><b>Execution</b>Run cases and record results. <a href="#execution">Open chapter</a></li><li><b>Defects</b>Log, triage, fix, retest. <a href="#defects">Open chapter</a></li><li><b>Regression</b>Nothing else broke. <a href="#regression">Open chapter</a></li><li><b>UAT</b>Business users accept. <a href="#uat">Open chapter</a></li><li><b>Sign-off</b>Report and go / no-go. <a href="#reporting">Open chapter</a></li><li><b>Production deployment</b>Deploy, verify, hypercare. <a href="#deploy">Open chapter</a></li></ol>
-<h2>Other phases</h2><p>Performance testing is in its own tab at the top. Automation and accessibility testing are not covered yet.</p>
+<h2>Other phases</h2><p>Performance testing is in its own tab at the top. Accessibility has its own tab. Automation testing is not covered yet.</p>
 </section>
 <section id="basics" data-part="Module 1: Foundations" data-title="What is software testing">
 <p class="hi">Testing ka matlab sirf bug dhoondhna nahi. Ye quality ki information dena hai, taaki team sahi decision le sake.</p>
@@ -327,7 +327,7 @@ Refinement=Session to clarify and size upcoming work</template><div class="mq"><
 with partly returned orders
 to discover calculation problems
 Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
-<p>Performance has its own tab. Security, accessibility and automation are not covered yet.</p>
+<p>Performance has its own tab. Accessibility has its own tab. Security and automation are not covered yet.</p>
 </section>
 <section id="mq-3" data-phase="manual" data-part="Module 3: Test planning" data-title="Module quiz: Test planning">
 <p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Test strategy=High level testing approach for an organisation or programme
@@ -1726,6 +1726,243 @@ Sampling=Checking a selected subset of records
 Data warehouse=Central store for reporting
 Data lineage=Trail of where data came from</template><div class="mq"></div>
 </section>
+<section id="ax-start" data-phase="a11y" data-part="Start here" data-title="Accessibility testing: start here">
+<p class="hi">Accessibility = har koi app use kar sake: jo dekh, sun, ya mouse use nahi kar sakta, wo bhi.</p><ol class="flow"><li><b>Requirements</b>Agree the target, usually WCAG 2.2 AA.</li><li><b>Design review</b>Contrast, focus order, labels.</li><li><b>Automated scan</b>Quick wins.</li><li><b>Keyboard test</b></li><li><b>Zoom and visual checks</b></li><li><b>Screen reader test</b></li><li><b>Mobile checks</b></li><li><b>Report, fix, retest</b></li></ol>
+</section>
+<section id="ax-what" data-phase="a11y" data-part="Accessibility 1: Foundations and standards" data-title="What is accessibility testing">
+<p class="hi">Sirf rule follow karna nahi, asli log use kar paayein.</p><div class="def"><b>Accessibility testing</b> checks that people with disabilities can perceive, understand, navigate and interact with a product.<br><br><i>In simple words:</i> can everyone use it?</div><p><b>a11y</b> is short for accessibility: "a", 11 letters, "y".</p><div class="scroll"><table><tr><th>Need</th><th>Examples</th><th>Barrier to look for</th></tr><tr><td>Vision</td><td>Blind, low vision, colour blindness</td><td>No labels, poor contrast, colour only meaning</td></tr><tr><td>Hearing</td><td>Deaf, hard of hearing</td><td>Video without captions</td></tr><tr><td>Motor</td><td>Cannot use a mouse, tremor</td><td>No keyboard access, tiny targets</td></tr><tr><td>Cognitive</td><td>Dyslexia, memory or attention difficulties</td><td>Complex language, time limits</td></tr><tr><td>Temporary or situational</td><td>Broken arm, bright sunlight, noisy train</td><td>All of the above</td></tr></table></div>
+</section>
+<section id="ax-at" data-phase="a11y" data-part="Accessibility 1: Foundations and standards" data-title="Assistive technology">
+<p class="hi">Users kaunse tools use karte hain.</p><div class="scroll"><table><tr><th>Technology</th><th>Examples</th></tr><tr><td>Screen reader</td><td>NVDA, JAWS (Windows), VoiceOver (Apple), TalkBack (Android)</td></tr><tr><td>Screen magnifier</td><td>Windows Magnifier, ZoomText</td></tr><tr><td>Voice control</td><td>Voice Control (Apple), Voice Access (Android and Windows), Dragon</td></tr><tr><td>Switch access</td><td>One or two switches instead of touch or keyboard</td></tr><tr><td>Braille display</td><td>Reads screen text as braille</td></tr><tr><td>Captions and transcripts</td><td>Text for audio</td></tr><tr><td>System settings</td><td>Large text, high contrast, reduced motion</td></tr></table></div>
+</section>
+<section id="ax-wcag" data-phase="a11y" data-part="Accessibility 1: Foundations and standards" data-title="WCAG, principles and levels">
+<p class="hi">WCAG sabse important standard hai.</p><div class="def"><b>WCAG</b> (Web Content Accessibility Guidelines) is the W3C standard for accessible web content. Its requirements are testable <b>success criteria</b>.</div><div class="scroll"><table><tr><th>Principle (POUR)</th><th>Meaning</th></tr><tr><td>Perceivable</td><td>Users can see or hear the information</td></tr><tr><td>Operable</td><td>Users can work the controls</td></tr><tr><td>Understandable</td><td>Content and behaviour make sense</td></tr><tr><td>Robust</td><td>Works with browsers and assistive technology</td></tr></table></div><div class="scroll"><table><tr><th>Level</th><th>Meaning</th></tr><tr><td>A</td><td>Minimum</td></tr><tr><td>AA</td><td>The usual legal and contract target (includes A)</td></tr><tr><td>AAA</td><td>Highest, rarely required for a whole site</td></tr></table></div><p>WCAG 2.2 has 55 criteria at levels A and AA. WCAG 3.0 is still a draft, so test against WCAG 2.</p><h2>New in WCAG 2.2 (A and AA)</h2><ul><li>2.4.11 Focus Not Obscured</li><li>2.5.7 Dragging Movements</li><li>2.5.8 Target Size (Minimum)</li><li>3.2.6 Consistent Help</li><li>3.3.7 Redundant Entry</li><li>3.3.8 Accessible Authentication</li></ul><p>4.1.1 Parsing was removed in 2.2.</p>
+</section>
+<section id="ax-law" data-phase="a11y" data-part="Accessibility 1: Foundations and standards" data-title="Laws and standards by region">
+<p class="hi">Project kis desh ke users ke liye hai, us hisaab se rules.</p><p class="tip">Checked in December 2026. This is not legal advice. Confirm scope and exemptions for your project.</p><div class="scroll"><table><tr><th>Where</th><th>What applies</th></tr><tr><td>UK public sector</td><td>Websites and apps must meet WCAG 2.2 AA and publish an accessibility statement</td></tr><tr><td>UK service providers</td><td>Equality Act 2010 duty to make reasonable adjustments (Northern Ireland has its own law)</td></tr><tr><td>EU</td><td>European Accessibility Act has applied to covered products and services since 28 June 2025. EN 301 549 v4.1.1 (September 2026) includes WCAG 2.2 AA; check whether it has been cited in the EU Official Journal yet</td></tr><tr><td>US federal</td><td>Section 508, based on WCAG 2.0 AA</td></tr><tr><td>US state and local government</td><td>ADA Title II rule, WCAG 2.1 AA: 26 April 2027 for populations of 50,000 or more, 26 April 2028 for smaller ones and special districts</td></tr><tr><td>India</td><td>Rights of Persons with Disabilities Act 2016 and government web guidelines (GIGW)</td></tr></table></div><p>Sources: <a href="https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps" target="_blank" rel="noopener">GOV.UK</a>, <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener">ADA.gov</a>, <a href="https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/" target="_blank" rel="noopener">Deque on EN 301 549</a>.</p>
+</section>
+<section id="mq-23" data-phase="a11y" data-part="Accessibility 1: Foundations and standards" data-title="Module quiz: Foundations and standards">
+<p class="hi">32 sawal. Har baar order badalta hai.</p><template class="bank">a11y=Short form of accessibility
+Screen reader=Software that speaks or brailles what is on screen
+NVDA=Free open source screen reader for Windows
+JAWS=Commercial screen reader for Windows
+VoiceOver=Screen reader built into Apple devices
+TalkBack=Screen reader on Android
+Screen magnifier=Enlarges part of the screen
+Switch access=Operating a device with one or two switches
+Braille display=Hardware that shows screen text as raised dots
+Voice control=Operating a device by speaking
+Captions=On screen text for speech and important sounds
+Transcript=Full text version of audio
+Audio description=Narration of important visual information
+WCAG=W3C guidelines for accessible web content
+W3C=Body that publishes WCAG
+Success criterion=A testable WCAG requirement
+POUR=The four principles of WCAG
+Perceivable=Principle: information can be seen or heard
+Operable=Principle: controls can be used
+Understandable=Principle: content and behaviour make sense
+Robust=Principle: works with assistive technology
+Level A=Minimum conformance level
+Level AA=Usual legal and contract target
+Level AAA=Highest conformance level
+55=Number of A and AA criteria in WCAG 2.2
+WCAG 3.0=Next generation guidelines still in draft
+EN 301 549=European standard for accessible ICT
+European Accessibility Act=EU law applying since June 2025
+Section 508=US federal accessibility requirement
+ADA Title II=US rule covering state and local government
+Equality Act 2010=UK law with a reasonable adjustments duty
+Situational impairment=Temporary barrier such as bright sunlight</template><div class="mq"></div>
+</section>
+<section id="ax-c1" data-phase="a11y" data-part="Accessibility 2: WCAG 2.2 criteria and how to test" data-title="Perceivable criteria">
+<p class="hi">Perceivable: 20 criteria (A aur AA).</p><p>Short plain summaries. Read the official <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> text for exact wording and exceptions before raising a formal failure.</p><div class="scroll"><table><tr><th>Criterion</th><th>Level</th><th>How to test</th></tr><tr><td><b>1.1.1</b> Non-text Content</td><td>A</td><td>Images, icons and controls have a text alternative; decorative ones are ignored by screen readers.</td></tr><tr><td><b>1.2.1</b> Audio-only and Video-only (Prerecorded)</td><td>A</td><td>Audio has a transcript; silent video has a text or audio alternative.</td></tr><tr><td><b>1.2.2</b> Captions (Prerecorded)</td><td>A</td><td>Recorded video with sound has accurate captions.</td></tr><tr><td><b>1.2.3</b> Audio Description or Media Alternative</td><td>A</td><td>Important visuals in video are described or given as text.</td></tr><tr><td><b>1.2.4</b> Captions (Live)</td><td>AA</td><td>Live video with sound has captions.</td></tr><tr><td><b>1.2.5</b> Audio Description (Prerecorded)</td><td>AA</td><td>Recorded video has audio description of important visuals.</td></tr><tr><td><b>1.3.1</b> Info and Relationships</td><td>A</td><td>Headings, lists, tables and labels are marked up, not just styled.</td></tr><tr><td><b>1.3.2</b> Meaningful Sequence</td><td>A</td><td>Reading order keeps the meaning.</td></tr><tr><td><b>1.3.3</b> Sensory Characteristics</td><td>A</td><td>Instructions do not rely only on shape, position or sound, such as "click the round button".</td></tr><tr><td><b>1.3.4</b> Orientation</td><td>AA</td><td>Works in portrait and landscape unless one is essential.</td></tr><tr><td><b>1.3.5</b> Identify Input Purpose</td><td>AA</td><td>Personal data fields use autocomplete values.</td></tr><tr><td><b>1.4.1</b> Use of Color</td><td>A</td><td>Colour is not the only way to show meaning.</td></tr><tr><td><b>1.4.2</b> Audio Control</td><td>A</td><td>Sound that auto plays for over 3 seconds can be paused, stopped or turned down.</td></tr><tr><td><b>1.4.3</b> Contrast (Minimum)</td><td>AA</td><td>Text 4.5:1, large text 3:1.</td></tr><tr><td><b>1.4.4</b> Resize Text</td><td>AA</td><td>Text can be enlarged to 200% without losing content.</td></tr><tr><td><b>1.4.5</b> Images of Text</td><td>AA</td><td>Real text is used instead of pictures of text.</td></tr><tr><td><b>1.4.10</b> Reflow</td><td>AA</td><td>Fits at 320 CSS px wide without two way scrolling.</td></tr><tr><td><b>1.4.11</b> Non-text Contrast</td><td>AA</td><td>Control borders, states and graphics have 3:1.</td></tr><tr><td><b>1.4.12</b> Text Spacing</td><td>AA</td><td>Extra line, letter and word spacing breaks nothing.</td></tr><tr><td><b>1.4.13</b> Content on Hover or Focus</td><td>AA</td><td>Popups can be dismissed, hovered over and stay visible.</td></tr></table></div>
+</section>
+<section id="ax-c2" data-phase="a11y" data-part="Accessibility 2: WCAG 2.2 criteria and how to test" data-title="Operable criteria">
+<p class="hi">Operable: 20 criteria (A aur AA).</p><p>Short plain summaries. Read the official <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> text for exact wording and exceptions before raising a formal failure.</p><div class="scroll"><table><tr><th>Criterion</th><th>Level</th><th>How to test</th></tr><tr><td><b>2.1.1</b> Keyboard</td><td>A</td><td>Every function works with a keyboard.</td></tr><tr><td><b>2.1.2</b> No Keyboard Trap</td><td>A</td><td>Focus can always move away.</td></tr><tr><td><b>2.1.4</b> Character Key Shortcuts</td><td>A</td><td>Single key shortcuts can be turned off, changed or work only on focus.</td></tr><tr><td><b>2.2.1</b> Timing Adjustable</td><td>A</td><td>Time limits can be turned off, adjusted or extended.</td></tr><tr><td><b>2.2.2</b> Pause, Stop, Hide</td><td>A</td><td>Moving or auto updating content can be paused or hidden.</td></tr><tr><td><b>2.3.1</b> Three Flashes or Below Threshold</td><td>A</td><td>Nothing flashes more than three times a second above the threshold.</td></tr><tr><td><b>2.4.1</b> Bypass Blocks</td><td>A</td><td>Skip link, headings or landmarks bypass repeated content.</td></tr><tr><td><b>2.4.2</b> Page Titled</td><td>A</td><td>Each page has a descriptive title.</td></tr><tr><td><b>2.4.3</b> Focus Order</td><td>A</td><td>Focus moves in a logical order.</td></tr><tr><td><b>2.4.4</b> Link Purpose (In Context)</td><td>A</td><td>Link text with its context says where it goes.</td></tr><tr><td><b>2.4.5</b> Multiple Ways</td><td>AA</td><td>More than one way to find a page, such as menu and search.</td></tr><tr><td><b>2.4.6</b> Headings and Labels</td><td>AA</td><td>Headings and labels describe their content.</td></tr><tr><td><b>2.4.7</b> Focus Visible</td><td>AA</td><td>The keyboard focus indicator can be seen.</td></tr><tr><td><b>2.4.11</b> Focus Not Obscured (Minimum)</td><td>AA</td><td>The focused item is not completely hidden by other content.</td></tr><tr><td><b>2.5.1</b> Pointer Gestures</td><td>A</td><td>Pinch or swipe path actions have a single pointer alternative.</td></tr><tr><td><b>2.5.2</b> Pointer Cancellation</td><td>A</td><td>Actions can be cancelled or undone; avoid acting on press down.</td></tr><tr><td><b>2.5.3</b> Label in Name</td><td>A</td><td>The accessible name contains the visible label.</td></tr><tr><td><b>2.5.4</b> Motion Actuation</td><td>A</td><td>Shake or tilt actions have a button and can be turned off.</td></tr><tr><td><b>2.5.7</b> Dragging Movements</td><td>AA</td><td>Drag actions can be done without dragging.</td></tr><tr><td><b>2.5.8</b> Target Size (Minimum)</td><td>AA</td><td>Targets are at least 24 by 24 CSS px or have enough spacing.</td></tr></table></div>
+</section>
+<section id="ax-c3" data-phase="a11y" data-part="Accessibility 2: WCAG 2.2 criteria and how to test" data-title="Understandable criteria">
+<p class="hi">Understandable: 13 criteria (A aur AA).</p><p>Short plain summaries. Read the official <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> text for exact wording and exceptions before raising a formal failure.</p><div class="scroll"><table><tr><th>Criterion</th><th>Level</th><th>How to test</th></tr><tr><td><b>3.1.1</b> Language of Page</td><td>A</td><td>The page language is set.</td></tr><tr><td><b>3.1.2</b> Language of Parts</td><td>AA</td><td>Text in another language is marked.</td></tr><tr><td><b>3.2.1</b> On Focus</td><td>A</td><td>Focusing a control does not change context.</td></tr><tr><td><b>3.2.2</b> On Input</td><td>A</td><td>Changing a value does not change context without warning.</td></tr><tr><td><b>3.2.3</b> Consistent Navigation</td><td>AA</td><td>Menus stay in the same relative order.</td></tr><tr><td><b>3.2.4</b> Consistent Identification</td><td>AA</td><td>The same function has the same name everywhere.</td></tr><tr><td><b>3.2.6</b> Consistent Help</td><td>A</td><td>Help options appear in the same relative order across pages.</td></tr><tr><td><b>3.3.1</b> Error Identification</td><td>A</td><td>Errors are identified and described in text.</td></tr><tr><td><b>3.3.2</b> Labels or Instructions</td><td>A</td><td>Inputs have labels or instructions.</td></tr><tr><td><b>3.3.3</b> Error Suggestion</td><td>AA</td><td>Suggest how to fix an error.</td></tr><tr><td><b>3.3.4</b> Error Prevention (Legal, Financial, Data)</td><td>AA</td><td>Submissions can be reversed, checked or confirmed.</td></tr><tr><td><b>3.3.7</b> Redundant Entry</td><td>A</td><td>Information already given in a process is filled in or selectable.</td></tr><tr><td><b>3.3.8</b> Accessible Authentication (Minimum)</td><td>AA</td><td>Login does not require a memory or puzzle test without an alternative; allow paste and password managers.</td></tr></table></div>
+</section>
+<section id="ax-c4" data-phase="a11y" data-part="Accessibility 2: WCAG 2.2 criteria and how to test" data-title="Robust criteria">
+<p class="hi">Robust: 2 criteria (A aur AA).</p><p>Short plain summaries. Read the official <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> text for exact wording and exceptions before raising a formal failure.</p><div class="scroll"><table><tr><th>Criterion</th><th>Level</th><th>How to test</th></tr><tr><td><b>4.1.2</b> Name, Role, Value</td><td>A</td><td>Custom controls expose name, role and state to assistive technology.</td></tr><tr><td><b>4.1.3</b> Status Messages</td><td>AA</td><td>Messages are announced without moving focus.</td></tr></table></div>
+</section>
+<section id="mq-24" data-phase="a11y" data-part="Accessibility 2: WCAG 2.2 criteria and how to test" data-title="Module quiz: WCAG 2.2 criteria and how to test">
+<p class="hi">55 sawal. Har baar order badalta hai.</p><template class="bank">1.1.1 Non-text Content=Images, icons and controls have a text alternative; decorative ones are ignored by screen readers.
+1.2.1 Audio-only and Video-only (Prerecorded)=Audio has a transcript; silent video has a text or audio alternative.
+1.2.2 Captions (Prerecorded)=Recorded video with sound has accurate captions.
+1.2.3 Audio Description or Media Alternative=Important visuals in video are described or given as text.
+1.2.4 Captions (Live)=Live video with sound has captions.
+1.2.5 Audio Description (Prerecorded)=Recorded video has audio description of important visuals.
+1.3.1 Info and Relationships=Headings, lists, tables and labels are marked up, not just styled.
+1.3.2 Meaningful Sequence=Reading order keeps the meaning.
+1.3.3 Sensory Characteristics=Instructions do not rely only on shape, position or sound, such as "click the round button".
+1.3.4 Orientation=Works in portrait and landscape unless one is essential.
+1.3.5 Identify Input Purpose=Personal data fields use autocomplete values.
+1.4.1 Use of Color=Colour is not the only way to show meaning.
+1.4.2 Audio Control=Sound that auto plays for over 3 seconds can be paused, stopped or turned down.
+1.4.3 Contrast (Minimum)=Text 4.5:1, large text 3:1.
+1.4.4 Resize Text=Text can be enlarged to 200% without losing content.
+1.4.5 Images of Text=Real text is used instead of pictures of text.
+1.4.10 Reflow=Fits at 320 CSS px wide without two way scrolling.
+1.4.11 Non-text Contrast=Control borders, states and graphics have 3:1.
+1.4.12 Text Spacing=Extra line, letter and word spacing breaks nothing.
+1.4.13 Content on Hover or Focus=Popups can be dismissed, hovered over and stay visible.
+2.1.1 Keyboard=Every function works with a keyboard.
+2.1.2 No Keyboard Trap=Focus can always move away.
+2.1.4 Character Key Shortcuts=Single key shortcuts can be turned off, changed or work only on focus.
+2.2.1 Timing Adjustable=Time limits can be turned off, adjusted or extended.
+2.2.2 Pause, Stop, Hide=Moving or auto updating content can be paused or hidden.
+2.3.1 Three Flashes or Below Threshold=Nothing flashes more than three times a second above the threshold.
+2.4.1 Bypass Blocks=Skip link, headings or landmarks bypass repeated content.
+2.4.2 Page Titled=Each page has a descriptive title.
+2.4.3 Focus Order=Focus moves in a logical order.
+2.4.4 Link Purpose (In Context)=Link text with its context says where it goes.
+2.4.5 Multiple Ways=More than one way to find a page, such as menu and search.
+2.4.6 Headings and Labels=Headings and labels describe their content.
+2.4.7 Focus Visible=The keyboard focus indicator can be seen.
+2.4.11 Focus Not Obscured (Minimum)=The focused item is not completely hidden by other content.
+2.5.1 Pointer Gestures=Pinch or swipe path actions have a single pointer alternative.
+2.5.2 Pointer Cancellation=Actions can be cancelled or undone; avoid acting on press down.
+2.5.3 Label in Name=The accessible name contains the visible label.
+2.5.4 Motion Actuation=Shake or tilt actions have a button and can be turned off.
+2.5.7 Dragging Movements=Drag actions can be done without dragging.
+2.5.8 Target Size (Minimum)=Targets are at least 24 by 24 CSS px or have enough spacing.
+3.1.1 Language of Page=The page language is set.
+3.1.2 Language of Parts=Text in another language is marked.
+3.2.1 On Focus=Focusing a control does not change context.
+3.2.2 On Input=Changing a value does not change context without warning.
+3.2.3 Consistent Navigation=Menus stay in the same relative order.
+3.2.4 Consistent Identification=The same function has the same name everywhere.
+3.2.6 Consistent Help=Help options appear in the same relative order across pages.
+3.3.1 Error Identification=Errors are identified and described in text.
+3.3.2 Labels or Instructions=Inputs have labels or instructions.
+3.3.3 Error Suggestion=Suggest how to fix an error.
+3.3.4 Error Prevention (Legal, Financial, Data)=Submissions can be reversed, checked or confirmed.
+3.3.7 Redundant Entry=Information already given in a process is filled in or selectable.
+3.3.8 Accessible Authentication (Minimum)=Login does not require a memory or puzzle test without an alternative; allow paste and password managers.
+4.1.2 Name, Role, Value=Custom controls expose name, role and state to assistive technology.
+4.1.3 Status Messages=Messages are announced without moving focus.</template><div class="mq"></div>
+</section>
+<section id="ax-keyboard" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Keyboard testing">
+<p class="hi">Mouse side mein rakho. Sab keyboard se hona chahiye.</p><div class="scroll"><table><tr><th>Key</th><th>Expected</th></tr><tr><td>Tab / Shift+Tab</td><td>Moves forward and back in a logical order</td></tr><tr><td>Enter</td><td>Activates links and buttons</td></tr><tr><td>Space</td><td>Activates buttons, ticks checkboxes</td></tr><tr><td>Arrow keys</td><td>Move within radios, menus, tabs</td></tr><tr><td>Esc</td><td>Closes dialogs and popups</td></tr></table></div><ul><li>Focus is always visible and never hidden behind a sticky bar</li><li>No keyboard trap</li><li>Dialog takes focus and returns it on close</li><li>A skip link jumps past repeated menus</li></ul>
+</section>
+<section id="ax-visual" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Zoom, reflow, contrast and colour">
+<p class="hi">Bada text aur kam contrast wale cases.</p><div class="scroll"><table><tr><th>Check</th><th>Pass condition</th></tr><tr><td>Text resize 200%</td><td>No loss of content or function</td></tr><tr><td>Reflow at 320 CSS px (400% zoom at 1280 px)</td><td>No two way scrolling, except content that needs it such as data tables</td></tr><tr><td>Text contrast</td><td>4.5:1; large text 3:1</td></tr><tr><td>UI and graphics contrast</td><td>3:1</td></tr><tr><td>Text spacing increased</td><td>Nothing clipped</td></tr><tr><td>Colour</td><td>Meaning also shown by text, icon or pattern</td></tr><tr><td>Flashing</td><td>No more than 3 flashes per second</td></tr></table></div><p>Large text means at least 24 px, or about 18.7 px bold.</p><pre>Text spacing test values
+line height 1.5 x font size
+paragraph spacing 2 x
+letter spacing 0.12 x
+word spacing 0.16 x</pre>
+</section>
+<section id="ax-sr" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Screen reader testing">
+<p class="hi">Aankh band karke flow complete karke dekho.</p><div class="scroll"><table><tr><th>Tool</th><th>Basic keys or gestures</th></tr><tr><td>NVDA (NVDA key is usually Insert)</td><td>Down arrow: next line. H: heading. F: form field. D: landmark. NVDA+F7: elements list</td></tr><tr><td>VoiceOver on Mac</td><td>Cmd+F5: on/off. Ctrl+Option+arrows: move. Ctrl+Option+U: rotor</td></tr><tr><td>VoiceOver on iPhone</td><td>Swipe right or left: next or previous. Double tap: activate. Two finger rotate: rotor</td></tr><tr><td>TalkBack</td><td>Swipe right or left: next or previous. Double tap: activate</td></tr></table></div><h2>What to listen for</h2><ul><li>Every control has a name, role and state</li><li>Page title and headings make sense</li><li>Images are described or skipped</li><li>Errors and success messages are announced</li><li>Reading order matches meaning</li></ul><p>Usual pairs: NVDA with Chrome or Firefox, JAWS with Chrome or Edge, VoiceOver with Safari.</p>
+</section>
+<section id="ax-tools" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Automated tools">
+<p class="hi">Tool shuruaat hai, poora test nahi.</p><div class="scroll"><table><tr><th>Tool</th><th>Use</th></tr><tr><td>axe DevTools</td><td>Browser scan and developer friendly results</td></tr><tr><td>WAVE</td><td>Visual markers on the page</td></tr><tr><td>Lighthouse</td><td>Quick audit in Chrome</td></tr><tr><td>Accessibility Insights</td><td>FastPass plus guided manual checks</td></tr><tr><td>Colour Contrast Analyser</td><td>Measure contrast anywhere</td></tr><tr><td>Accessibility Scanner</td><td>Android app checks</td></tr><tr><td>Accessibility Inspector</td><td>Apple apps, in Xcode</td></tr></table></div><p class="bad">Automated tools find only part of the problems. A clean scan or a score of 100 does not mean the product is accessible.</p>
+</section>
+<section id="ax-mobile" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Mobile accessibility">
+<p class="hi">Phone par alag cheezein check karni hoti hain.</p><ul><li>Screen reader reads all controls in order</li><li>Largest font size does not clip text</li><li>Portrait and landscape both work</li><li>Targets are comfortable: Android suggests 48 x 48 dp, Apple 44 x 44 pt</li><li>Swipe or drag actions have a button alternative</li><li>Reduce motion is respected</li><li>Voice Control or Voice Access can activate controls by visible name</li><li>Switch access reaches everything</li></ul>
+</section>
+<section id="ax-fails" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Common failures with fixes">
+<p class="hi">Ye sabse zyada milte hain.</p><pre>Image without text
+Bad:  &lt;img src="chart.png"&gt;
+Good: &lt;img src="chart.png" alt="Sales rose 20% in March"&gt;
+Decorative: &lt;img src="line.png" alt=""&gt;</pre><pre>Field without label
+Bad:  &lt;input placeholder="Email"&gt;
+Good: &lt;label for="e"&gt;Email&lt;/label&gt; &lt;input id="e" type="email"&gt;</pre><pre>Fake button
+Bad:  &lt;div onclick="save()"&gt;Save&lt;/div&gt;
+Good: &lt;button onclick="save()"&gt;Save&lt;/button&gt;</pre><pre>Icon button without name
+Good: &lt;button aria-label="Close"&gt;X&lt;/button&gt;</pre><pre>Unclear link
+Bad:  Click here
+Good: Download the fee guide (PDF)</pre><p><b>ARIA rule:</b> use a native HTML element first. Wrong ARIA is worse than none.</p>
+</section>
+<section id="mq-25" data-phase="a11y" data-part="Accessibility 3: Testing methods" data-title="Module quiz: Testing methods">
+<p class="hi">32 sawal. Har baar order badalta hai.</p><template class="bank">Tab=Key that moves to the next control
+Shift+Tab=Moves to the previous control
+Enter=Key that activates a link
+Space=Key that ticks a checkbox
+Esc=Key expected to close a dialog
+Arrow keys=Move between radio buttons
+Keyboard trap=Focus cannot leave a component
+Focus indicator=Visible outline showing where you are
+Skip link=Jumps past repeated navigation
+4.5 to 1=Minimum contrast for normal text at AA
+3 to 1=Minimum contrast for large text and UI parts
+200 percent=Text resize level to test
+320 CSS pixels=Width used to test reflow
+24 by 24=Minimum target size in CSS pixels at AA
+48 dp=Android suggested touch target size
+44 pt=Apple suggested touch target size
+H in NVDA=Jumps to the next heading
+F in NVDA=Jumps to the next form field
+D in NVDA=Jumps to the next landmark
+Rotor=VoiceOver menu for moving by element type
+axe DevTools=Browser scanner from Deque
+WAVE=Tool that marks issues visually on a page
+Lighthouse=Chrome audit with an accessibility score
+Accessibility Insights=Microsoft tool with FastPass and guided checks
+Accessibility Scanner=Google app that checks Android screens
+Accessibility Inspector=Xcode tool for Apple apps
+Colour Contrast Analyser=Measures the contrast of two colours
+alt text=Text alternative for an image
+Empty alt=Way to hide a decorative image from screen readers
+ARIA=Attributes that add meaning for assistive technology
+Native HTML element=Preferred before adding ARIA
+Manual testing=Needed because scanners find only part of the issues</template><div class="mq"></div>
+</section>
+<section id="ax-process" data-phase="a11y" data-part="Accessibility 4: Process and reporting" data-title="Accessibility from requirement to release">
+<p class="hi">End mein audit karna mehenga hai. Shuru se karo.</p><ol class="flow"><li><b>ROM and workshop</b>Target level, platforms, assistive tech, effort for audit.</li><li><b>Design</b>Review contrast, focus order, headings, errors.</li><li><b>Refinement</b>Add accessibility to acceptance criteria.</li><li><b>Development</b>Components checked and reused.</li><li><b>Testing</b>Scan, keyboard, zoom, screen reader.</li><li><b>UAT</b>Include disabled users where possible.</li><li><b>Release</b>Publish statement and known issues.</li><li><b>Maintain</b>Retest changes.</li></ol><h2>Acceptance criteria example</h2><div class="ex">All fields have visible labels. The form can be completed by keyboard. Errors are described in text, linked to the field and announced by a screen reader.</div>
+</section>
+<section id="ax-report" data-phase="a11y" data-part="Accessibility 4: Process and reporting" data-title="Defects, severity, statements and audits">
+<p class="hi">Report mein batao kaun prabhavit hoga.</p><pre>Title: Pay button not reachable by keyboard
+Page / screen:
+WCAG: 2.1.1 Keyboard (Level A)
+Users affected: keyboard and switch users
+Steps:
+Expected / actual:
+Assistive tech, browser, device:
+Severity: Critical (cannot complete payment)
+Suggested fix: use a button element</pre><div class="scroll"><table><tr><th>Severity</th><th>Meaning</th></tr><tr><td>Critical</td><td>A group of users cannot finish a key task</td></tr><tr><td>Serious</td><td>Very hard, workaround is poor</td></tr><tr><td>Moderate</td><td>Causes difficulty</td></tr><tr><td>Minor</td><td>Small annoyance</td></tr></table></div><h2>Accessibility statement</h2><ul><li>How accessible the product is</li><li>What is not accessible and why</li><li>Alternatives</li><li>How to report a problem</li><li>When it was tested and how</li></ul><p>A <b>VPAT</b> is a template; the completed document is an <b>Accessibility Conformance Report</b>.</p><h2>Audit sample</h2><p>Home, login, key journeys, forms, search, errors, help, documents and one of each template.</p>
+</section>
+<section id="mq-26" data-phase="a11y" data-part="Accessibility 4: Process and reporting" data-title="Module quiz: Process and reporting">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Accessibility statement=Published page describing how accessible a service is
+VPAT=Template for reporting product conformance
+ACR=Completed accessibility conformance report
+Audit=Structured evaluation against a standard
+Representative sample=Selected pages and journeys covering key templates
+Conformance=Meeting all criteria for a chosen level
+Critical severity=A user group cannot complete a key task
+Serious severity=Task is very hard with a poor workaround
+Moderate severity=Causes difficulty but task is possible
+Minor severity=Small annoyance
+Known issues list=Barriers disclosed with alternatives
+Accessible alternative=Another way to get the same information or action
+Feedback route=Way for users to report a barrier
+Design review=Checking contrast and focus order before code
+Acceptance criteria=Where accessibility needs are written into a story
+Component library=Place to fix an issue once for many screens
+Usability testing with disabled users=Finds real barriers that checklists miss
+Regression check=Retesting accessibility after changes
+ROM stage=When audit effort should first be estimated
+Disproportionate burden=Claim that must be assessed and explained in a UK public sector statement
+GDS=Body that monitors UK public sector accessibility
+EHRC=Enforces the UK public sector requirement in Great Britain
+Users affected=Field that shows impact in an accessibility bug
+WCAG reference=Criterion number quoted in a bug report
+Suggested fix=Helpful addition to a defect
+Retest with assistive technology=Proves a fix works for real users
+Training=Helps designers and developers prevent barriers
+Definition of Done=Where basic accessibility checks become routine
+Third party component=Must also be checked before use
+Accessible document=PDF with tags, headings and reading order
+Overlay widget=Add-on that does not by itself make a site conform</template><div class="mq"></div>
+</section>
+<section id="ax-walk" data-phase="a11y" data-part="Accessibility 5: Practice and interview" data-title="Walkthrough: accessibility test of a login page">
+<p class="hi">Login page ko step by step check karo.</p><div class="scroll"><table><tr><th>Step</th><th>Test</th><th>Expected</th></tr><tr><td>1</td><td>Run an automated scan</td><td>No unexplained errors</td></tr><tr><td>2</td><td>Tab through the page</td><td>Email, password, show password, Sign in, Forgot password in order; focus visible</td></tr><tr><td>3</td><td>Press Enter on Sign in with blank fields</td><td>Errors in text, focus or announcement tells the user</td></tr><tr><td>4</td><td>Screen reader on each field</td><td>Label, type and required state read</td></tr><tr><td>5</td><td>Zoom to 400%</td><td>No content lost, no sideways scroll</td></tr><tr><td>6</td><td>Check contrast of text, borders, focus ring</td><td>Meets 4.5:1 or 3:1</td></tr><tr><td>7</td><td>Paste password, use a password manager</td><td>Allowed</td></tr><tr><td>8</td><td>Wrong password</td><td>Clear message that does not reveal whether the email exists</td></tr></table></div><details><summary>Practice: an error is shown only by a red border. Which criteria are at risk?</summary><p>1.4.1 Use of Color and 3.3.1 Error Identification. Add an error message in text.</p></details>
+</section>
+<section id="iv-a11y" data-phase="a11y" data-part="Accessibility 5: Practice and interview" data-title="Accessibility interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is accessibility testing?</summary><p>Checking that people with disabilities can use the product.</p></details><details><summary>What are the POUR principles?</summary><p>Perceivable, operable, understandable, robust.</p></details><details><summary>Difference between A, AA and AAA?</summary><p>Increasing conformance levels; AA is the usual target.</p></details><details><summary>Which version of WCAG would you test against?</summary><p>2.2 AA unless the contract or law names another.</p></details><details><summary>Can automation cover accessibility?</summary><p>Only partly. Keyboard, screen reader and judgement checks are manual.</p></details><details><summary>How do you test keyboard access?</summary><p>Tab through the journey checking order, visible focus, activation and traps.</p></details><details><summary>What contrast is required?</summary><p>4.5:1 for normal text, 3:1 for large text and UI parts.</p></details><details><summary>What is ARIA and when do you use it?</summary><p>Attributes for assistive technology, used when native HTML cannot do the job.</p></details><details><summary>Which screen readers have you used?</summary><p>Answer honestly and describe a flow you tested.</p></details><details><summary>How do you handle an image?</summary><p>Meaningful images need a text alternative; decorative ones an empty alt.</p></details><details><summary>How do you prioritise accessibility defects?</summary><p>By whether users can finish key tasks, how many journeys are hit and the legal level.</p></details><details><summary>What is new in WCAG 2.2?</summary><p>Focus not obscured, dragging, target size, consistent help, redundant entry, accessible authentication.</p></details><details><summary>What is an accessibility statement?</summary><p>A published account of conformance, gaps, alternatives and contact.</p></details><details><summary>Accessibility vs usability?</summary><p>Accessibility removes barriers for disabled people; usability is ease of use for intended users. They overlap.</p></details><details><summary>How do you shift accessibility left?</summary><p>Targets in requirements, design review, criteria in stories and checked components.</p></details><details><summary>How do you test on mobile?</summary><p>TalkBack and VoiceOver, large text, orientation, target size and gesture alternatives.</p></details>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Sample dekho, apni details bharo, PDF download karo.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -1763,7 +2000,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['manual','perf','mobile','db','resume'];
+const PH=['manual','perf','mobile','db','a11y','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -1801,7 +2038,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -1892,7 +2129,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start',mobile:'mb-start',db:'db-start',resume:'rs-start'};
+const last={manual:'start',perf:'p-start',mobile:'mb-start',a11y:'ax-start',db:'db-start',resume:'rs-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
