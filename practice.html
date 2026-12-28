@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Practice Shop</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#fff;color:#12262b}section{border:1px solid #cbd8da;border-radius:8px;padding:12px;margin:12px 0}input,button{font:inherit;padding:8px;margin:4px 0}label{display:block}table{border-collapse:collapse}td,th{border:1px solid #cbd8da;padding:6px}iframe{width:100%;height:150px;border:1px solid #cbd8da}</style></head>
+<body>
+<h1>QA Practice Shop</h1>
+<section id="login"><h2>Sign in</h2>
+<p>User: qa@test.com, password: Pass@123. locked@test.com is locked.</p>
+<label>Email <input id="email" type="email"></label>
+<label>Password <input id="password" type="password"></label>
+<button id="signin">Sign in</button>
+<p id="loginmsg" role="alert"></p></section>
+<div id="shop" hidden>
+<p>Signed in as <span id="who"></span> <button id="logout">Log out</button></p>
+<section><h2>Products</h2><ul id="products"><li>Mouse £20 <button>Add</button></li><li>Keyboard £45 <button>Add</button></li><li>Monitor £180 <button>Add</button></li></ul>
+<p>Items: <span data-testid="count">0</span>, total: £<span data-testid="total">0</span></p></section>
+<section><h2>Checkout</h2>
+<label>Full name <input id="fullname"></label>
+<label>Postcode <input id="postcode"></label>
+<button id="order">Place order</button><p id="ordermsg" role="status"></p></section>
+<section><h2>Orders</h2><button id="load">Load orders</button>
+<table id="orders" hidden><thead><tr><th>Id</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table></section>
+<section><h2>Feedback</h2><iframe title="Feedback" srcdoc="<label>Comment <input id='c'></label><button onclick=&quot;document.getElementById('o').textContent='Thanks: '+document.getElementById('c').value&quot;>Send</button><p id='o'></p>"></iframe></section>
+<section><h2>Files and help</h2><label>Upload receipt <input id="receipt" type="file"></label><p id="filename"></p>
+<button id="export">Export CSV</button> <a href="#help" target="_blank">Open help</a></section>
+</div>
+<p id="help" hidden>Help: use the test account shown on the sign in form.</p>
+<script>
+const $=id=>document.getElementById(id);let count=0,total=0;
+if(location.hash==='#help'){$('help').hidden=false;$('login').hidden=true}
+$('signin').onclick=()=>{const e=$('email').value.trim(),p=$('password').value;
+ if(!e||!p)$('loginmsg').textContent='Email and password are required';
+ else if(e==='locked@test.com')$('loginmsg').textContent='Account locked';
+ else if(e==='qa@test.com'&&p==='Pass@123'){$('login').hidden=true;$('shop').hidden=false;$('who').textContent=e;$('loginmsg').textContent=''}
+ else $('loginmsg').textContent='Email or password is incorrect'};
+$('logout').onclick=()=>location.reload();
+$('products').onclick=ev=>{if(ev.target.tagName!=='BUTTON')return;count++;total+=+ev.target.parentNode.textContent.match(/£(\d+)/)[1];
+ document.querySelector('[data-testid=count]').textContent=count;document.querySelector('[data-testid=total]').textContent=total};
+$('order').onclick=()=>{const n=$('fullname').value.trim(),p=$('postcode').value.trim();
+ $('ordermsg').textContent=!count?'Your cart is empty':!n?'Full name is required':!p?'Postcode is required':'Order placed for '+n};
+$('load').onclick=()=>setTimeout(()=>{$('orders').hidden=false;
+ $('orders').tBodies[0].innerHTML=[[101,'Delivered'],[102,'New']].map(o=>'<tr><td>'+o[0]+'</td><td>'+o[1]+'</td><td><button>Delete</button></td></tr>').join('')},1500);
+$('orders').onclick=ev=>{if(ev.target.tagName==='BUTTON'&&confirm('Delete this order?'))ev.target.closest('tr').remove()};
+$('receipt').onchange=()=>$('filename').textContent='Selected: '+($('receipt').files[0]||{}).name;
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['id,status\n101,Delivered\n'],{type:'text/csv'}));a.download='orders.csv';a.click()};
+</script>
+</body></html>
