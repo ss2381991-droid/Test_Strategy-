@@ -96,7 +96,7 @@ ol.flow li{border:1.5px solid var(--c);border-left-width:8px;background:color-mi
 ol.flow li b,ol.flow li b::before,ol.flow li:not(:last-child)::after{color:var(--c)}
 .vm div,.vm div:nth-child(even){border:2px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--paper))}
 .cards a{border:1px solid var(--c);border-top-width:6px;background:color-mix(in srgb,var(--c) 10%,var(--paper))}
-body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0}.quiz button.ok{background:var(--passbg);border-color:var(--pass)}.quiz button.no{background:var(--failbg);border-color:var(--fail)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
@@ -206,6 +206,12 @@ And the customer receives a confirmation email</pre>
 <h2>Root cause example (5 whys)</h2><div class="ex">Wrong VAT charged. Why? Old rate used. Why? Hard coded. Why? No requirement for configuration. Why? Rate changes were never discussed. Why? No checklist question about changeable rules. <b>Action:</b> add it to the refinement checklist.</div>
 <h2>Fishbone categories</h2><p>Requirements, people, process, tools, environment, data.</p>
 <h2>Requirement review checklist</h2><ul><li>Is every rule testable with an expected result?</li><li>Are error and empty states described?</li><li>Are limits, dates, time zones, rounding and currency defined?</li><li>Are roles and permissions listed?</li><li>What happens to existing data?</li><li>Do two requirements contradict each other?</li></ul>
+</section>
+<section id="change" data-part="Module 2: ROM, workshop and requirements" data-title="Change requests and impact analysis">
+<p class="hi">Requirement badle to seedha test mat badlo, pehle impact dekho.</p>
+<div class="def"><b>Impact analysis</b> identifies what a change can affect: features, data, integrations, test cases, effort and dates.</div>
+<ol class="flow"><li><b>Change raised</b>What changes and why?</li><li><b>Analyse impact</b>Screens, rules, data, interfaces, reports.</li><li><b>Estimate</b>New and updated tests, regression effort.</li><li><b>Approve or reject</b>Owner decides.</li><li><b>Update testware</b>Cases, data, traceability matrix.</li></ol>
+<div class="ex"><b>Change:</b> refund window moves from 30 to 14 days. <b>Impact:</b> boundary cases (day 14 and 15), help text, emails, orders already placed, reports. Ask which window applies to old orders.</div>
 </section>
 <section id="plan" data-part="Module 3: Test planning" data-title="Test strategy, plan, estimation and risk">
 <p class="hi">Strategy = organisation ya programme ka tareeka. Plan = is project/release mein kya, kab, kaun.</p>
@@ -456,6 +462,17 @@ Residual risk:
 Recommendation: go / no-go</pre>
 <h2>Query log</h2><pre>No | Question | Raised to | Date | Answer | Status</pre>
 </section>
+<section id="checklists" data-part="Module 6: Test execution" data-title="Checklists and cheat sheet">
+<p class="hi">Roz ke kaam ke liye quick list.</p>
+<h2>Before execution</h2><ul><li>Requirements and criteria agreed</li><li>Cases reviewed</li><li>Build, access and data ready</li><li>Smoke passed</li></ul>
+<h2>Any form</h2><ul><li>Mandatory, format and limits</li><li>Error messages near the field</li><li>Double submit, Back, Refresh</li><li>Data saved exactly as entered</li></ul>
+<h2>Any list or search</h2><ul><li>Empty, one, many</li><li>Sort, filter, pagination together</li><li>Permissions on results</li></ul>
+<h2>Before closing a defect</h2><ul><li>Retested on the right build</li><li>Related areas checked</li><li>Evidence attached</li></ul>
+<h2>Before sign-off</h2><ul><li>Coverage and gaps stated</li><li>Open defects agreed</li><li>Risks and rollback known</li></ul>
+</section>
+<section id="situations" data-part="Module 6: Test execution" data-title="Real project situations">
+<p class="hi">Ye interview aur real job dono mein aate hain.</p><details><summary>The build arrives late and the date does not move.</summary><p>Re-plan by risk, show what will be dropped, and get the risk accepted in writing.</p></details><details><summary>A defect cannot be reproduced.</summary><p>Check data, user, browser, time and logs. Keep the evidence and watch for it again.</p></details><details><summary>Requirements keep changing.</summary><p>Keep a change log, do impact analysis and show the effect on effort and dates.</p></details><details><summary>The environment is down.</summary><p>Raise it with the impact, do work that does not need it, and record the blocked time.</p></details><details><summary>A critical defect is found the day before release.</summary><p>Share impact, frequency, workaround and fix risk. Recommend, and let the accountable owner decide.</p></details><details><summary>Developer and tester disagree.</summary><p>Go back to the acceptance criteria and the user impact. Involve the BA or product owner.</p></details><details><summary>You join a project with no test cases.</summary><p>Explore, list critical journeys, write a smoke pack first, then grow regression.</p></details><details><summary>A bug escaped to production.</summary><p>No blame. Fix, find why it was missed, add a test or a review check.</p></details>
+</section>
 <section id="uat" data-part="Module 7: UAT and sign-off" data-title="User acceptance testing (UAT) step by step">
 <p class="hi">UAT mein business users confirm karte hain ki system unke kaam ke liye theek hai.</p>
 <div class="def"><b>UAT</b> is testing by business users or their representatives to decide whether the system is acceptable for real use.<br><br><i>In simple words:</i> the people who will use it say yes or no.</div>
@@ -548,6 +565,12 @@ Recommendation: fix both, retest, then regression</pre>
 <h2>Drill 4: Scenarios for a search box</h2><details><summary>Answer</summary><p>Exact match, partial, no result, blank, different case, spaces, special characters, very long text, pagination, sort and filter with search.</p></details>
 <h2>Drill 5: ATM cash withdrawal</h2><details><summary>Answer</summary><p>Valid amount; more than balance; over daily limit; not a multiple of the note value; machine out of cash; wrong PIN; timeout; card left in; network drop after debit (money must not be lost).</p></details>
 </section>
+<section id="domains" data-part="Module 9: Practice walkthroughs" data-title="Domain wise test scenarios">
+<p class="hi">Domain ke hisaab se kya sochna chahiye.</p><div class="scroll"><table><tr><th>Domain</th><th>Scenarios to think of</th></tr><tr><td>Banking</td><td>Balance after transfer, limits, duplicate submit, statements, audit trail</td></tr><tr><td>E-commerce</td><td>Stock, price and discount, payment failure, returns, order emails</td></tr><tr><td>CRM (for example Salesforce)</td><td>Lead to case flow, roles and record access, validation rules, automation, duplicates, reports</td></tr><tr><td>Healthcare</td><td>Patient matching, consent, access control, alerts, units</td></tr><tr><td>Insurance</td><td>Quote rules, age limits, policy dates, claims workflow</td></tr><tr><td>Travel</td><td>Time zones, seat already taken, cancellation, refunds</td></tr></table></div>
+</section>
+<section id="quiz" data-part="Module 9: Practice walkthroughs" data-title="Final quiz">
+<p class="hi">10 sawal. Option tap karke check karo.</p><div class="quiz"><h3>1. Which checks that a new build is stable enough to test?</h3><button data-ok="0">Regression</button><button data-ok="1">Smoke</button><button data-ok="0">Retesting</button></div><div class="quiz"><h3>2. Field accepts 1 to 100. Which set is 2-value boundary analysis?</h3><button data-ok="0">1, 50, 100</button><button data-ok="1">0, 1, 100, 101</button><button data-ok="0">10, 90</button></div><div class="quiz"><h3>3. A spelling mistake in the company name on the home page is usually</h3><button data-ok="0">High severity, low priority</button><button data-ok="1">Low severity, high priority</button><button data-ok="0">Not a defect</button></div><div class="quiz"><h3>4. Reviewing a requirement is</h3><button data-ok="1">Static testing</button><button data-ok="0">Dynamic testing</button><button data-ok="0">Regression testing</button></div><div class="quiz"><h3>5. Who owns the acceptance decision in UAT?</h3><button data-ok="0">Developer</button><button data-ok="1">Business representatives</button><button data-ok="0">Automation tool</button></div><div class="quiz"><h3>6. Behaviour depends on current status. Best technique?</h3><button data-ok="1">State transition</button><button data-ok="0">Equivalence partitioning</button><button data-ok="0">Random testing</button></div><div class="quiz"><h3>7. Retesting means</h3><button data-ok="0">Running all tests again</button><button data-ok="1">Confirming a specific fix</button><button data-ok="0">Testing without cases</button></div><div class="quiz"><h3>8. RTM mainly shows</h3><button data-ok="0">Server speed</button><button data-ok="1">Coverage of requirements by tests</button><button data-ok="0">Developer effort</button></div><div class="quiz"><h3>9. Exhaustive testing is</h3><button data-ok="0">Required for release</button><button data-ok="1">Impossible in most cases</button><button data-ok="0">Done in smoke</button></div><div class="quiz"><h3>10. Code coverage that needs every true and false outcome is</h3><button data-ok="0">Statement</button><button data-ok="1">Branch</button><button data-ok="0">Pairwise</button></div><p class="ui qscore">Score: 0 of 0 answered</p>
+</section>
 <section id="career" data-part="Module 10: Career and reference" data-title="Career roadmap for freshers and switchers">
 <p class="hi">Career change karne walon ke liye: aapka purana domain knowledge aapki taakat hai.</p>
 <ol class="flow"><li><b>Weeks 1–2</b>Foundations, SDLC, STLC.</li><li><b>Weeks 3–4</b>Design techniques and test cases.</li><li><b>Weeks 5–6</b>Jira, defect reports, Agile.</li><li><b>Weeks 7–8</b>Web, API and SQL basics.</li><li><b>Weeks 9–10</b>Portfolio project and mock interviews.</li></ol>
@@ -625,6 +648,10 @@ $('page').addEventListener('click',e=>{const a=e.target.closest('.cards a,.flow 
 $('page').addEventListener('click',e=>{const b=e.target.closest('.run button');if(!b)return;const o=['Not run','Pass','Fail','Blocked'];b.textContent=o[(o.indexOf(b.textContent)+1)%4];
 const r=[...$('page').querySelectorAll('.run tr[data-a]')],done=r.filter(x=>x.querySelector('button').textContent!=='Not run').length,ok=r.filter(x=>x.querySelector('button').textContent===x.dataset.a).length;
 $('page').querySelector('.score').textContent=done<r.length?done+' of '+r.length+' marked':ok+' of '+r.length+' correct'+(ok<r.length?'. Check the observed result against the requirement again.':'. Well done.')});
+$('page').addEventListener('click',e=>{const b=e.target.closest('.quiz button');if(!b)return;const q=b.parentNode;if(q.dataset.done)return;q.dataset.done=1;
+const right=b.dataset.ok==='1';b.classList.add(right?'ok':'no');b.textContent+=right?' ✓':' ✗';if(!right){const c=q.querySelector('[data-ok="1"]');c.classList.add('ok');c.textContent+=' ✓'}
+const all=[...$('page').querySelectorAll('.quiz')],done=all.filter(x=>x.dataset.done);
+$('page').querySelector('.qscore').textContent='Score: '+done.filter(x=>x.querySelector('button.ok')&&!x.querySelector('button.no')).length+' of '+done.length+' answered'});
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 $('prev').onclick=()=>go(ch[cur-1].id);$('next').onclick=()=>go(ch[cur+1].id);
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
