@@ -96,11 +96,16 @@ ol.flow li{border:1.5px solid var(--c);border-left-width:8px;background:color-mi
 ol.flow li b,ol.flow li b::before,ol.flow li:not(:last-child)::after{color:var(--c)}
 .vm div,.vm div:nth-child(even){border:2px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--paper))}
 .cards a{border:1px solid var(--c);border-top-width:6px;background:color-mix(in srgb,var(--c) 10%,var(--paper))}
-.quiz button{display:block;width:100%;text-align:left;margin:6px 0}.quiz button.ok{background:var(--passbg);border-color:var(--pass)}.quiz button.no{background:var(--failbg);border-color:var(--fail)}.tabs{display:flex;gap:6px;padding-block:0 8px}.tabs button{flex:1}.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}@media(min-width:900px){nav,nav.open{top:115px;max-height:calc(100vh - 135px)}}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0}.quiz button.ok{background:var(--passbg);border-color:var(--pass)}.quiz button.no{background:var(--failbg);border-color:var(--fail)}.tabs{display:flex;gap:6px;padding-block:0 8px}.tabs button{flex:1}.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}@media(min-width:900px){nav,nav.open{top:115px;max-height:calc(100vh - 135px)}}.tabs{overflow-x:auto}.tabs button{flex:none}
+.caution{border:2px solid var(--fail)}
+.mq button.opt{display:block;width:100%;text-align:left;margin:6px 0}.mq .ok{background:var(--passbg);border-color:var(--pass)}.mq .no{background:var(--failbg);border-color:var(--fail)}
+.rform label{display:block;font:500 14px var(--d);margin:10px 0}.rform input,.rform textarea,.rform select{display:block;width:100%;margin-top:4px;font:16px var(--d);padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.rform>button{margin:4px 6px 4px 0}.rprev{white-space:pre-wrap}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-manual">Manual &amp; Functional</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-resume">Resume</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -182,6 +187,39 @@ ol.flow li b,ol.flow li b::before,ol.flow li:not(:last-child)::after{color:var(-
 <tr><td>Execution</td><td>Stable build, smoke passed</td><td>Execute, defects, retest, regression</td><td>Results, defect log</td></tr>
 <tr><td>Closure</td><td>Exit criteria met or risk accepted</td><td>Summary, archive, retro</td><td>Test summary report</td></tr></table></div>
 </section>
+<section id="mq-1" data-phase="manual" data-part="Module 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Error=A human mistake that can introduce a defect
+Defect=A flaw in code or a document
+Failure=Wrong behaviour seen when a flawed part is executed
+Quality Assurance=Process focused work that aims to prevent defects
+Quality Control=Product focused work that aims to detect defects
+Verification=Are we building the product right?
+Validation=Are we building the right product?
+Static testing=Testing without executing the software
+Dynamic testing=Testing by executing the software
+Testing shows presence of defects=Principle: passing tests cannot prove there are no bugs
+Exhaustive testing is impossible=Principle: you cannot try every input and path
+Early testing=Principle: start at requirements to save time and money
+Defect clustering=A few modules contain most of the defects
+Tests wear out=Repeating the same tests stops finding new defects
+Context dependence=A banking app and a game need different testing
+Absence-of-errors fallacy=A bug free product can still fail the user
+SDLC=Stages used to plan, build, release and maintain software
+STLC=Sequence of testing activities inside software delivery
+Waterfall=Model where phases run one after another
+V-model=Model pairing each build stage with a test level
+Sprint=Short fixed period in Scrum
+Definition of Done=Quality bar a story must meet to be finished
+Definition of Ready=Condition for a story to be taken into a sprint
+Retrospective=Meeting to improve how the team works
+Entry criteria=Conditions needed before a phase can start
+Exit criteria=Conditions needed before a phase can finish
+Test closure=Phase for summary report and lessons learned
+Shift left=Doing test activities earlier
+Kanban=Continuous flow with work in progress limits
+Inspection=The most formal type of review
+Walkthrough=Review led by the author to explain the work</template><div class="mq"></div>
+</section>
 <section id="early" data-part="Module 2: ROM, workshop and requirements" data-title="Tester's approach from ROM and workshop stage">
 <p class="hi">Sabse important chapter. Achha tester code banne se pehle hi kaam shuru karta hai.</p>
 <div class="def">A <b>requirement</b> is a condition or capability that a user needs or a system must meet. A <b>tester's approach</b> at this stage is to find gaps, risks and untestable statements before effort is spent building them.<br><br><i>In simple words:</i> find the confusion before someone codes it.</div>
@@ -212,6 +250,38 @@ And the customer receives a confirmation email</pre>
 <div class="def"><b>Impact analysis</b> identifies what a change can affect: features, data, integrations, test cases, effort and dates.</div>
 <ol class="flow"><li><b>Change raised</b>What changes and why?</li><li><b>Analyse impact</b>Screens, rules, data, interfaces, reports.</li><li><b>Estimate</b>New and updated tests, regression effort.</li><li><b>Approve or reject</b>Owner decides.</li><li><b>Update testware</b>Cases, data, traceability matrix.</li></ol>
 <div class="ex"><b>Change:</b> refund window moves from 30 to 14 days. <b>Impact:</b> boundary cases (day 14 and 15), help text, emails, orders already placed, reports. Ask which window applies to old orders.</div>
+</section>
+<section id="mq-2" data-phase="manual" data-part="Module 2: ROM, workshop and requirements" data-title="Module quiz: ROM, workshop and requirements">
+<p class="hi">30 sawal. Har baar order badalta hai.</p><template class="bank">ROM estimate=Early rough estimate given as a range
+Assumption=Something treated as true for an estimate but not confirmed
+Dependency=Something your work needs from someone else
+Risk=An uncertain event that could cause harm
+Acceptance criteria=Conditions a story must satisfy to be accepted
+Three Amigos=BA, developer and tester discussing a story together
+Given=Part of BDD that describes the starting context
+When=Part of BDD that describes the action
+Then=Part of BDD that describes the expected outcome
+User story=As a user I want a goal so that I get a benefit
+Testable requirement=One whose result can be objectively checked
+Ambiguous requirement=One that can be read in more than one way
+Happy path=The normal successful journey
+Exception path=The journey when something goes wrong
+Query log=List of open questions and their answers
+Baseline=Approved version used as the reference
+Change request=Formal ask to change agreed scope
+Impact analysis=Finding what a change can affect
+Traceability matrix=Links requirements to tests
+Example mapping=Workshop listing rules, examples and questions
+Defect prevention=Stopping mistakes from reaching code
+Root cause analysis=Finding why a problem really happened
+5 whys=Asking why repeatedly to reach the cause
+TDD=Writing a failing test before the code
+BDD=Shared examples written as behaviour specifications
+BRD=Document describing business needs
+FRD=Document describing functional behaviour
+Stakeholder=Anyone affected by or interested in the product
+Out of scope=What will deliberately not be delivered or tested
+Refinement=Session to clarify and size upcoming work</template><div class="mq"></div>
 </section>
 <section id="plan" data-part="Module 3: Test planning" data-title="Test strategy, plan, estimation and risk">
 <p class="hi">Strategy = organisation ya programme ka tareeka. Plan = is project/release mein kya, kab, kaun.</p>
@@ -258,6 +328,39 @@ with partly returned orders
 to discover calculation problems
 Time box: 60 minutes. Notes: ideas, bugs, questions</pre>
 <p>Performance has its own tab. Security, accessibility and automation are not covered yet.</p>
+</section>
+<section id="mq-3" data-phase="manual" data-part="Module 3: Test planning" data-title="Module quiz: Test planning">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Test strategy=High level testing approach for an organisation or programme
+Test plan=Scope, approach, resources and dates for a project or release
+Three point estimate=Uses optimistic, most likely and pessimistic values
+Planning poker=Team estimation by voting on story points
+Risk level=Likelihood multiplied by impact
+Risk based testing=Testing the riskiest areas first and deepest
+Suspension criteria=When testing should be paused
+Resumption criteria=When paused testing can restart
+Analytical strategy=Approach driven by risk or requirement analysis
+Model based strategy=Approach driven by a model such as states
+Reactive strategy=Approach that responds to what the software shows
+Methodical strategy=Approach that follows a fixed checklist or standard
+Regression averse strategy=Approach that protects existing behaviour
+Unit testing=Testing the smallest part of code
+Integration testing=Testing interfaces between components
+System testing=Testing the complete application
+System integration testing=Testing with external systems
+Acceptance testing=Testing to decide whether the system can be accepted
+Alpha testing=Acceptance testing at the maker's site
+Beta testing=Testing by real users in their own setting
+Stub=Stand-in for a component that is called
+Driver=Stand-in for a component that calls
+Big bang integration=Joining all parts at once
+Top-down integration=Integrating from higher modules downward
+Bottom-up integration=Integrating from lower modules upward
+Functional testing=Checks what the system does
+Non-functional testing=Checks how well the system works
+Exploratory testing=Learning, designing and testing at the same time
+Compatibility testing=Checking browsers, devices and operating systems
+Localisation testing=Checking language, currency and date formats
+Contingency=Spare time or effort kept for risks</template><div class="mq"></div>
 </section>
 <section id="functional" data-part="Module 4: Test design" data-title="Functional testing concepts in depth">
 <p class="hi">Functional testing mein har feature ko in angles se check karo.</p>
@@ -362,6 +465,39 @@ if isExpress:          # decision B
 <h2>7. RACI for testing</h2><p>R does, A is accountable (one person), C is consulted, I is informed.</p><div class="scroll"><table><tr><th>Task</th><th>Tester</th><th>Test lead</th><th>BA</th><th>Business</th></tr><tr><td>Test cases</td><td>R</td><td>A</td><td>C</td><td>I</td></tr><tr><td>UAT sign-off</td><td>C</td><td>C</td><td>C</td><td>A/R</td></tr></table></div>
 <h2>8. Test coverage matrix</h2><p>Modules against test types (smoke, functional, regression, UAT), with counts or status in each cell.</p>
 </section>
+<section id="mq-4" data-phase="manual" data-part="Module 4: Test design" data-title="Module quiz: Test design">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Equivalence partitioning=Test one value from each group that behaves alike
+Boundary value analysis=Test values at the edges of ranges
+Decision table=Technique for combinations of conditions
+State transition testing=Technique for behaviour that depends on status
+Use case testing=Testing actor journeys with alternate and exception flows
+Pairwise testing=Covering every pair of parameter values
+Error guessing=Using experience to guess likely mistakes
+Statement coverage=Every line of code runs at least once
+Branch coverage=Every true and false outcome runs
+Cyclomatic complexity=Number of independent paths through code
+Black box testing=Testing without knowledge of the code
+White box testing=Testing based on internal code structure
+Grey box testing=Testing with partial knowledge of internals
+Test scenario=One line statement of what to test
+Test case=Preconditions, steps, data and expected result
+Precondition=What must be true before a test starts
+Expected result=What should happen if the system is correct
+Actual result=What did happen
+Positive test=Uses valid input
+Negative test=Uses invalid input
+CRUD=Create, Read, Update, Delete
+Cause-effect graph=Diagram linking inputs to results before a decision table
+Classification tree=Splits input into categories and classes
+Domain analysis=Boundaries across related variables
+Syntax testing=Testing valid and broken input formats
+Each choice coverage=Every value used at least once
+Orthogonal array=Mathematical table giving balanced combinations
+Coverage gap=A requirement with no test
+RACI=Matrix of responsible, accountable, consulted and informed
+Checklist based testing=Testing guided by a maintained list
+MC/DC=Each condition shown to affect the decision on its own</template><div class="mq"></div>
+</section>
 <section id="env" data-part="Module 5: Environment, data and build" data-title="Test environments, data and builds">
 <p class="hi">Environment = wo setup (server, database, configuration, integrations) jahan software chalta hai.</p>
 <div class="def">A <b>test environment</b> is the combination of hardware, software, network, configuration, integrations and data in which tests are run. The closer it is to production, the more you can trust the results.<br><br><i>In simple words:</i> the place where you test.</div>
@@ -395,6 +531,39 @@ JOIN customers c ON c.id = o.customer_id;</pre>
 <h2>Session based exploratory testing</h2><p>A time-boxed session with a charter, notes and a short debrief: what was covered, bugs found, open questions.</p>
 <h2>Intermittent defects</h2><p>Note time, user, data, device and logs. Report how often it happens, for example 2 of 10 attempts.</p>
 <h2>Communication</h2><p>Say facts, impact and what you need. "Payments are blocked since 11:00; 14 cases cannot run; we need the sandbox today to keep Friday's date."</p>
+</section>
+<section id="mq-5" data-phase="manual" data-part="Module 5: Environment, data and build" data-title="Module quiz: Environment, data and build">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Test environment=Hardware, software, configuration and data where tests run
+Dev environment=Where developers build and unit test
+Staging=Close copy of production for final rehearsal
+Production=Live system with real users
+Build=Packaged version of the software
+Deployment=Putting a build into an environment
+Release=Making features available to users
+Hotfix=Urgent fix to the live system
+Rollback=Returning to the previous version
+Data masking=Hiding real personal values in test data
+Feature flag=Switch that turns a feature on or off
+Configuration management=Controlling versions of software, settings and testware
+Sandbox=Isolated copy used for safe changes and testing
+API=Interface for programs to exchange requests and responses
+GET=HTTP method that reads data
+POST=HTTP method that creates data
+DELETE=HTTP method that removes data
+200=Status code for success
+201=Status code for resource created
+400=Status code for bad request
+401=Status code for not authenticated
+403=Status code for not allowed
+404=Status code for not found
+500=Status code for server error
+Cache=Temporary store that speeds up later requests
+Cookie=Small data a site stores in the browser
+Session=The server's memory of a logged in user
+Developer tools=Browser panel for console errors and network calls
+ETL=Extract, transform and load
+Data refresh=Reloading an environment with a fresh data set
+Readiness check=Confirming access, build and data before testing</template><div class="mq"></div>
 </section>
 <section id="smoke" data-part="Module 6: Test execution" data-title="Smoke testing and sanity testing">
 <p class="hi">Smoke: build test karne layak hai? Sanity: jo change hua wo area theek lag raha hai?</p>
@@ -473,6 +642,39 @@ Recommendation: go / no-go</pre>
 <section id="situations" data-part="Module 6: Test execution" data-title="Real project situations">
 <p class="hi">Ye interview aur real job dono mein aate hain.</p><details><summary>The build arrives late and the date does not move.</summary><p>Re-plan by risk, show what will be dropped, and get the risk accepted in writing.</p></details><details><summary>A defect cannot be reproduced.</summary><p>Check data, user, browser, time and logs. Keep the evidence and watch for it again.</p></details><details><summary>Requirements keep changing.</summary><p>Keep a change log, do impact analysis and show the effect on effort and dates.</p></details><details><summary>The environment is down.</summary><p>Raise it with the impact, do work that does not need it, and record the blocked time.</p></details><details><summary>A critical defect is found the day before release.</summary><p>Share impact, frequency, workaround and fix risk. Recommend, and let the accountable owner decide.</p></details><details><summary>Developer and tester disagree.</summary><p>Go back to the acceptance criteria and the user impact. Involve the BA or product owner.</p></details><details><summary>You join a project with no test cases.</summary><p>Explore, list critical journeys, write a smoke pack first, then grow regression.</p></details><details><summary>A bug escaped to production.</summary><p>No blame. Fix, find why it was missed, add a test or a review check.</p></details>
 </section>
+<section id="mq-6" data-phase="manual" data-part="Module 6: Test execution" data-title="Module quiz: Test execution">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Smoke testing=Broad shallow check that a build is testable
+Sanity testing=Narrow check of a changed area
+Regression testing=Checking that changes broke nothing that worked
+Retesting=Confirming a specific defect is fixed
+Blocked=Status when a test cannot be run
+Not run=Status when a test has not been executed yet
+Severity=How badly the defect affects the system
+Priority=How urgently the defect should be fixed
+Triage=Meeting to judge and assign defects
+Reopened=Status when a fix fails retest
+Deferred=Status when a fix is postponed
+Duplicate=Status when the defect is already logged
+Rejected=Status when it is judged not to be a defect
+Defect leakage=Defects escaping to a later stage
+Defect density=Defects divided by size
+Pass rate=Passed tests divided by executed tests
+Evidence=Screenshot, log or video supporting a result
+Intermittent defect=One that appears only sometimes
+Regression pack=Maintained set of tests rerun after changes
+Charter=Mission for an exploratory session
+Time box=Fixed time limit for an activity
+Test summary report=Document giving results and risk at the end
+Defect life cycle=States a defect passes through
+Steps to reproduce=Exact actions that make the defect appear
+Workaround=Temporary way to avoid a problem
+Testware=All work products created by testing
+Test suite=Group of test cases
+Test cycle=One round of test execution
+Test oracle=Source that tells the expected result
+Corrective regression=Reusing tests when requirements have not changed
+Selective regression=Running only tests for impacted areas</template><div class="mq"></div>
+</section>
 <section id="uat" data-part="Module 7: UAT and sign-off" data-title="User acceptance testing (UAT) step by step">
 <p class="hi">UAT mein business users confirm karte hain ki system unke kaam ke liye theek hai.</p>
 <div class="def"><b>UAT</b> is testing by business users or their representatives to decide whether the system is acceptable for real use.<br><br><i>In simple words:</i> the people who will use it say yes or no.</div>
@@ -496,12 +698,78 @@ Need: fix or new date by tomorrow</pre>
 <h2>Go / no-go and sign-off</h2><p>State what was tested, what was not, open defects, remaining risk and your recommendation. The accountable stakeholders make the decision.</p>
 <h2>After release</h2><ol class="flow"><li><b>Deploy</b></li><li><b>Production smoke</b>Safe checks, approved data only.</li><li><b>Monitor / hypercare</b></li><li><b>Retrospective</b>Turn escapes into new tests.</li></ol>
 </section>
+<section id="mq-7" data-phase="manual" data-part="Module 7: UAT and sign-off" data-title="Module quiz: UAT and sign-off">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">UAT=Business users decide whether the system is acceptable
+Business user=Person who owns the acceptance decision
+UAT entry criteria=Conditions met before users start testing
+Business scenario=End to end task written in business language
+Sign-off=Recorded acceptance of results and risks
+Conditional acceptance=Accept with agreed known issues
+Rejection=Outcome when the release is not acceptable
+Change request=A UAT finding that asks for new behaviour
+Training issue=A UAT finding caused by user unfamiliarity
+UAT defect=A UAT finding where agreed behaviour is broken
+Daily triage=Regular review of UAT findings
+Onboarding=Giving users access and a short demo
+Operational acceptance=Checks backup, recovery and support readiness
+Regulatory acceptance=Checks that laws and regulations are met
+Contractual acceptance=Checks that agreed contract terms are met
+Alpha=Acceptance trial at the developer's site
+Beta=Trial by real users before full release
+Go decision=Stakeholders agree to release
+No-go decision=Stakeholders agree not to release
+Residual risk=Risk that remains after testing
+Known issue=Open defect accepted and communicated
+Requirement coverage=Share of requirements that have tests
+Execution progress=Executed tests divided by planned tests
+Defect removal efficiency=Share of defects found before release
+Metric=Measurement used to judge progress or quality
+Daily status=Short report of results, blockers and needs
+Recommendation=Tester's advice on readiness
+Accountable owner=The one person answerable for a decision
+Test data for UAT=Realistic records that users recognise
+UAT support=Tester role while users execute
+Release notes=List of what changed and known issues</template><div class="mq"></div>
+</section>
 <section id="deploy" data-part="Module 8: Production deployment" data-title="Production deployment and after">
 <p class="hi">Release ke din aur uske baad tester ka kaam.</p>
 <div class="def"><b>Deployment verification</b> is checking that the release is installed correctly in production and key functions work.<br><br><i>In simple words:</i> it went live, so is it working?</div>
 <ol class="flow"><li><b>Readiness and go / no-go</b>Sign-offs, release notes, rollback plan, contacts.</li><li><b>Backup</b>Confirm it was taken.</li><li><b>Deploy</b>Follow the runbook, including manual steps.</li><li><b>Production smoke test</b>Safe, agreed checks with approved accounts and data.</li><li><b>Decide</b>Keep, fix forward or roll back.</li><li><b>Hypercare</b>Watch logs, errors and user tickets.</li><li><b>Closure and retrospective</b>Lessons, and new regression cases.</li></ol>
 <h2>Production smoke checklist</h2><ul><li>Correct version is live</li><li>Login works for key roles</li><li>Main screens and searches open</li><li>Integrations and scheduled jobs are running</li><li>No new errors in monitoring</li></ul>
 <p class="tip">Do not create real orders, payments or emails in production unless it is agreed and there is a way to clean up.</p>
+</section>
+<section id="mq-8" data-phase="manual" data-part="Module 8: Production deployment" data-title="Module quiz: Production deployment">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Go / no-go=Final decision whether to release
+Runbook=Ordered steps for carrying out a deployment
+Rollback plan=How to return to the previous version
+Backup=Copy of data taken before changes
+Deployment verification=Checking the release is correctly installed
+Production smoke=Safe quick checks on the live system
+Hypercare=Extra monitoring and support just after release
+Fix forward=Correcting a problem with a new change instead of reverting
+Blue-green deployment=Switching traffic between two similar environments
+Canary release=Releasing to a small group of users first
+Rolling deployment=Updating servers in groups
+Feature toggle=Turning a feature on without redeploying
+Monitoring=Watching errors, performance and usage
+Alert=Automatic warning when a limit is crossed
+Incident=Unplanned disruption of a service
+Downtime=Period when the service is unavailable
+Change window=Agreed time slot for deployment
+Smoke failure=Signal to decide on rollback or fix
+Retrospective=Review of what went well and what to improve
+Escaped defect=Bug found by users in production
+Post deployment regression case=New test added after an escaped bug
+Contact list=Who to call during the release
+Release readiness=State where sign-offs and plans are complete
+Manual step=Setting applied by hand during deployment
+Version check=Confirming the correct build is live
+Integration check=Confirming connected systems communicate
+Scheduled job check=Confirming batch processes run
+Log review=Looking for new errors after release
+Cleanup=Removing agreed test records from production
+Approved test account=Only account to use for live checks
+Closure=Formal end of release activities</template><div class="mq"></div>
 </section>
 <section id="ex-login" data-part="Module 9: Practice walkthroughs" data-title="Walkthrough 1: Testing a login page">
 <p class="hi">Ek login page ko shuru se end tak test karna seekhiye. Har step par pehle khud socho, phir answer kholo.</p>
@@ -594,12 +862,16 @@ Recommendation: fix both, retest, then regression</pre>
 <details><summary>For leads: how do you measure test quality?</summary><p>Coverage, defect leakage, DRE and risk status, read together. Never test counts alone.</p></details>
 <h2>Exercise</h2><p>A field takes a transfer amount from £1 to £10,000, two decimals. Write the boundaries.</p><details><summary>Answer</summary><p>0.99, 1.00, 10,000.00, 10,000.01. Also blank, zero, negative, text, 3 decimals, more than the balance.</p></details>
 </section>
+<section id="iv-manual" data-phase="manual" data-part="Module 10: Career and reference" data-title="More interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is testing?</summary><p>Activities that find defects and give quality information for release decisions.</p></details><details><summary>What is a test strategy?</summary><p>The high level approach to testing for an organisation or programme.</p></details><details><summary>What is a test plan?</summary><p>Scope, approach, people, environment, schedule and risks for a release.</p></details><details><summary>Explain STLC.</summary><p>Analysis, planning, design, environment setup, execution and closure.</p></details><details><summary>Verification vs validation?</summary><p>Building it right versus building the right thing.</p></details><details><summary>QA vs QC?</summary><p>QA prevents through process. QC detects in the product.</p></details><details><summary>What is RTM and why?</summary><p>It links requirements to tests and shows gaps.</p></details><details><summary>What makes a good test case?</summary><p>Clear, one purpose, exact expected result, traceable, repeatable.</p></details><details><summary>Positive vs negative testing?</summary><p>Valid input versus invalid input.</p></details><details><summary>What is exploratory testing?</summary><p>Learning, design and execution together, guided by a charter.</p></details><details><summary>Ad hoc vs exploratory?</summary><p>Ad hoc is unstructured. Exploratory has a mission and notes.</p></details><details><summary>What is defect leakage?</summary><p>Defects that escape to a later stage.</p></details><details><summary>What is defect age?</summary><p>Time from opening a defect to closing it.</p></details><details><summary>What is a showstopper?</summary><p>A defect that blocks release or further testing.</p></details><details><summary>How do you prioritise tests?</summary><p>Business criticality, risk, changed areas and defect history.</p></details><details><summary>When do you stop testing?</summary><p>When exit criteria are met or the remaining risk is accepted.</p></details><details><summary>What is entry criteria?</summary><p>What must be true before testing starts.</p></details><details><summary>What is a test bed?</summary><p>The configured environment and data for testing.</p></details><details><summary>How do you test an API manually?</summary><p>Send requests, check status, body, data, errors and permissions.</p></details><details><summary>How do you test without documentation?</summary><p>Explore, ask people, record assumptions and confirm them.</p></details><details><summary>What is UAT?</summary><p>Business acceptance before go live.</p></details><details><summary>Who writes UAT cases?</summary><p>Business users own them, often with tester help.</p></details><details><summary>What is a hotfix test approach?</summary><p>Retest the fix, targeted regression, smoke after deployment.</p></details><details><summary>What is shift left?</summary><p>Moving test activity earlier.</p></details><details><summary>How do you handle a rejected defect?</summary><p>Check the requirement, add evidence, discuss, escalate calmly if needed.</p></details><details><summary>What do you check in a database?</summary><p>Correct storage, constraints, relationships and audit values.</p></details><details><summary>How do you test a date field?</summary><p>Format, range, leap day, time zone and end before start.</p></details><details><summary>What is pairwise testing?</summary><p>Covering every pair of values with fewer tests.</p></details><details><summary>What is a test harness?</summary><p>Stubs, drivers, tools and data used to run tests.</p></details><details><summary>How do you report status?</summary><p>Progress, quality, risks, blockers and what you need.</p></details><details><summary>Lead: how do you onboard a new tester?</summary><p>Domain walkthrough, buddy, small tasks, review and feedback.</p></details><details><summary>Lead: how do you handle two urgent releases?</summary><p>Compare risk and deadlines, reassign, and make trade-offs visible.</p></details><details><summary>Lead: how do you improve a team's quality?</summary><p>Root cause trends, earlier involvement, reviews and a maintained regression pack.</p></details>
+</section>
 <section id="glossary" data-part="Module 10: Career and reference" data-title="Glossary">
 <div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr>
 <tr><td>Test basis</td><td>What tests are derived from</td></tr><tr><td>Test condition</td><td>Something that can be tested</td></tr><tr><td>Test suite</td><td>A group of test cases</td></tr><tr><td>Test cycle</td><td>One round of execution</td></tr><tr><td>Testware</td><td>Everything testing produces</td></tr><tr><td>Test oracle</td><td>Source of expected results</td></tr><tr><td>Baseline</td><td>Approved version used as reference</td></tr><tr><td>Change request</td><td>Formal request to change scope</td></tr><tr><td>BRD / FRD</td><td>Business / functional requirement document</td></tr><tr><td>RTM</td><td>Requirement traceability matrix</td></tr><tr><td>UAT</td><td>User acceptance testing</td></tr><tr><td>SIT</td><td>System integration testing</td></tr><tr><td>RAID</td><td>Risks, assumptions, issues, dependencies</td></tr></table></div>
 </section>
 <section id="p-start" data-phase="perf" data-part="Start here" data-title="Performance testing: start here">
 <p class="hi">Ye Phase 2 hai. Performance testing = system kitna tez, stable aur scalable hai, load ke under.</p><h2>The performance testing flow</h2><ol class="flow"><li><b>Requirements</b>Agree measurable targets.</li><li><b>Workload model</b>Who does what, how often.</li><li><b>Plan and environment</b>Scope, tools, data, monitoring.</li><li><b>Script</b>Record or write, then validate.</li><li><b>Smoke and baseline</b>Small load first.</li><li><b>Execute</b>Load, stress, spike, soak.</li><li><b>Monitor and analyse</b>Find the bottleneck.</li><li><b>Tune and retest</b>Change one thing at a time.</li><li><b>Report</b>Result against targets and risk.</li></ol><p class="bad">Run load tests only on systems you own or have written permission to test. Load on someone else's website can be treated as an attack.</p>
+<div class="bad caution"><b>Caution:</b> load test only systems you own or have written permission to test. Before loading a Salesforce org or any hosted service, check the vendor's current performance testing policy and get approval. The JMeter and k6 examples in this book have not been run by the author of the book: try them with a tiny load first.</div>
 </section>
 <section id="p-what" data-phase="perf" data-part="Performance 1: Foundations" data-title="What is performance testing">
 <p class="hi">Functional poochta hai "kaam karta hai?", performance poochta hai "1000 log saath mein use karein tab bhi?"</p><div class="def"><b>Performance testing</b> evaluates speed, stability, scalability and resource use of a system under a defined workload.<br><br><i>In simple words:</i> is it fast enough and does it stay up when busy?</div><h2>Why it matters</h2><ul><li>Slow pages lose users and sales</li><li>Peak events can bring a system down</li><li>Capacity and cloud cost planning</li><li>Contractual service levels</li></ul><h2>Functional vs performance</h2><div class="scroll"><table><tr><th></th><th>Functional</th><th>Performance</th></tr><tr><td>Question</td><td>Correct result?</td><td>Fast and stable under load?</td></tr><tr><td>Users</td><td>Usually one</td><td>Many virtual users</td></tr><tr><td>Result</td><td>Pass or fail per case</td><td>Measurements against targets</td></tr><tr><td>Environment</td><td>Test env is usually fine</td><td>Should be close to production</td></tr></table></div><h2>Client side and server side</h2><ul><li><b>Server side:</b> APIs, application servers, database under load</li><li><b>Client side:</b> how quickly the page or app renders for one user</li></ul>
@@ -607,6 +879,39 @@ Recommendation: fix both, retest, then regression</pre>
 <section id="p-metrics" data-phase="perf" data-part="Performance 1: Foundations" data-title="Performance metrics and terms">
 <p class="hi">Ye numbers samajhna sabse zaroori hai.</p><div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Response time</td><td>Request sent until full response received</td></tr><tr><td>Latency</td><td>Delay before the first response arrives</td></tr><tr><td>Throughput</td><td>Work done per unit time</td></tr><tr><td>TPS / RPS</td><td>Transactions or requests per second</td></tr><tr><td>Concurrent users</td><td>Users active in the same period</td></tr><tr><td>Virtual user (VU)</td><td>Simulated user in a tool</td></tr><tr><td>Think time</td><td>Pause a real user takes between actions</td></tr><tr><td>Pacing</td><td>Time control between iterations</td></tr><tr><td>Ramp up / down</td><td>How fast users are added or removed</td></tr><tr><td>Steady state</td><td>Period at full, stable load</td></tr><tr><td>Error rate</td><td>Failed requests / total requests</td></tr><tr><td>CPU, memory, disk, network</td><td>Resources used by servers</td></tr><tr><td>Saturation</td><td>A resource has no spare capacity and work queues</td></tr></table></div><h2>Percentiles</h2><div class="def">The <b>95th percentile</b> is the value that 95% of requests are at or below.<br><br><i>In simple words:</i> only 5 in 100 were slower than this.</div><div class="ex">19 requests take 1 s and 1 takes 21 s. Average = 2 s, median = 1 s. The average hides that most users saw 1 s and one saw 21 s. Always read p90, p95, p99 and maximum too.</div><h2>Little's Law</h2><pre>Users = Throughput x (Response time + Think time)
 5 TPS x (2 s + 8 s) = 50 users</pre>
+</section>
+<section id="mq-9" data-phase="perf" data-part="Performance 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Response time=Time from sending a request to receiving the full response
+Latency=Delay before the first response arrives
+Throughput=Work completed per unit of time
+TPS=Transactions per second
+Concurrent users=Users active in the same period
+Virtual user=A simulated user in a tool
+Think time=Pause a real user takes between actions
+Pacing=Controlling time between iterations
+Ramp up=Gradually adding users
+Ramp down=Gradually removing users
+Steady state=Period of full stable load
+Error rate=Failed requests divided by total requests
+Saturation=A resource has no spare capacity
+Median=The 50th percentile
+p95=Value that 95 percent of requests are at or below
+p99=Value that 99 percent of requests are at or below
+Average=Sum divided by count, can hide slow requests
+Little's Law=Users equal throughput times response plus think time
+Server side testing=Measuring APIs, servers and database under load
+Client side testing=Measuring rendering for one user
+Performance=Speed, stability and scalability under load
+CPU utilisation=How busy the processors are
+Memory utilisation=How much RAM is in use
+Disk IO=Reading and writing activity on storage
+Bandwidth=Maximum data a network can carry
+Queue=Requests waiting for a resource
+Timeout=Giving up after waiting too long
+Scalability=Ability to gain capacity with more resources
+Stability=Behaving consistently over time
+Capacity=Most load handled within targets
+Peak load=Highest expected normal demand</template><div class="mq"></div>
 </section>
 <section id="p-types" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Types at a glance">
 <p class="hi">Har type ek alag sawal ka jawab deta hai.</p><div class="scroll"><table><tr><th>Type</th><th>Question it answers</th></tr><tr><td>Smoke</td><td>Does the script and system work with tiny load?</td></tr><tr><td>Baseline</td><td>What is normal today?</td></tr><tr><td>Load</td><td>Does it meet targets at expected load?</td></tr><tr><td>Stress</td><td>What happens beyond expected load?</td></tr><tr><td>Breakpoint</td><td>Where exactly does it break?</td></tr><tr><td>Spike</td><td>Can it survive a sudden surge?</td></tr><tr><td>Soak (endurance)</td><td>Does it degrade over hours?</td></tr><tr><td>Volume</td><td>Does lots of data slow it?</td></tr><tr><td>Scalability</td><td>Does adding resources add capacity?</td></tr><tr><td>Capacity</td><td>How much can it take within targets?</td></tr></table></div>
@@ -635,6 +940,39 @@ Recommendation: fix both, retest, then regression</pre>
 <section id="p-other" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Other performance checks">
 <p class="hi">Kuch aur types jo projects mein milte hain.</p><div class="scroll"><table><tr><th>Type</th><th>Purpose</th></tr><tr><td>Smoke</td><td>1 to 5 users to validate script and environment</td></tr><tr><td>Baseline</td><td>Reference measurement for later comparison</td></tr><tr><td>Benchmark</td><td>Compare with a standard or another system</td></tr><tr><td>Configuration</td><td>Compare settings such as pool size</td></tr><tr><td>Component / isolation</td><td>Test one service or repeat one problem alone</td></tr><tr><td>Concurrency</td><td>Many users acting on the same record or function</td></tr><tr><td>Failover under load</td><td>A server fails during load</td></tr><tr><td>Network</td><td>Behaviour on slow or lossy connections</td></tr><tr><td>Performance regression</td><td>Compare each release with the baseline</td></tr></table></div>
 </section>
+<section id="mq-10" data-phase="perf" data-part="Performance 2: Types of performance testing" data-title="Module quiz: Types of performance testing">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Load testing=Behaviour at expected and peak load
+Stress testing=Pushing beyond limits to see failure and recovery
+Spike testing=Sudden very large change in load
+Soak testing=Realistic load held for many hours
+Endurance testing=Another name for long duration testing
+Volume testing=Behaviour with very large data
+Scalability testing=Effect of adding resources
+Capacity testing=Finding the most load that still meets targets
+Breakpoint testing=Raising load until a limit breaks
+Smoke performance test=Tiny load to validate script and environment
+Baseline test=Reference measurement of today
+Benchmark test=Comparison with a standard or other system
+Configuration testing=Comparing different settings
+Isolation testing=Testing one part alone to study a problem
+Concurrency testing=Many users acting on the same record
+Failover testing=A component fails while under load
+Network testing=Behaviour on slow or lossy links
+Performance regression=Comparing a release with the baseline
+Memory leak=Problem typically exposed by long runs
+Flash sale=Classic situation for spike testing
+Vertical scaling=Using a bigger machine
+Horizontal scaling=Using more machines
+Autoscaling=Adding servers automatically with demand
+Recovery time=Time to return to normal after stress
+Connection leak=Connections opened but never released
+Data growth forecast=Main reason to run volume tests
+Capacity planning=Main use of breakpoint results
+Normal busy day=What a load test usually simulates
+Exam results day=Real example of a spike
+Overnight run=Common form of soak test
+Degradation=Response time slowly getting worse</template><div class="mq"></div>
+</section>
 <section id="p-nfr" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Performance requirements">
 <p class="hi">"Fast hona chahiye" requirement nahi hai. Number chahiye.</p><div class="def">A <b>non-functional requirement (NFR)</b> states how well the system must work. An <b>SLI</b> is a measurement, an <b>SLO</b> is its target, and an <b>SLA</b> is an agreement with consequences.<br><br><i>In simple words:</i> the number, the goal and the promise.</div><div class="bad">"The site should be fast."</div><div class="ex">At 500 concurrent users, p95 search response is 2 s or less, error rate below 1%, and server CPU stays under 70%.</div><h2>Questions to ask at ROM or workshop</h2><ul><li>How many users today, at peak, and in two years?</li><li>Which journeys matter most to the business?</li><li>When are the peaks?</li><li>What response time is acceptable?</li><li>Which third parties are involved, and can we load them or must we stub them?</li><li>Which environment can we use and when?</li><li>Who monitors the servers?</li></ul>
 </section>
@@ -643,6 +981,40 @@ Recommendation: fix both, retest, then regression</pre>
 </section>
 <section id="p-plan" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Plan, environment and data">
 <p class="hi">Galat environment = galat result.</p><h2>Plan contents</h2><ul><li>Objectives and targets</li><li>Scope and journeys</li><li>Workload model</li><li>Types of test and schedule</li><li>Environment, data and stubs</li><li>Monitoring</li><li>Entry, exit and stop conditions</li><li>Risks and contacts</li></ul><h2>Environment</h2><p>Keep it as close to production as possible: server size and count, configuration, data volume and integrations. If it is smaller, say so. Do not multiply results up and present them as fact.</p><h2>Data</h2><p>Use enough unique users and records, or caching makes results look better than reality. Mask personal data.</p><h2>Salesforce and other SaaS</h2><p class="tip">Vendors have their own rules. Check the current performance testing policy and get approval before loading a Salesforce org or any hosted service.</p>
+<div class="bad caution"><b>Caution:</b> load test only systems you own or have written permission to test. Before loading a Salesforce org or any hosted service, check the vendor's current performance testing policy and get approval. The JMeter and k6 examples in this book have not been run by the author of the book: try them with a tiny load first.</div>
+</section>
+<section id="mq-11" data-phase="perf" data-part="Performance 3: Requirements and planning" data-title="Module quiz: Requirements and planning">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">NFR=Requirement about how well a system works
+SLI=A measured service indicator
+SLO=The target set for an indicator
+SLA=Agreement with consequences if targets are missed
+Workload model=Mix, volume and timing of user journeys
+Peak hour=Busiest period used for modelling
+Transaction mix=Share of each journey
+Closed model=Fixed number of users in the system
+Open model=New arrivals at a set rate
+Analytics=Data source showing real usage
+Server logs=Records used to count real requests
+Business forecast=Expected future volume
+Production-like environment=Closest match to live servers and data
+Stub=Replacement for a third party that must not be loaded
+Written permission=Needed before loading any system you do not own
+Stop condition=Agreed limit at which a test is halted
+Test objective=The question the test must answer
+Entry criteria=What must be ready before running
+Exit criteria=When performance testing is complete
+Unique test data=Avoids unrealistically good caching
+Data masking=Protecting personal data in test sets
+Critical journey=Path that matters most to the business
+Vendor policy=Rules to check before loading a hosted service
+Arrival rate=How many new users or iterations start per unit time
+Iteration=One run through a user journey
+Target response time=Time agreed as acceptable
+Target throughput=Transactions per second to be supported
+Risk=Possible cause of failure noted in the plan
+Monitoring plan=Which metrics will be watched and by whom
+Growth horizon=Future period the system must cope with
+Scope=Journeys and systems included</template><div class="mq"></div>
 </section>
 <section id="p-script" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="Script design">
 <p class="hi">Record karna sirf shuruaat hai.</p><div class="scroll"><table><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr><tr><td>Parameterisation</td><td>Different data per user</td><td>Usernames from a CSV file</td></tr><tr><td>Correlation</td><td>Capture a server value and reuse it</td><td>Session token</td></tr><tr><td>Assertion / check</td><td>Confirm the response is right</td><td>Page contains "Order confirmed"</td></tr><tr><td>Think time</td><td>Realistic pauses</td><td>3 to 8 s</td></tr><tr><td>Transaction</td><td>Group and time a business step</td><td>"Checkout"</td></tr></table></div><p>A fast error page looks like great performance. Always check the content of responses.</p>
@@ -652,6 +1024,7 @@ Recommendation: fix both, retest, then regression</pre>
 </section>
 <section id="p-jmeter" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="JMeter step by step">
 <p class="hi">Pehla JMeter test.</p><ol class="flow"><li><b>Test Plan</b>Create and save.</li><li><b>Thread Group</b>Users, ramp-up, loops.</li><li><b>HTTP Request Defaults</b>Server name.</li><li><b>HTTP Request samplers</b>One per step.</li><li><b>Config elements</b>CSV Data Set, Cookie Manager.</li><li><b>Post processor</b>JSON or Regular Expression Extractor.</li><li><b>Assertions and timers</b></li><li><b>Run headless</b>Read the HTML report.</li></ol><pre>jmeter -n -t shop.jmx -l results.jtl -e -o report</pre><p class="tip">Use the GUI to build and debug. Run the real load from the command line.</p>
+<div class="bad caution"><b>Caution:</b> load test only systems you own or have written permission to test. Before loading a Salesforce org or any hosted service, check the vendor's current performance testing policy and get approval. The JMeter and k6 examples in this book have not been run by the author of the book: try them with a tiny load first.</div>
 </section>
 <section id="p-k6" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="k6 example script">
 <p class="hi">Code se performance test.</p><pre>import http from "k6/http";
@@ -674,6 +1047,40 @@ export default function () {
   check(res, { "status is 200": (r) =&gt; r.status === 200 });
   sleep(3);
 }</pre><p>Run with <code>k6 run test.js</code>. The address is a public k6 demo site. Keep the load small and check its current terms.</p>
+<div class="bad caution"><b>Caution:</b> load test only systems you own or have written permission to test. Before loading a Salesforce org or any hosted service, check the vendor's current performance testing policy and get approval. The JMeter and k6 examples in this book have not been run by the author of the book: try them with a tiny load first.</div>
+</section>
+<section id="mq-12" data-phase="perf" data-part="Performance 4: Scripting and tools" data-title="Module quiz: Scripting and tools">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Parameterisation=Using different data for each user
+Correlation=Capturing a dynamic server value and reusing it
+Assertion=Check that the response is correct
+Transaction=Named group of requests timed together
+Apache JMeter=Open source tool with a GUI and command line
+k6=Open source tool scripted in JavaScript
+Gatling=Code based load testing tool
+Locust=Load testing tool scripted in Python
+LoadRunner=Commercial tool from OpenText
+NeoLoad=Commercial load tool from Tricentis
+Thread Group=JMeter element that sets users and ramp up
+Sampler=JMeter element that sends a request
+CSV Data Set Config=JMeter element that reads test data
+Cookie Manager=JMeter element that keeps session cookies
+JSON Extractor=JMeter post processor for correlation
+Timer=JMeter element that adds a pause
+Listener=JMeter element that shows or saves results
+jmeter -n=Runs JMeter without the GUI
+JTL file=JMeter results file
+stages=k6 option describing ramping
+thresholds=k6 pass or fail limits
+check=k6 function that verifies a response
+sleep=k6 function used for think time
+Load generator=Machine that produces the virtual users
+Distributed testing=Using several generators together
+Recording=Capturing browser traffic to start a script
+Script validation=Running with one user to prove it works
+Session token=Typical value that needs correlation
+Protocol level test=Sends requests without rendering a browser
+Browser level test=Drives a real browser and renders pages
+Grafana=Dashboard tool for viewing metrics</template><div class="mq"></div>
 </section>
 <section id="p-execute" data-phase="perf" data-part="Performance 5: Execution, analysis and reporting" data-title="Execution and monitoring">
 <p class="hi">Test ke dauran dono side dekho: tool aur server.</p><ol class="flow"><li><b>Check readiness</b>Build, data, monitoring, people informed.</li><li><b>Smoke run</b></li><li><b>Baseline</b></li><li><b>Full load</b></li><li><b>Watch live</b>Stop if the agreed stop condition is hit.</li><li><b>Save evidence</b>Results, graphs, logs, configuration, build version.</li><li><b>Reset data</b>Before the next run.</li></ol><p>Also check the load generator itself. If its CPU is full, your results are wrong.</p>
@@ -691,11 +1098,77 @@ Changes made and retest result:
 Limitations and risks:
 Recommendation:</pre><div class="scroll"><table><tr><th>Measure</th><th>Target</th><th>Actual</th><th>Result</th></tr><tr><td>p95 search</td><td>2.0 s</td><td>1.6 s</td><td>Pass</td></tr><tr><td>p95 checkout</td><td>3.0 s</td><td>4.8 s</td><td>Fail</td></tr><tr><td>Errors</td><td>< 1%</td><td>0.4%</td><td>Pass</td></tr></table></div>
 </section>
+<section id="mq-13" data-phase="perf" data-part="Performance 5: Execution, analysis and reporting" data-title="Module quiz: Execution, analysis and reporting">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Bottleneck=Part that limits the whole system
+APM=Tool that traces performance inside applications
+Prometheus=Open source metrics collection system
+Baseline run=Run used as the comparison point
+Flat throughput with rising response=Sign that a resource is saturated
+Steadily rising memory=Sign of a possible leak
+Low CPU but slow=Sign of waiting on something else
+Errors at a fixed user count=Sign of a connection or thread limit
+Slow only with big data=Sign of a missing index or heavy query
+One change at a time=Safe way to prove a tuning effect
+Generator CPU full=Makes results unreliable
+Verdict=Clear ready or not ready statement
+Limitation=Difference that reduces confidence in results
+Build version=Must be recorded with every run
+Data reset=Returning data to a known state between runs
+Correlated graphs=Load, response and server metrics on one timeline
+Tuning=Changing code or settings to improve performance
+Retest=Running the same test after a fix
+Thread pool=Limited set of workers in a server
+Connection pool=Limited set of database connections
+Garbage collection=Memory cleanup that can cause pauses
+Rate limiting=Server refusing excess requests
+Cache hit rate=Share of requests served from cache
+Lock contention=Requests waiting for the same locked data
+Percentile report=Better summary than average alone
+Trend=Change in results across releases
+Evidence=Graphs, logs and results kept after a run
+Live watch=Observing metrics while the test runs
+Stop the test=Action when an agreed limit is hit
+Recommendation=Advice given in the report
+Error analysis=Reading failed responses to find why</template><div class="mq"></div>
+</section>
 <section id="p-client" data-phase="perf" data-part="Performance 6: Web, mobile and database" data-title="Web and mobile performance">
 <p class="hi">Ek user ko page kitna tez lagta hai.</p><h2>Core Web Vitals</h2><div class="scroll"><table><tr><th>Metric</th><th>Measures</th><th>Good</th></tr><tr><td>LCP</td><td>Main content appears</td><td>2.5 s or less</td></tr><tr><td>INP</td><td>Response to interaction</td><td>200 ms or less</td></tr><tr><td>CLS</td><td>Layout movement</td><td>0.1 or less</td></tr></table></div><p>These are judged at the 75th percentile of real visits. Tools: Lighthouse, browser developer tools, WebPageTest.</p><h2>Mobile</h2><ul><li>App start time</li><li>Battery, memory and data use</li><li>Scrolling smoothness</li><li>Slow network and low-end device</li></ul>
 </section>
 <section id="p-db" data-phase="perf" data-part="Performance 6: Web, mobile and database" data-title="Database and API performance">
 <p class="hi">Zyaadatar problems database ke aas paas milti hain.</p><ul><li>Slow queries and missing indexes</li><li>Too many queries for one page (N+1)</li><li>Locks and deadlocks</li><li>Connection pool size</li><li>Cache hit rate</li><li>Pagination for large API results</li></ul>
+</section>
+<section id="mq-14" data-phase="perf" data-part="Performance 6: Web, mobile and database" data-title="Module quiz: Web, mobile and database">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">LCP=Core Web Vital for main content appearing
+INP=Core Web Vital for response to interaction
+CLS=Core Web Vital for layout movement
+2.5 seconds=Good upper limit for LCP
+200 milliseconds=Good upper limit for INP
+0.1=Good upper limit for CLS
+75th percentile=Level at which Core Web Vitals are judged
+Lighthouse=Tool that audits page performance
+WebPageTest=Tool that tests pages from chosen locations
+Network tab=Shows each request and its timing
+Waterfall chart=Timeline of requests loading
+CDN=Servers near users that deliver static files
+Compression=Shrinking files before transfer
+Minification=Removing unneeded characters from code
+Lazy loading=Loading items only when needed
+App start time=Delay from tapping the icon to usable screen
+Battery drain=Mobile resource to check
+Low-end device=Important for realistic mobile results
+Frame drops=Cause of jerky scrolling
+Data usage=Network volume an app consumes
+Slow query=Database statement taking too long
+Index=Structure that speeds up lookups
+N+1 problem=One query per item instead of one for all
+Deadlock=Two transactions waiting on each other
+Query plan=Shows how the database runs a statement
+Pagination=Returning large results in pages
+Response size=Payload weight of an API reply
+Cold start=Launch with nothing cached
+Warm start=Launch with the app partly in memory
+Real user monitoring=Measuring actual visitors
+Synthetic testing=Scripted measurements in a controlled setting</template><div class="mq"></div>
 </section>
 <section id="p-walk" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Walkthrough: online shop sale">
 <p class="hi">Poora example shuru se end tak.</p><p><b>Brief:</b> a shop expects 3 times normal traffic in a sale.</p><ol class="flow"><li><b>Targets</b>p95 under 2 s, errors under 1%.</li><li><b>Volume</b>Normal 4 orders per second, sale 12.</li><li><b>Journeys</b>Browse, search, buy.</li><li><b>Runs</b>Smoke, baseline, load at 12, spike, 4 hour soak.</li><li><b>Finding</b>Checkout slows at 9 orders per second; database connections are all in use.</li><li><b>Fix and retest</b>Fix the query and pool, run the same test again.</li></ol><details><summary>Your turn: 7,200 logins in the peak hour. How many per second, and how many users if each cycle takes 15 s?</summary><p>2 per second. 2 × 15 = 30 users.</p></details>
@@ -703,8 +1176,585 @@ Recommendation:</pre><div class="scroll"><table><tr><th>Measure</th><th>Target</
 <section id="p-interview" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Performance interview questions">
 <p class="hi">Pehle khud jawab do.</p><details><summary>Load vs stress?</summary><p>Load checks expected traffic. Stress goes beyond it to study failure and recovery.</p></details><details><summary>Why p95 instead of average?</summary><p>Averages hide slow requests.</p></details><details><summary>What is correlation?</summary><p>Capturing a dynamic server value and sending it in later requests.</p></details><details><summary>How do you find a bottleneck?</summary><p>Line up load, response time, throughput and server metrics on the same timeline, then investigate the first saturated resource.</p></details><details><summary>Think time, why?</summary><p>Without it, each virtual user hits much harder than a real one.</p></details><details><summary>Response time is high but CPU is low?</summary><p>Look for waiting: database, locks, pools, external services.</p></details>
 </section>
+<section id="iv-perf" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="More performance interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is performance testing?</summary><p>Checking speed, stability and scalability under load.</p></details><details><summary>Response time vs throughput?</summary><p>Time per request versus work per second.</p></details><details><summary>What is a baseline?</summary><p>A reference result to compare against.</p></details><details><summary>What is soak testing for?</summary><p>Finding problems that appear over time, such as leaks.</p></details><details><summary>What is a breakpoint test?</summary><p>Increasing load until the system fails its limits.</p></details><details><summary>Parameterisation vs correlation?</summary><p>Your own varying data versus values captured from the server.</p></details><details><summary>How do you choose user numbers?</summary><p>From real volumes using Little's Law and a workload model.</p></details><details><summary>What is pacing?</summary><p>Controlling iteration start intervals to hold a rate.</p></details><details><summary>Open vs closed model?</summary><p>Arrival rate driven versus fixed user count.</p></details><details><summary>What do you monitor?</summary><p>Response, throughput, errors, CPU, memory, disk, network and database.</p></details><details><summary>How do you validate a script?</summary><p>Run one user, check responses and data created.</p></details><details><summary>Why run JMeter headless?</summary><p>The GUI uses resources and distorts load.</p></details><details><summary>What if the test environment is smaller?</summary><p>State the limitation and avoid presenting scaled figures as fact.</p></details><details><summary>How do you spot a memory leak?</summary><p>Memory keeps rising and does not recover in a long run.</p></details><details><summary>What is an SLA?</summary><p>An agreement on service levels with consequences.</p></details><details><summary>Can you load test any website?</summary><p>No. Only with ownership or written permission.</p></details><details><summary>What goes in the report?</summary><p>Verdict, workload, target versus actual, bottlenecks, risks, recommendation.</p></details><details><summary>What if results differ between runs?</summary><p>Check data, caching, other users, configuration and generator health.</p></details>
+</section>
 <section id="p-quiz" data-phase="perf" data-part="Performance 7: Practice and interview" data-title="Performance quiz">
 <p class="hi">Tap karke check karo.</p><div class="quiz"><h3>1. Which test holds load for many hours?</h3><button data-ok="0">Spike</button><button data-ok="1">Soak</button><button data-ok="0">Smoke</button></div><div class="quiz"><h3>2. A sudden jump in users is tested by</h3><button data-ok="1">Spike testing</button><button data-ok="0">Volume testing</button><button data-ok="0">Baseline</button></div><div class="quiz"><h3>3. 10 TPS, 1 s response, 4 s think time. Users needed?</h3><button data-ok="0">10</button><button data-ok="0">40</button><button data-ok="1">50</button></div><div class="quiz"><h3>4. p95 = 3 s means</h3><button data-ok="0">Average is 3 s</button><button data-ok="1">95% are 3 s or faster</button><button data-ok="0">95 users waited 3 s</button></div><div class="quiz"><h3>5. Capturing a session token is</h3><button data-ok="0">Parameterisation</button><button data-ok="1">Correlation</button><button data-ok="0">Pacing</button></div><div class="quiz"><h3>6. Very large database records are checked by</h3><button data-ok="1">Volume testing</button><button data-ok="0">Spike testing</button><button data-ok="0">Smoke testing</button></div><p class="ui qscore">Score: 0 of 0 answered</p>
+</section>
+<section id="mb-start" data-phase="mobile" data-part="Start here" data-title="Mobile testing: start here">
+<p class="hi">Mobile testing = app ko asli phone, network aur user ki aadaton ke saath check karna.</p><ol class="flow"><li><b>Understand the app</b>Type, platforms, users.</li><li><b>Pick devices</b>Device matrix from usage data.</li><li><b>Install and smoke</b></li><li><b>Functional and interrupts</b></li><li><b>Compatibility and UI</b></li><li><b>Network, performance, security basics</b></li><li><b>Beta and store release</b></li><li><b>Monitor crashes</b></li></ol>
+</section>
+<section id="mb-basics" data-phase="mobile" data-part="Mobile 1: Foundations" data-title="App types, platforms and devices">
+<p class="hi">Pehle samjho app kis type ki hai.</p><div class="def"><b>Mobile testing</b> checks an app or mobile website for function, usability, compatibility, performance and security on mobile devices.</div><div class="scroll"><table><tr><th>Type</th><th>Built with</th><th>Test focus</th></tr><tr><td>Native</td><td>Kotlin or Java; Swift</td><td>Platform behaviour, permissions</td></tr><tr><td>Hybrid / cross platform</td><td>Web shell, or frameworks such as React Native and Flutter</td><td>Both platforms, plugins</td></tr><tr><td>Mobile web</td><td>HTML, CSS, JavaScript</td><td>Browsers and screen sizes</td></tr><tr><td>PWA</td><td>Web plus manifest and service worker</td><td>Install, offline, updates</td></tr></table></div><p>React Native and Flutter are cross platform frameworks that do not simply wrap a web page.</p><h2>Device matrix example</h2><div class="scroll"><table><tr><th>Priority</th><th>Devices</th></tr><tr><td>P1</td><td>Latest and previous iPhone; a popular Samsung; a Pixel</td></tr><tr><td>P2</td><td>A low-end Android; a small screen; a tablet</td></tr><tr><td>P3</td><td>Older OS versions still used by customers</td></tr></table></div><h2>Emulator, simulator, real device</h2><p>Use virtual devices for early checks. Use real devices for camera, GPS, biometrics, battery, performance and release sign-off.</p>
+</section>
+<section id="mq-15" data-phase="mobile" data-part="Mobile 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Native app=Built for one platform using its own tools
+Web app=Runs in the mobile browser
+Hybrid app=Web content inside a native shell
+PWA=Website that can be installed and can work offline
+Android=Google's mobile platform
+iOS=Apple's platform for iPhone
+APK=Installable Android package file
+AAB=Android publishing format uploaded to Google Play
+IPA=iOS app package file
+Emulator=Software that imitates an Android device
+Simulator=Xcode tool that imitates an iPhone's software
+Real device=Physical phone or tablet
+Fragmentation=Huge variety of devices and OS versions
+Device matrix=List of devices and versions chosen for testing
+Screen density=Pixels packed per inch
+Resolution=Number of pixels on the screen
+Portrait=Tall screen orientation
+Landscape=Wide screen orientation
+Device cloud=Remote service offering many real devices
+Usage analytics=Best source for choosing devices
+Google Play=Official Android app store
+App Store=Official Apple app store
+OS version=Platform release installed on a device
+Manufacturer skin=Maker's customised Android interface
+Sensor=Hardware such as GPS or accelerometer
+Biometrics=Fingerprint or face unlock
+Deep link=Link that opens a specific app screen
+Push notification=Message sent to the device from a server
+Permission=User consent for access such as camera
+Offline mode=Use without a network
+Notch=Screen cutout that layouts must avoid</template><div class="mq"></div>
+</section>
+<section id="mb-install" data-phase="mobile" data-part="Mobile 2: Functional testing" data-title="Install, upgrade and launch">
+<p class="hi">Sabse pehla mobile smoke.</p><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Fresh install from store or beta</td><td>Installs, opens, onboarding shows</td></tr><tr><td>Upgrade from previous version</td><td>Login and data kept, no crash</td></tr><tr><td>Uninstall and reinstall</td><td>Behaves as designed, old data not leaked</td></tr><tr><td>Low storage install</td><td>Clear message</td></tr><tr><td>Launch with no network</td><td>Friendly message, no crash</td></tr><tr><td>Force stop and reopen</td><td>Starts cleanly</td></tr></table></div>
+</section>
+<section id="mb-interrupt" data-phase="mobile" data-part="Mobile 2: Functional testing" data-title="Interrupts, permissions and gestures">
+<p class="hi">Phone par user beech mein bahut kuch karta hai.</p><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Call during payment</td><td>Returns to a safe state, no double charge</td></tr><tr><td>Switch app and return</td><td>Screen and typed data kept</td></tr><tr><td>Deny camera permission</td><td>Explains, offers another way</td></tr><tr><td>Turn permission off in settings later</td><td>No crash</td></tr><tr><td>Rotate the screen</td><td>No data loss</td></tr><tr><td>Android back gesture</td><td>Goes back sensibly, asks before losing data</td></tr><tr><td>Double tap Submit</td><td>One record only</td></tr><tr><td>Notification tap with app closed</td><td>Opens the correct screen</td></tr></table></div>
+</section>
+<section id="mq-16" data-phase="mobile" data-part="Mobile 2: Functional testing" data-title="Module quiz: Functional testing">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Fresh install=Installing on a device that never had the app
+Upgrade test=Installing a new version over an old one
+Uninstall test=Removing the app and checking what remains
+Interrupt testing=Calls, messages or alarms during use
+Background and resume=Leaving the app and returning
+Process kill=System closing the app to free memory
+Permission denied=Case where the user refuses access
+Tap=Single quick touch
+Long press=Touch and hold
+Swipe=Slide a finger across the screen
+Pinch=Two finger zoom gesture
+Back gesture=Android navigation to the previous screen
+Keyboard type=Numeric or email layout for a field
+Keyboard overlap=Keyboard hiding a field or button
+Autofill=System filling saved details
+Session expiry=Forced login after a period
+Deep link test=Open a screen from a link with app closed and open
+Notification tap=Should open the right screen
+Low storage=Condition to test install and saving
+Low battery=Condition that may trigger power saving
+Clear data=Resets the app to first launch state
+Double tap on submit=Check for duplicate actions
+Rotation test=Data kept when orientation changes
+Date and time change=Check behaviour when clock or zone differs
+Language change=Check text after switching device language
+Onboarding=First run screens
+Logout=Should remove access to private data
+Camera denied=App should explain and not crash
+GPS off=App should offer another way or explain
+Airplane mode=Quick way to test no connectivity
+Split screen=App sharing the display with another</template><div class="mq"></div>
+</section>
+<section id="mb-ui" data-phase="mobile" data-part="Mobile 3: Compatibility, UI and accessibility" data-title="Compatibility, UI and accessibility">
+<p class="hi">Har screen size par sahi dikhna chahiye.</p><ul><li>Small, large and tablet screens; notch and safe areas</li><li>Portrait and landscape</li><li>Dark and light mode</li><li>Largest system font size</li><li>Keyboard does not hide buttons</li><li>Screen reader reads every control</li><li>Touch targets big enough (Android suggests 48 dp, Apple 44 pt)</li><li>Date, currency and language by region</li></ul>
+</section>
+<section id="mq-17" data-phase="mobile" data-part="Mobile 3: Compatibility, UI and accessibility" data-title="Module quiz: Compatibility, UI and accessibility">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Compatibility testing=Checking across devices and OS versions
+Responsive layout=Adapts to different screen sizes
+Truncated text=Words cut off on small screens
+Touch target=Tappable area that must be large enough
+Dark mode=Theme that needs its own visual check
+Font scaling=Large text setting that can break layouts
+TalkBack=Android screen reader
+VoiceOver=Apple screen reader
+Contrast=Difference between text and background
+Alt label=Spoken name for an icon button
+Safe area=Region clear of notches and system bars
+Tablet layout=Design for larger screens
+Foldable=Device whose screen size changes when opened
+Right to left=Layout needed for some languages
+Loading indicator=Shows work is in progress
+Empty state=Screen shown when there is no data
+Error message=Should explain the problem and next step
+Consistency=Same action looks and behaves alike
+Platform guidelines=Design conventions of Android or iOS
+Splash screen=First screen while the app starts
+Scrolling=Should be smooth and reach all content
+Status bar overlap=Content drawn under system icons
+Keyboard dismissal=Way to close the keyboard
+Icon check=App icon correct on home screen
+Localised format=Date and currency match the region
+Colour only cue=Problem when meaning relies on colour alone
+Focus order=Sequence a screen reader follows
+Haptics=Vibration feedback
+Zoom=Enlarging content to read it
+Reduced motion=Setting that calms animation
+Visual regression=Unintended look change between versions</template><div class="mq"></div>
+</section>
+<section id="mb-net" data-phase="mobile" data-part="Mobile 4: Network, performance and security basics" data-title="Network, performance and security basics">
+<p class="hi">Lift mein network jaye to app kya karega?</p><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Airplane mode while saving</td><td>No silent data loss; retry or clear error</td></tr><tr><td>Slow 3G profile</td><td>Loader shown, timeout handled</td></tr><tr><td>Wi-Fi to mobile data</td><td>Session continues</td></tr><tr><td>Reconnect after offline edits</td><td>Syncs once, conflicts handled</td></tr><tr><td>Use for 30 minutes</td><td>No heavy heat, battery drain or memory growth</td></tr><tr><td>Open app switcher on a sensitive screen</td><td>Sensitive data hidden if required</td></tr><tr><td>Check logs</td><td>No passwords or tokens</td></tr><tr><td>Logout then back</td><td>Private screens not accessible</td></tr></table></div><p>Security testing needs permission and often a specialist.</p>
+</section>
+<section id="mq-18" data-phase="mobile" data-part="Mobile 4: Network, performance and security basics" data-title="Module quiz: Network, performance and security basics">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Wi-Fi to mobile switch=Test of connection handover
+3G throttling=Simulating a slow network
+No network=App should fail gracefully and recover
+Retry=Trying a failed request again
+Duplicate request=Risk when retrying a payment
+Sync=Updating server after offline changes
+Sync conflict=Same record changed offline and on server
+Launch time=How long until the app is usable
+Memory leak=Memory never released, leading to crashes
+CPU usage=High values cause heat and slowness
+Battery usage=Energy the app consumes
+Data consumption=Megabytes transferred
+Crash=App closes unexpectedly
+ANR=Android message when the app stops responding
+HTTPS=Encrypted transport for data
+Secure storage=Protected place for tokens
+Sensitive data in logs=Security defect to report
+Screenshot of secrets=Risk in app switcher previews
+Certificate error=App should not continue silently
+Timeout handling=Clear message when the server is slow
+Caching=Keeping data locally for speed and offline use
+Background activity=Work done while the app is not visible
+Least permission=Ask only for access that is needed
+Token expiry=Old credential should stop working
+Rooted or jailbroken=Device with security protections removed
+Session on lost phone=Should be revocable
+Input validation=Needed on app and server
+Network Link Conditioner=Apple tool for simulating bad networks
+Android Profiler=Android Studio tool for CPU and memory
+Instruments=Xcode profiling tool
+Penetration test=Specialist security assessment</template><div class="mq"></div>
+</section>
+<section id="mb-tools" data-phase="mobile" data-part="Mobile 5: Tools and release" data-title="Tools, logs, beta and release">
+<p class="hi">Bug ke saath log do to developer khush.</p><pre>adb devices
+adb install app.apk
+adb logcat > log.txt
+adb shell pm clear com.example.app
+adb uninstall com.example.app</pre><div class="scroll"><table><tr><th>Need</th><th>Android</th><th>iOS</th></tr><tr><td>Logs</td><td>logcat, Android Studio</td><td>Xcode, Console</td></tr><tr><td>Beta</td><td>Play testing tracks</td><td>TestFlight</td></tr><tr><td>Slow network</td><td>Emulator settings, proxy tool</td><td>Network Link Conditioner</td></tr><tr><td>Profiling</td><td>Android Profiler</td><td>Instruments</td></tr></table></div><h2>Release checklist</h2><ul><li>Version and build number correct</li><li>Upgrade from live version tested</li><li>Store listing, permissions and privacy details correct</li><li>Staged or phased rollout plan</li><li>Crash monitoring on</li></ul>
+</section>
+<section id="mb-walk" data-phase="mobile" data-part="Mobile 5: Tools and release" data-title="Walkthrough: banking app login and transfer">
+<p class="hi">Poora example.</p><ol class="flow"><li><b>Scenarios</b>Login, biometrics, transfer, history, logout.</li><li><b>Devices</b>From the matrix.</li><li><b>Cases</b>Positive, negative, interrupt, network.</li><li><b>Execute and record</b>Device, OS, build, video.</li><li><b>Report</b>Result per device and open risks.</li></ol><div class="scroll"><table><tr><th>Test</th><th>Expected</th></tr><tr><td>Fingerprint fails repeatedly</td><td>Falls back to passcode</td></tr><tr><td>Transfer, then lose network</td><td>Status is clear; money moves at most once</td></tr><tr><td>Leave app idle</td><td>Session expires</td></tr><tr><td>Amount above balance</td><td>Rejected with message</td></tr></table></div>
+</section>
+<section id="iv-mobile" data-phase="mobile" data-part="Mobile 5: Tools and release" data-title="Mobile interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>Native vs hybrid vs web app?</summary><p>Platform built, web inside a shell, and browser based.</p></details><details><summary>Emulator or real device?</summary><p>Emulators help early. Real devices are needed for sensors, performance and final checks.</p></details><details><summary>How do you choose devices?</summary><p>Usage analytics, market share, OS versions and risk.</p></details><details><summary>How do you test interrupts?</summary><p>Trigger calls, messages, alarms and app switching during key steps.</p></details><details><summary>What do you test on upgrade?</summary><p>Data and login kept, migrations work, no crash.</p></details><details><summary>How do you test permissions?</summary><p>Allow, deny, ask again and change later in settings.</p></details><details><summary>How do you test offline behaviour?</summary><p>Airplane mode at different steps, then reconnect and check sync.</p></details><details><summary>What is ANR?</summary><p>Android reporting that an app is not responding.</p></details><details><summary>How do you collect Android logs?</summary><p>adb logcat, with time and steps.</p></details><details><summary>How do you share iOS beta builds?</summary><p>TestFlight.</p></details><details><summary>What is different from web testing?</summary><p>Devices, gestures, interrupts, networks, battery, stores and installation.</p></details><details><summary>How do you test push notifications?</summary><p>Foreground, background, closed app, denied permission and tap target.</p></details><details><summary>What goes in a mobile bug report?</summary><p>Device, OS, app version, network, steps, video and logs.</p></details><details><summary>How do you test deep links?</summary><p>With app installed, not installed, logged out and already open.</p></details><details><summary>What is backward compatibility?</summary><p>Older app versions must still work with the current server.</p></details><details><summary>How do you check accessibility basics?</summary><p>Screen reader, large font, contrast and touch size.</p></details>
+</section>
+<section id="mq-19" data-phase="mobile" data-part="Mobile 5: Tools and release" data-title="Module quiz: Tools and release">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">adb=Android command line bridge to a device
+adb devices=Lists connected Android devices
+adb install=Installs an APK
+adb logcat=Shows Android device logs
+adb uninstall=Removes an app
+pm clear=Shell command that clears app data
+Developer options=Android menu to enable USB debugging
+USB debugging=Allows a computer to control an Android device
+Android Studio=Official Android development tool
+Xcode=Apple development tool
+TestFlight=Apple's service for beta builds
+Internal testing track=Play Console track for a small trusted group
+Closed testing track=Play Console track for invited testers
+Open testing track=Play Console track anyone can join
+Appium=Open source mobile automation tool
+Screen recording=Best evidence for gesture defects
+Crash report=Stack trace collected after a crash
+Firebase Crashlytics=Service that gathers crash reports
+Charles Proxy=Tool to inspect app network traffic
+Version code=Internal Android build number
+Version name=Version shown to users
+Phased release=Gradual rollout on the App Store
+Staged rollout=Gradual rollout on Google Play
+Store review=Check by Apple or Google before publishing
+Release notes=What changed in this version
+Forced update=App requires the latest version
+Backward compatibility=Old app versions still work with the server
+Signing=Proving who built the app
+Provisioning profile=iOS file allowing a build on devices
+Bug report fields=Must include device, OS and app version
+BrowserStack=Commercial device cloud</template><div class="mq"></div>
+</section>
+<section id="db-start" data-phase="db" data-part="Start here" data-title="Database and data testing: start here">
+<p class="hi">Screen par "Saved" dikhna kaafi nahi. Data sach mein sahi save hua ya nahi, ye check karo.</p><ol class="flow"><li><b>Understand tables and rules</b></li><li><b>Do the action in the app</b></li><li><b>Query the database</b></li><li><b>Compare with expected</b></li><li><b>Check related tables</b></li><li><b>Record evidence</b></li></ol><p class="bad">Use a test database. Get permission before reading or changing data, and never run UPDATE or DELETE without a WHERE clause.</p>
+</section>
+<section id="db-basics" data-phase="db" data-part="Database 1: Basics of database testing" data-title="What to test in a database">
+<p class="hi">Tables, rules, relations aur transactions.</p><div class="def"><b>Database testing</b> verifies that data is stored, related, processed and protected correctly.</div><div class="scroll"><table><tr><th>Area</th><th>Example check</th></tr><tr><td>Schema</td><td>Column types, lengths, mandatory fields</td></tr><tr><td>Constraints</td><td>Duplicate email rejected</td></tr><tr><td>Relationships</td><td>No item without an order</td></tr><tr><td>CRUD</td><td>Screen action matches table change</td></tr><tr><td>Transactions</td><td>Failed payment leaves no half order</td></tr><tr><td>Triggers and procedures</td><td>Audit row created</td></tr><tr><td>Permissions</td><td>Read only user cannot update</td></tr></table></div><h2>Keys</h2><p>A <b>primary key</b> identifies a row. A <b>foreign key</b> links to another table.</p>
+</section>
+<section id="mq-20" data-phase="db" data-part="Database 1: Basics of database testing" data-title="Module quiz: Basics of database testing">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Database=Organised store of data
+Table=Data arranged in rows and columns
+Row=One record
+Column=One attribute
+Primary key=Uniquely identifies a row
+Foreign key=Refers to a key in another table
+Unique constraint=Prevents repeated values
+NOT NULL=Requires a value
+CHECK=Restricts allowed values
+Default=Value used when none is given
+NULL=Unknown or missing value
+Index=Speeds up searches
+View=Saved query used like a table
+Stored procedure=Saved program inside the database
+Trigger=Code that runs automatically on a data change
+Transaction=Group of changes that succeed or fail together
+Atomicity=All or nothing
+Consistency=Rules remain valid after a transaction
+Isolation=Concurrent transactions do not interfere wrongly
+Durability=Committed data survives failure
+Commit=Makes changes permanent
+Rollback=Undoes uncommitted changes
+Schema=Structure of the database
+Normalisation=Organising tables to reduce repetition
+Referential integrity=Child rows point to existing parents
+Orphan record=Child whose parent is missing
+Data integrity=Data is accurate and consistent
+Data mapping=Which source field goes to which target field
+CRUD testing=Verifying create, read, update and delete
+Audit column=Records who changed data and when
+Cardinality=How many rows relate between tables</template><div class="mq"></div>
+</section>
+<section id="db-setup" data-phase="db" data-part="Database 2: SQL concepts" data-title="Practice database setup">
+<p class="hi">Ye script kisi SQLite practice tool mein chalao, phir queries try karo.</p><p>Five tables: customers, products, orders, order_items, payments. The data contains deliberate mistakes for you to find. Constraints are left out so that bad data can exist.</p><pre>CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT, city TEXT, created DATE);
+CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, category TEXT, price NUMERIC, stock INTEGER);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, order_date DATE, status TEXT, total NUMERIC);
+CREATE TABLE order_items(id INTEGER PRIMARY KEY, order_id INTEGER, product_id INTEGER, qty INTEGER, price NUMERIC);
+CREATE TABLE payments(id INTEGER PRIMARY KEY, order_id INTEGER, amount NUMERIC, method TEXT, status TEXT);
+INSERT INTO customers VALUES (1,'Asha','asha@test.com','London','2026-01-10'),(2,'Ben','ben@test.com','Leeds','2026-02-05'),(3,'Chen','chen@test.com','London','2026-03-12'),(4,'Divya',NULL,'Pune','2026-04-01'),(5,'Ed','ben@test.com','Leeds','2026-05-20'),(6,'Farah',' farah@test.com ','Bristol','2026-06-15');
+INSERT INTO products VALUES (1,'Mouse','Accessories',20,50),(2,'Keyboard','Accessories',45,0),(3,'Monitor','Display',180,12),(4,'Laptop','Computer',900,5),(5,'Webcam','Accessories',60,-2),(6,'Dock','Accessories',120,8);
+INSERT INTO orders VALUES (101,1,'2026-07-01','Delivered',220),(102,2,'2026-07-03','Delivered',45),(103,1,'2026-08-10','Shipped',900),(104,3,'2026-08-11','Cancelled',60),(105,9,'2026-09-01','New',20),(106,5,'2026-09-15','Delivered',180);
+INSERT INTO order_items VALUES (1,101,1,2,20),(2,101,3,1,180),(3,102,2,1,45),(4,103,4,1,900),(5,104,5,1,60),(6,105,1,1,20),(7,106,3,1,170),(8,107,6,1,120);
+INSERT INTO payments VALUES (1,101,220,'Card','Success'),(2,102,45,'Wallet','Success'),(3,103,900,'Card','Success'),(4,104,60,'Card','Success'),(5,106,180,'Card','Failed'),(6,101,220,'Card','Success');</pre><p>All results in this section come from SQLite. Other databases differ: for example SQL Server uses TOP instead of LIMIT, and date functions differ.</p>
+</section>
+<section id="db-q1" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Basic SELECT and filters">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q1. Show all customers</summary><pre>SELECT * FROM customers;</pre><p class="ui">Result</p><pre>id, name, email, city, created
+1, Asha, asha@test.com, London, 2026-01-10
+2, Ben, ben@test.com, Leeds, 2026-02-05
+3, Chen, chen@test.com, London, 2026-03-12
+4, Divya, NULL, Pune, 2026-04-01
+5, Ed, ben@test.com, Leeds, 2026-05-20
+6, Farah,  farah@test.com , Bristol, 2026-06-15</pre></details>
+<details><summary>Q2. Verify the saved name and email of customer 1</summary><pre>SELECT name, email FROM customers WHERE id = 1;</pre><p class="ui">Result</p><pre>name, email
+Asha, asha@test.com</pre></details>
+<details><summary>Q3. Customers from London</summary><pre>SELECT name FROM customers WHERE city = 'London';</pre><p class="ui">Result</p><pre>name
+Asha
+Chen</pre></details>
+<details><summary>Q4. Customers not from London</summary><pre>SELECT name, city FROM customers WHERE city &lt;&gt; 'London';</pre><p class="ui">Result</p><pre>name, city
+Ben, Leeds
+Divya, Pune
+Ed, Leeds
+Farah, Bristol</pre></details>
+<details><summary>Q5. Products priced from 45 to 180</summary><pre>SELECT name, price FROM products WHERE price BETWEEN 45 AND 180;</pre><p class="ui">Result</p><pre>name, price
+Keyboard, 45
+Monitor, 180
+Webcam, 60
+Dock, 120</pre></details>
+<details><summary>Q6. Orders that are Shipped or New</summary><pre>SELECT id, status FROM orders WHERE status IN ('Shipped','New');</pre><p class="ui">Result</p><pre>id, status
+103, Shipped
+105, New</pre></details>
+<details><summary>Q7. Names starting with A</summary><pre>SELECT name FROM customers WHERE name LIKE 'A%';</pre><p class="ui">Result</p><pre>name
+Asha</pre></details>
+<details><summary>Q8. Customers with missing email</summary><pre>SELECT id, name FROM customers WHERE email IS NULL;</pre><p class="ui">Result</p><pre>id, name
+4, Divya</pre></details>
+<details><summary>Q9. Products sorted by price, highest first</summary><pre>SELECT name, price FROM products ORDER BY price DESC;</pre><p class="ui">Result</p><pre>name, price
+Laptop, 900
+Monitor, 180
+Dock, 120
+Webcam, 60
+Keyboard, 45
+Mouse, 20</pre></details>
+<details><summary>Q10. Three most recent orders</summary><pre>SELECT id, order_date FROM orders ORDER BY order_date DESC LIMIT 3;</pre><p class="ui">Result</p><pre>id, order_date
+106, 2026-09-15
+105, 2026-09-01
+104, 2026-08-11</pre></details>
+<details><summary>Q11. List of distinct cities</summary><pre>SELECT DISTINCT city FROM customers ORDER BY city;</pre><p class="ui">Result</p><pre>city
+Bristol
+Leeds
+London
+Pune</pre></details>
+<details><summary>Q12. Accessories that are in stock</summary><pre>SELECT name, stock FROM products WHERE category = 'Accessories' AND stock &gt; 0;</pre><p class="ui">Result</p><pre>name, stock
+Mouse, 50
+Dock, 8</pre></details>
+
+</section>
+<section id="db-q2" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Aggregates and grouping">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q13. Count all orders</summary><pre>SELECT COUNT(*) FROM orders;</pre><p class="ui">Result</p><pre>COUNT(*)
+6</pre></details>
+<details><summary>Q14. Count customers that have an email</summary><pre>SELECT COUNT(email) FROM customers;</pre><p class="ui">Result</p><pre>COUNT(email)
+5</pre></details>
+<details><summary>Q15. Total value of delivered orders</summary><pre>SELECT SUM(total) FROM orders WHERE status = 'Delivered';</pre><p class="ui">Result</p><pre>SUM(total)
+445</pre></details>
+<details><summary>Q16. Average product price</summary><pre>SELECT ROUND(AVG(price), 2) FROM products;</pre><p class="ui">Result</p><pre>ROUND(AVG(price), 2)
+220.83</pre></details>
+<details><summary>Q17. Cheapest and costliest price</summary><pre>SELECT MIN(price), MAX(price) FROM products;</pre><p class="ui">Result</p><pre>MIN(price), MAX(price)
+20, 900</pre></details>
+<details><summary>Q18. Orders per status</summary><pre>SELECT status, COUNT(*) FROM orders GROUP BY status;</pre><p class="ui">Result</p><pre>status, COUNT(*)
+Cancelled, 1
+Delivered, 3
+New, 1
+Shipped, 1</pre></details>
+<details><summary>Q19. Customers per city</summary><pre>SELECT city, COUNT(*) FROM customers GROUP BY city;</pre><p class="ui">Result</p><pre>city, COUNT(*)
+Bristol, 1
+Leeds, 2
+London, 2
+Pune, 1</pre></details>
+<details><summary>Q20. Cities with more than one customer</summary><pre>SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*) &gt; 1;</pre><p class="ui">Result</p><pre>city, COUNT(*)
+Leeds, 2
+London, 2</pre></details>
+<details><summary>Q21. Order value per customer id</summary><pre>SELECT customer_id, SUM(total) AS spent FROM orders GROUP BY customer_id ORDER BY spent DESC;</pre><p class="ui">Result</p><pre>customer_id, spent
+1, 1120
+5, 180
+3, 60
+2, 45
+9, 20</pre></details>
+<details><summary>Q22. Quantity sold per product id</summary><pre>SELECT product_id, SUM(qty) FROM order_items GROUP BY product_id;</pre><p class="ui">Result</p><pre>product_id, SUM(qty)
+1, 3
+2, 1
+3, 2
+4, 1
+5, 1
+6, 1</pre></details>
+
+</section>
+<section id="db-q3" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Joins">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q23. Each order with its customer name</summary><pre>SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;</pre><p class="ui">Result</p><pre>id, name
+101, Asha
+102, Ben
+103, Asha
+104, Chen
+106, Ed</pre></details>
+<details><summary>Q24. All customers with their orders, if any</summary><pre>SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id ORDER BY c.id;</pre><p class="ui">Result</p><pre>name, id
+Asha, 101
+Asha, 103
+Ben, 102
+Chen, 104
+Divya, NULL
+Ed, 106
+Farah, NULL</pre></details>
+<details><summary>Q25. Customers who never ordered</summary><pre>SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</pre><p class="ui">Result</p><pre>name
+Divya
+Farah</pre></details>
+<details><summary>Q26. Orders whose customer does not exist</summary><pre>SELECT o.id, o.customer_id FROM orders o LEFT JOIN customers c ON c.id = o.customer_id WHERE c.id IS NULL;</pre><p class="ui">Result</p><pre>id, customer_id
+105, 9</pre></details>
+<details><summary>Q27. Order items whose order does not exist</summary><pre>SELECT i.id, i.order_id FROM order_items i LEFT JOIN orders o ON o.id = i.order_id WHERE o.id IS NULL;</pre><p class="ui">Result</p><pre>id, order_id
+8, 107</pre></details>
+<details><summary>Q28. Products in order 101</summary><pre>SELECT p.name, i.qty FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.order_id = 101;</pre><p class="ui">Result</p><pre>name, qty
+Mouse, 2
+Monitor, 1</pre></details>
+<details><summary>Q29. Products never ordered</summary><pre>SELECT p.name FROM products p LEFT JOIN order_items i ON i.product_id = p.id WHERE i.id IS NULL;</pre><p class="ui">Result</p><pre>name
+(no rows)</pre></details>
+<details><summary>Q30. Revenue by category from delivered orders</summary><pre>SELECT p.category, SUM(i.qty * i.price) FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status = 'Delivered' GROUP BY p.category;</pre><p class="ui">Result</p><pre>category, SUM(i.qty * i.price)
+Accessories, 85
+Display, 350</pre></details>
+<details><summary>Q31. Customer, order and payment status</summary><pre>SELECT c.name, o.id, p.status FROM orders o JOIN customers c ON c.id = o.customer_id JOIN payments p ON p.order_id = o.id;</pre><p class="ui">Result</p><pre>name, id, status
+Asha, 101, Success
+Ben, 102, Success
+Asha, 103, Success
+Chen, 104, Success
+Ed, 106, Failed
+Asha, 101, Success</pre></details>
+<details><summary>Q32. Customers sharing a city (pairs)</summary><pre>SELECT a.name, b.name, a.city FROM customers a JOIN customers b ON a.city = b.city AND a.id &lt; b.id;</pre><p class="ui">Result</p><pre>name, name, city
+Asha, Chen, London
+Ben, Ed, Leeds</pre></details>
+
+</section>
+<section id="db-q4" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Subqueries and set operations">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q33. Products costlier than average</summary><pre>SELECT name, price FROM products WHERE price &gt; (SELECT AVG(price) FROM products);</pre><p class="ui">Result</p><pre>name, price
+Laptop, 900</pre></details>
+<details><summary>Q34. Second highest product price</summary><pre>SELECT MAX(price) FROM products WHERE price &lt; (SELECT MAX(price) FROM products);</pre><p class="ui">Result</p><pre>MAX(price)
+180</pre></details>
+<details><summary>Q35. Customers who have a delivered order</summary><pre>SELECT name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status = 'Delivered');</pre><p class="ui">Result</p><pre>name
+Asha
+Ben
+Ed</pre></details>
+<details><summary>Q36. Customers with no order, using NOT IN</summary><pre>SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL);</pre><p class="ui">Result</p><pre>name
+Divya
+Farah</pre></details>
+<details><summary>Q37. All ids that ordered or registered in London</summary><pre>SELECT customer_id AS id FROM orders UNION SELECT id FROM customers WHERE city = 'London';</pre><p class="ui">Result</p><pre>id
+1
+2
+3
+5
+9</pre></details>
+<details><summary>Q38. Orders that have no payment row</summary><pre>SELECT id FROM orders EXCEPT SELECT order_id FROM payments;</pre><p class="ui">Result</p><pre>id
+105</pre></details>
+<details><summary>Q39. Latest order of each customer</summary><pre>SELECT customer_id, id, order_date FROM orders o WHERE order_date = (SELECT MAX(order_date) FROM orders x WHERE x.customer_id = o.customer_id);</pre><p class="ui">Result</p><pre>customer_id, id, order_date
+2, 102, 2026-07-03
+1, 103, 2026-08-10
+3, 104, 2026-08-11
+9, 105, 2026-09-01
+5, 106, 2026-09-15</pre></details>
+<details><summary>Q40. Rank products by price</summary><pre>SELECT name, price, DENSE_RANK() OVER (ORDER BY price DESC) AS rnk FROM products;</pre><p class="ui">Result</p><pre>name, price, rnk
+Laptop, 900, 1
+Monitor, 180, 2
+Dock, 120, 3
+Webcam, 60, 4
+Keyboard, 45, 5
+Mouse, 20, 6</pre></details>
+
+</section>
+<section id="db-q5" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Scenario based data checks">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q41. Scenario: the same email is used twice</summary><pre>SELECT email, COUNT(*) FROM customers WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) &gt; 1;</pre><p class="ui">Result</p><pre>email, COUNT(*)
+ben@test.com, 2</pre></details>
+<details><summary>Q42. Scenario: emails saved with extra spaces</summary><pre>SELECT id, '[' || email || ']' FROM customers WHERE email &lt;&gt; TRIM(email);</pre><p class="ui">Result</p><pre>id, '[' || email || ']'
+6, [ farah@test.com ]</pre></details>
+<details><summary>Q43. Scenario: stock must never be negative</summary><pre>SELECT name, stock FROM products WHERE stock &lt; 0;</pre><p class="ui">Result</p><pre>name, stock
+Webcam, -2</pre></details>
+<details><summary>Q44. Scenario: order total must equal its item lines</summary><pre>SELECT o.id, o.total, SUM(i.qty * i.price) AS items FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.id, o.total HAVING o.total &lt;&gt; SUM(i.qty * i.price);</pre><p class="ui">Result</p><pre>id, total, items
+106, 180, 170</pre></details>
+<details><summary>Q45. Scenario: sale price differs from product price</summary><pre>SELECT i.order_id, p.name, i.price, p.price AS list_price FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.price &lt;&gt; p.price;</pre><p class="ui">Result</p><pre>order_id, name, price, list_price
+106, Monitor, 170, 180</pre></details>
+<details><summary>Q46. Scenario: customer charged twice for one order</summary><pre>SELECT order_id, COUNT(*) FROM payments WHERE status = 'Success' GROUP BY order_id HAVING COUNT(*) &gt; 1;</pre><p class="ui">Result</p><pre>order_id, COUNT(*)
+101, 2</pre></details>
+<details><summary>Q47. Scenario: delivered order without a successful payment</summary><pre>SELECT o.id FROM orders o WHERE o.status = 'Delivered' AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.id AND p.status = 'Success');</pre><p class="ui">Result</p><pre>id
+106</pre></details>
+<details><summary>Q48. Scenario: cancelled order still charged, refund check</summary><pre>SELECT o.id, p.amount FROM orders o JOIN payments p ON p.order_id = o.id WHERE o.status = 'Cancelled' AND p.status = 'Success';</pre><p class="ui">Result</p><pre>id, amount
+104, 60</pre></details>
+<details><summary>Q49. Scenario: paid amount differs from order total</summary><pre>SELECT o.id, o.total, p.amount FROM orders o JOIN payments p ON p.order_id = o.id WHERE o.total &lt;&gt; p.amount;</pre><p class="ui">Result</p><pre>id, total, amount
+(no rows)</pre></details>
+<details><summary>Q50. Scenario: monthly order report matches the screen</summary><pre>SELECT strftime('%Y-%m', order_date) AS month, COUNT(*), SUM(total) FROM orders GROUP BY month;</pre><p class="ui">Result</p><pre>month, COUNT(*), SUM(total)
+2026-07, 2, 265
+2026-08, 2, 960
+2026-09, 2, 200</pre></details>
+<details><summary>Q51. Scenario: mandatory fields are filled</summary><pre>SELECT COUNT(*) FROM customers WHERE name IS NULL OR TRIM(name) = '' OR email IS NULL;</pre><p class="ui">Result</p><pre>COUNT(*)
+1</pre></details>
+<details><summary>Q52. Scenario: show a readable stock status</summary><pre>SELECT name, CASE WHEN stock &gt; 0 THEN 'In stock' ELSE 'Out of stock' END FROM products;</pre><p class="ui">Result</p><pre>name, CASE WHEN stock &gt; 0 THEN 'In stock' ELSE 'Out of stock' END
+Mouse, In stock
+Keyboard, Out of stock
+Monitor, In stock
+Laptop, In stock
+Webcam, Out of stock
+Dock, In stock</pre></details>
+<details><summary>Q53. Scenario: replace missing email in a report</summary><pre>SELECT name, COALESCE(email, 'not provided') FROM customers;</pre><p class="ui">Result</p><pre>name, COALESCE(email, 'not provided')
+Asha, asha@test.com
+Ben, ben@test.com
+Chen, chen@test.com
+Divya, not provided
+Ed, ben@test.com
+Farah,  farah@test.com </pre></details>
+
+</section>
+<section id="db-q6" data-phase="db" data-part="Database 2: SQL concepts" data-title="SQL practice: Changing data safely">
+<p class="hi">Pehle query khud likho, phir tap karke answer aur result dekho. Data badalne wali queries order mein chalao.</p><details><summary>Q54. Add a test customer</summary><pre>INSERT INTO customers VALUES (7,'Test User','qa7@test.com','London','2026-12-01');</pre><p class="ui">Result</p><pre>1 row changed</pre></details>
+<details><summary>Q55. Check the insert</summary><pre>SELECT * FROM customers WHERE id = 7;</pre><p class="ui">Result</p><pre>id, name, email, city, created
+7, Test User, qa7@test.com, London, 2026-12-01</pre></details>
+<details><summary>Q56. Update only that customer</summary><pre>UPDATE customers SET city = 'Leeds' WHERE id = 7;</pre><p class="ui">Result</p><pre>1 row changed</pre></details>
+<details><summary>Q57. Check the update</summary><pre>SELECT name, city FROM customers WHERE id = 7;</pre><p class="ui">Result</p><pre>name, city
+Test User, Leeds</pre></details>
+<details><summary>Q58. Delete only the test row</summary><pre>DELETE FROM customers WHERE id = 7;</pre><p class="ui">Result</p><pre>1 row changed</pre></details>
+<details><summary>Q59. Confirm it is gone</summary><pre>SELECT COUNT(*) FROM customers WHERE id = 7;</pre><p class="ui">Result</p><pre>COUNT(*)
+0</pre></details>
+
+</section>
+<section id="mq-21" data-phase="db" data-part="Database 2: SQL concepts" data-title="Module quiz: SQL concepts">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">SELECT=Reads data
+INSERT=Adds rows
+UPDATE=Changes rows
+DELETE=Removes chosen rows
+TRUNCATE=Removes all rows quickly
+DROP=Removes the table itself
+CREATE=Makes a new object
+ALTER=Changes an object's structure
+WHERE=Filters rows before grouping
+HAVING=Filters groups
+ORDER BY=Sorts results
+GROUP BY=Collects rows into groups
+DISTINCT=Removes duplicate results
+COUNT=Counts rows or values
+SUM=Adds values
+AVG=Averages values
+MIN=Smallest value
+MAX=Largest value
+INNER JOIN=Only matching rows from both tables
+LEFT JOIN=All left rows plus matches
+UNION=Combines results and removes duplicates
+UNION ALL=Combines results and keeps duplicates
+EXCEPT=Rows in the first result but not the second
+LIKE=Pattern matching
+BETWEEN=Range including both ends
+IN=Matches any value in a list
+IS NULL=Finds missing values
+EXISTS=True if a subquery returns a row
+COALESCE=First value that is not NULL
+CASE=Conditional logic in a query
+LIMIT=Restricts number of rows returned</template><div class="mq"></div>
+</section>
+<section id="db-etl" data-phase="db" data-part="Database 3: Data testing and ETL" data-title="Data testing, ETL and migration">
+<p class="hi">Source se target tak data sahi pahuncha?</p><div class="def"><b>Data testing</b> checks completeness, accuracy, consistency, uniqueness, validity and timeliness of data.</div><ol class="flow"><li><b>Read the mapping</b></li><li><b>Profile the source</b></li><li><b>Count and total checks</b></li><li><b>Field by field samples</b></li><li><b>Rejects and duplicates</b></li><li><b>Rerun the job</b></li><li><b>Sign off reconciliation</b></li></ol><pre>SELECT COUNT(*) FROM source_customers;
+SELECT COUNT(*) FROM target_customers;
+
+SELECT id, name FROM source_customers
+EXCEPT
+SELECT id, name FROM target_customers;</pre><p>These two table names are illustrations and are not part of the practice database.</p>
+</section>
+<section id="iv-db" data-phase="db" data-part="Database 3: Data testing and ETL" data-title="Database and SQL interview questions">
+<p class="hi">Pehle khud jawab do, phir tap karo.</p><details><summary>What is database testing?</summary><p>Checking data storage, rules, relationships and processing.</p></details><details><summary>DELETE vs TRUNCATE vs DROP?</summary><p>Chosen rows, all rows, and the whole table.</p></details><details><summary>WHERE vs HAVING?</summary><p>Rows before grouping versus groups after.</p></details><details><summary>INNER vs LEFT JOIN?</summary><p>Matches only versus all left rows plus matches.</p></details><details><summary>Primary key vs unique key?</summary><p>One primary key without NULLs; several unique keys are possible.</p></details><details><summary>How do you find duplicates?</summary><p>GROUP BY the business columns and HAVING COUNT(*) > 1.</p></details><details><summary>How do you find orphans?</summary><p>LEFT JOIN to the parent and keep rows where the parent is NULL.</p></details><details><summary>Second highest value?</summary><p>Take the maximum below the maximum, or rank with DENSE_RANK.</p></details><details><summary>UNION vs UNION ALL?</summary><p>UNION removes duplicates; UNION ALL keeps them.</p></details><details><summary>What is a transaction?</summary><p>Changes that succeed or fail together.</p></details><details><summary>What are ACID properties?</summary><p>Atomicity, consistency, isolation, durability.</p></details><details><summary>How do you test a trigger?</summary><p>Do the action and check the automatic effect, including failures.</p></details><details><summary>How do you verify a migration?</summary><p>Counts, totals, mapping, samples, rejects and reruns.</p></details><details><summary>Why can COUNT(column) differ from COUNT(*)?</summary><p>COUNT(column) ignores NULLs.</p></details><details><summary>Is it safe to run UPDATE in testing?</summary><p>Only with permission, a WHERE clause checked by SELECT first, and a transaction.</p></details>
+</section>
+<section id="mq-22" data-phase="db" data-part="Database 3: Data testing and ETL" data-title="Module quiz: Data testing and ETL">
+<p class="hi">31 sawal. Har baar order badalta hai.</p><template class="bank">Extract=Reading data from the source
+Transform=Applying rules to data
+Load=Writing data to the target
+Source=Where data comes from
+Target=Where data goes
+Staging area=Temporary holding place before loading
+Count reconciliation=Comparing numbers of records
+Sum reconciliation=Comparing totals of values
+Completeness=All expected data arrived
+Accuracy=Values are correct
+Consistency check=Same fact agrees across systems
+Uniqueness=No unwanted duplicates
+Validity=Values follow allowed formats
+Timeliness=Data arrives when needed
+Truncation=Values cut short during load
+Rejected record=Row refused with a reason
+Full load=Moving all data
+Incremental load=Moving only new or changed data
+Data migration=Moving data to a new system
+Cutover=Switching from old system to new
+Dry run=Rehearsal of a migration
+Mapping document=Rules for each source and target field
+Encoding issue=Cause of broken special characters
+Time zone conversion=Common cause of shifted dates
+Rounding rule=Needed to compare money correctly
+Restartability=A failed job can be rerun safely
+Idempotent load=Rerunning does not duplicate data
+Data profiling=Studying source data before testing
+Sampling=Checking a selected subset of records
+Data warehouse=Central store for reporting
+Data lineage=Trail of where data came from</template><div class="mq"></div>
+</section>
+<section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
+<p class="hi">Sample dekho, apni details bharo, PDF download karo.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
+</section>
+<section id="rs-guide" data-phase="resume" data-part="Resume 1: Guidance and samples" data-title="What a good tester resume has">
+<p class="hi">Recruiter jaldi padhta hai, isliye clear likho.</p><div class="scroll"><table><tr><th>Section</th><th>Tip</th></tr><tr><td>Header</td><td>Name, role, phone, email, city, LinkedIn</td></tr><tr><td>Profile</td><td>3 lines: who you are, strengths, target role</td></tr><tr><td>Skills</td><td>Only what you can explain in interview</td></tr><tr><td>Experience</td><td>Latest first; action and result</td></tr><tr><td>Projects</td><td>Important for freshers</td></tr><tr><td>Education and certifications</td><td>Short and accurate</td></tr></table></div><ul><li>UK style: no photo, date of birth or marital status</li><li>Usually 1 page for freshers and 2 for experienced</li><li>Use numbers only if they are true</li><li>Use words from the job advert where they honestly apply</li></ul>
+</section>
+<section id="rs-samples" data-phase="resume" data-part="Resume 1: Guidance and samples" data-title="Sample resumes by level">
+<p class="hi">Sample se structure samjho. Ye example text hai, apni sachchi details likho.</p><details><summary>Fresher</summary><p><b>Profile:</b> Computer science graduate seeking a junior tester role. Practised test design, defect reporting and SQL on a self built project.</p><p><b>Skills:</b> Manual testing, test case design, Jira, SQL basics, Agile awareness</p><pre>Testing portfolio: demo shopping site
+Wrote 30 test cases and 5 defect reports</pre><button class="usesample" data-s="fresher">Use this sample in the builder</button></details><details><summary>Career switcher</summary><p><b>Profile:</b> Operations professional moving into testing, with strong domain knowledge and attention to detail. Trained in manual testing and SQL basics.</p><p><b>Skills:</b> Process analysis, UAT support, test case design, SQL basics, communication</p><pre>Operations Executive | Company | 2020 - 2026
+Checked daily records and resolved exceptions
+Supported UAT for a system change</pre><pre>Practice project: test pack for a demo site</pre><button class="usesample" data-s="switcher">Use this sample in the builder</button></details><details><summary>1 to 3 years</summary><p><b>Profile:</b> QA engineer with 2 years in functional and regression testing of web applications in Agile teams.</p><p><b>Skills:</b> Functional and regression testing, API testing with Postman, SQL, Jira</p><pre>QA Engineer | Company | 2024 - Present
+Designed and ran test cases for each sprint
+Logged and retested defects
+Maintained the regression pack</pre><button class="usesample" data-s="junior">Use this sample in the builder</button></details><details><summary>4 to 7 years</summary><p><b>Profile:</b> Senior test analyst experienced in test planning, risk based testing and mentoring.</p><p><b>Skills:</b> Test planning, risk based testing, SIT and UAT support, API and database testing, mentoring</p><pre>Senior Test Analyst | Company | 2022 - Present
+Owned test approach for releases
+Mentored junior testers
+Reported quality risks to stakeholders
+
+Test Analyst | Company | 2019 - 2022
+Ran functional and regression testing</pre><button class="usesample" data-s="senior">Use this sample in the builder</button></details><details><summary>Lead or manager</summary><p><b>Profile:</b> Test lead with 10 years in quality engineering, leading teams, planning releases and managing stakeholders.</p><p><b>Skills:</b> Test strategy, estimation, team leadership, UAT management, metrics, stakeholder management</p><pre>Test Lead | Company | 2021 - Present
+Led a QA team across releases
+Owned estimates, test plans and sign-off reporting
+Ran hiring and onboarding
+
+QA Engineer | Company | 2016 - 2021
+Delivered testing in Scrum teams</pre><button class="usesample" data-s="lead">Use this sample in the builder</button></details>
+</section>
+<section id="rs-build" data-phase="resume" data-part="Resume 2: Build your PDF" data-title="Resume builder">
+<p class="hi">Details bharo aur PDF lo. English text use karein; Hindi script PDF mein support nahi hai.</p><div class="rform"><label>Level<select data-f="level"><option value="fresher">Fresher</option><option value="switcher">Career switcher</option><option value="junior">1 to 3 years</option><option value="senior">4 to 7 years</option><option value="lead">Lead or manager</option></select></label><label>Full name<input data-f="name" placeholder=""></label><label>Target job title<input data-f="title" placeholder="QA Engineer"></label><label>Email<input data-f="email" placeholder=""></label><label>Phone<input data-f="phone" placeholder=""></label><label>City<input data-f="city" placeholder=""></label><label>LinkedIn or portfolio link<input data-f="link" placeholder=""></label><label>Profile summary<textarea data-f="summary" rows="4" placeholder=""></textarea></label><label>Skills (comma separated)<textarea data-f="skills" rows="3" placeholder=""></textarea></label><label>Experience<textarea data-f="exp" rows="8" placeholder="Role | Company | Dates, then one bullet per line. Leave a blank line between jobs."></textarea></label><label>Projects<textarea data-f="proj" rows="4" placeholder="Title on the first line, then bullets"></textarea></label><label>Education<textarea data-f="edu" rows="2" placeholder=""></textarea></label><label>Certifications (one per line)<textarea data-f="cert" rows="2" placeholder=""></textarea></label><label>Languages<input data-f="lang" placeholder=""></label><button class="pdfbtn">Download PDF</button><button class="prevbtn">Preview</button><button class="clearbtn">Clear form</button><p class="ui rmsg" role="status"></p><pre class="rprev" hidden></pre></div>
 </section>
 </div>
 <script>
@@ -713,6 +1763,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const PH=['manual','perf','mobile','db','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -729,9 +1780,9 @@ function show(i,term){
  $('page').innerHTML='<div class="chead"><div>'+s.dataset.part+(list().indexOf(s)?' · Chapter '+list().indexOf(s):'')+'</div><h1>'+s.dataset.title+'</h1></div>'+s.innerHTML;
  if(!list().indexOf(s)){const parts={};list().slice(1).forEach(c=>(parts[c.dataset.part]=parts[c.dataset.part]||[]).push(c));
  $('page').querySelector('.chead').insertAdjacentHTML('afterend','<h2>Modules</h2><div class="cards">'+Object.entries(parts).map(([p,l])=>'<a href="#'+l[0].id+'">'+p+'<small>'+l.length+' chapter'+(l.length>1?'s':'')+'</small></a>').join('')+'</div>')}
- $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;['manual','perf'].forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
+ $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;PH.forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
  $('done').textContent=read.includes(s.id)?'Read ✓':'Mark as read';
- toc();window.scrollTo(0,0);
+ toc();window.scrollTo(0,0);setup();
  if(term)highlight(term);
 }
 function highlight(term){
@@ -750,7 +1801,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+(ph(h.e.s)==='perf'?'Performance: ':'Functional: ')+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -762,10 +1813,87 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('.quiz button');
 const right=b.dataset.ok==='1';b.classList.add(right?'ok':'no');b.textContent+=right?' ✓':' ✗';if(!right){const c=q.querySelector('[data-ok="1"]');c.classList.add('ok');c.textContent+=' ✓'}
 const all=[...$('page').querySelectorAll('.quiz')],done=all.filter(x=>x.dataset.done);
 $('page').querySelector('.qscore').textContent='Score: '+done.filter(x=>x.querySelector('button.ok')&&!x.querySelector('button.no')).length+' of '+done.length+' answered'});
+const SAMPLES={"fresher": ["Fresher", "Computer science graduate seeking a junior tester role. Practised test design, defect reporting and SQL on a self built project.", "Manual testing, test case design, Jira, SQL basics, Agile awareness", "", "Testing portfolio: demo shopping site\nWrote 30 test cases and 5 defect reports", "B.Tech / BSc, University, Year"], "switcher": ["Career switcher", "Operations professional moving into testing, with strong domain knowledge and attention to detail. Trained in manual testing and SQL basics.", "Process analysis, UAT support, test case design, SQL basics, communication", "Operations Executive | Company | 2020 - 2026\nChecked daily records and resolved exceptions\nSupported UAT for a system change", "Practice project: test pack for a demo site", "Degree, University, Year"], "junior": ["1 to 3 years", "QA engineer with 2 years in functional and regression testing of web applications in Agile teams.", "Functional and regression testing, API testing with Postman, SQL, Jira", "QA Engineer | Company | 2024 - Present\nDesigned and ran test cases for each sprint\nLogged and retested defects\nMaintained the regression pack", "", "B.Tech, University, Year"], "senior": ["4 to 7 years", "Senior test analyst experienced in test planning, risk based testing and mentoring.", "Test planning, risk based testing, SIT and UAT support, API and database testing, mentoring", "Senior Test Analyst | Company | 2022 - Present\nOwned test approach for releases\nMentored junior testers\nReported quality risks to stakeholders\n\nTest Analyst | Company | 2019 - 2022\nRan functional and regression testing", "", "Degree, University, Year"], "lead": ["Lead or manager", "Test lead with 10 years in quality engineering, leading teams, planning releases and managing stakeholders.", "Test strategy, estimation, team leadership, UAT management, metrics, stakeholder management", "Test Lead | Company | 2021 - Present\nLed a QA team across releases\nOwned estimates, test plans and sign-off reporting\nRan hiring and onboarding\n\nQA Engineer | Company | 2016 - 2021\nDelivered testing in Scrum teams", "", "Degree, University, Year"]};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function setup(){
+ const t=$('page').querySelector('template.bank');
+ if(t){const all=t.content.textContent.split('\n').map(l=>{const i=l.indexOf('=');return{a:l.slice(0,i),q:l.slice(i+1)}});run($('page').querySelector('.mq'),all,all)}
+ if($('page').querySelector('.rform'))fill();
+}
+function run(box,all,set){
+ const qs=shuffle(set.slice()),wrong=[];let n=0,score=0;
+ (function ask(){
+  box.textContent='';
+  if(n===qs.length){box.append(el('h2','Score: '+score+' of '+qs.length));
+   const again=el('button','Try all again');again.onclick=()=>run(box,all,all);box.append(again);
+   if(wrong.length){const w=el('button','Retry '+wrong.length+' wrong');w.onclick=()=>run(box,all,wrong);box.append(' ',w)}return}
+  const c=qs[n];box.append(el('p','Question '+(n+1)+' of '+qs.length+' · score '+score,'ui'),el('h3',c.q));
+  const opts=shuffle([c.a,...shuffle(all.filter(x=>x.a!==c.a).map(x=>x.a)).slice(0,3)]);let done=false;
+  opts.forEach(o=>{const b=el('button',o,'opt');b.onclick=()=>{if(done)return;done=true;
+   if(o===c.a){score++;b.classList.add('ok');b.textContent+=' ✓'}else{wrong.push(c);b.classList.add('no');b.textContent+=' ✗';[...box.querySelectorAll('.opt')].forEach(x=>{if(x.textContent===c.a){x.classList.add('ok');x.textContent+=' ✓'}})}
+   const nx=el('button',n+1<qs.length?'Next question':'See score');nx.onclick=()=>{n++;ask()};box.append(nx)};box.append(b)});
+ })();
+}
+const fields=()=>[...$('page').querySelectorAll('[data-f]')];
+const data=()=>Object.fromEntries(fields().map(f=>[f.dataset.f,f.value.trim()]));
+function fill(){const d=load('th-resume',{});fields().forEach(f=>{if(d[f.dataset.f])f.value=d[f.dataset.f]})}
+function blocks(d){
+ const out=[['name',d.name||'Your name']];
+ if(d.title)out.push(['role',d.title]);
+ const c=[d.email,d.phone,d.city,d.link].filter(Boolean).join('  |  ');if(c)out.push(['text',c]);
+ const sec=(h,fn,v)=>{if(v){out.push(['head',h]);fn(v)}};
+ const text=v=>v.split('\n').forEach(l=>l.trim()&&out.push(['text',l.trim()]));
+ const jobs=v=>v.split(/\n\s*\n/).forEach(b=>{const l=b.split('\n').map(x=>x.trim()).filter(Boolean);if(!l.length)return;out.push(['sub',l[0]]);l.slice(1).forEach(x=>out.push(['bullet',x.replace(/^[-•]\s*/,'')]))});
+ const P={summary:['PROFILE',text],skills:['SKILLS',text],exp:['EXPERIENCE',jobs],proj:['PROJECTS',jobs],edu:['EDUCATION',text],cert:['CERTIFICATIONS',text],lang:['LANGUAGES',text]};
+ const order=(d.level==='fresher'||d.level==='switcher')?['summary','skills','proj','exp','edu','cert','lang']:['summary','skills','exp','proj','cert','edu','lang'];
+ order.forEach(k=>sec(P[k][0],P[k][1],d[k]));return out;
+}
+const WIN={'€':128,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151};
+const enc=s=>[...s].map(c=>{let n=WIN[c]||c.charCodeAt(0);if(n>255)n=63;const h=String.fromCharCode(n);return '()\\'.includes(h)?'\\'+h:n<32?' ':h}).join('');
+function makePdf(list){
+ const x=document.createElement('canvas').getContext('2d');
+ const st={name:[22,1,4],role:[13,0,4],text:[10.5,0,2],head:[11.5,1,4],sub:[10.5,1,2],bullet:[10.5,0,2]};
+ const pages=[[]];let y=792;
+ const room=h=>{if(y-h<50){pages.push([]);y=792}};
+ list.forEach(([k,t])=>{const [s,bold,gap]=st[k],ind=k==='bullet'?14:0;x.font=(bold?'bold ':'')+s*10+'px Helvetica, Arial';
+  const fits=v=>x.measureText(v).width/10<=490-ind,lines=[];let line='';
+  t.split(/\s+/).forEach(w=>{while(!fits(w)){let i=w.length;while(i>1&&!fits(w.slice(0,i)))i--;if(line){lines.push(line);line=''}lines.push(w.slice(0,i));w=w.slice(i)}const nx=line?line+' '+w:w;if(fits(nx))line=nx;else{lines.push(line);line=w}});
+  if(line)lines.push(line);
+  if(k==='head'){room(50);y-=10}if(k==='sub'){room(36);y-=4}
+  lines.forEach((l,i)=>{room(s*1.35);y-=s*1.35;const p=pages[pages.length-1];
+   if(k==='bullet'&&!i)p.push('BT /F1 '+s+' Tf 55 '+y.toFixed(1)+' Td ('+enc('•')+') Tj ET');
+   p.push('BT /F'+(bold?2:1)+' '+s+' Tf '+(k==='head'?'0.04 0.35 0.4 rg':'0.08 0.1 0.12 rg')+' '+(50+ind)+' '+y.toFixed(1)+' Td ('+enc(l)+') Tj ET')});
+  if(k==='head'){y-=4;pages[pages.length-1].push('0.04 0.35 0.4 RG 0.8 w 50 '+y.toFixed(1)+' m 545 '+y.toFixed(1)+' l S')}
+  y-=gap});
+ const obj=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'],kids=[];
+ pages.forEach(p=>{const s=p.join('\n'),n=obj.length+1;kids.push(n+' 0 R');obj.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(n+1)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream')});
+ obj[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let out='%PDF-1.4\n';const off=obj.map((o,i)=>{const at=out.length;out+=(i+1)+' 0 obj\n'+o+'\nendobj\n';return at});
+ const xr=out.length;out+='xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(obj.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ return new Blob([Uint8Array.from(out,c=>c.charCodeAt(0))],{type:'application/pdf'});
+}
+$('page').addEventListener('input',e=>{if(e.target.closest('.rform'))save('th-resume',data())});
+$('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('usesample')){const s=SAMPLES[b.dataset.s],old=load('th-resume',{});
+  if((old.summary||old.exp)&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to replace your profile, skills and experience';return}
+  save('th-resume',{...old,level:b.dataset.s,summary:s[1],skills:s[2],exp:s[3],proj:s[4],edu:s[5]});go('rs-build');return}
+ const msg=$('page').querySelector('.rmsg');if(!msg)return;
+ if(b.classList.contains('prevbtn')){const p=$('page').querySelector('.rprev');p.hidden=false;p.textContent=blocks(data()).map(([k,t])=>k==='head'?'\n'+t:k==='bullet'?'• '+t:t).join('\n')}
+ if(b.classList.contains('clearbtn')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';return}save('th-resume',{});show(cur)}
+ if(b.classList.contains('pdfbtn')){const d=data();if(!d.name){msg.textContent='Enter your name first.';return}
+  const name=d.name.replace(/[^\w]+/g,'_')+'_Resume.pdf',blob=makePdf(blocks(d));
+  const web=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();msg.textContent='PDF created. Check your downloads.'};
+  if(!(window.claude&&window.claude.use))return web();
+  msg.textContent='Preparing your PDF…';
+  window.claude.use('downloads').then(dl=>{if(!dl){msg.textContent='Downloads are not available in this view. Use the installed app or the web link.';return}
+   return dl.save({filename:name,data:blob}).then(()=>{msg.textContent='PDF saved.'})}).catch(()=>{msg.textContent='The PDF was not saved. Tap Download PDF to try again.'})}
+});
+
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start'};
-['manual','perf'].forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
+const last={manual:'start',perf:'p-start',mobile:'mb-start',db:'db-start',resume:'rs-start'};
+PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
