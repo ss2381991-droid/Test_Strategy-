@@ -726,7 +726,9 @@ function toc(){
 function show(i,term){
  cur=Math.max(0,Math.min(ch.length-1,i));const s=ch[cur];
  $('results').style.display='none';$('page').style.display='';document.querySelector('.pager').style.display='';
- $('page').innerHTML='<div class="part">'+s.dataset.part+(cur?' · Chapter '+cur:'')+'</div><h1>'+s.dataset.title+'</h1>'+s.innerHTML;
+ $('page').innerHTML='<div class="chead"><div>'+s.dataset.part+(list().indexOf(s)?' · Chapter '+list().indexOf(s):'')+'</div><h1>'+s.dataset.title+'</h1></div>'+s.innerHTML;
+ if(!list().indexOf(s)){const parts={};list().slice(1).forEach(c=>(parts[c.dataset.part]=parts[c.dataset.part]||[]).push(c));
+ $('page').querySelector('.chead').insertAdjacentHTML('afterend','<h2>Modules</h2><div class="cards">'+Object.entries(parts).map(([p,l])=>'<a href="#'+l[0].id+'">'+p+'<small>'+l.length+' chapter'+(l.length>1?'s':'')+'</small></a>').join('')+'</div>')}
  $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;['manual','perf'].forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
  $('done').textContent=read.includes(s.id)?'Read ✓':'Mark as read';
  toc();window.scrollTo(0,0);
