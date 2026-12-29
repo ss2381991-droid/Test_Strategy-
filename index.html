@@ -65,7 +65,7 @@ ol.flow.loop li:last-child{margin-bottom:6px}
 details{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0}
 summary{cursor:pointer;font-family:var(--d);font-weight:500}
 mark{background:var(--mark);color:inherit}
-.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.pager.top{margin:0 0 12px}.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
 #results{display:none}
 #results button{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px;font:14px/1.5 var(--d)}
 #results small{display:block;color:var(--muted);font-size:13px}
@@ -106,7 +106,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </head>
 <body>
 <header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-plan">30-Day Plan</button><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
-<div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
+<div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><div class="pager top"><button id="prev2">← Previous</button><button id="next2">Next →</button></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
 <p class="hi">This book takes you from testing fundamentals to specialist areas. Each chapter opens with a short summary.</p>
@@ -3698,11 +3698,11 @@ function toc(){
 }
 function show(i,term){
  cur=Math.max(0,Math.min(ch.length-1,i));const s=ch[cur];
- $('results').style.display='none';$('page').style.display='';document.querySelector('.pager').style.display='';
+ $('results').style.display='none';$('page').style.display='';document.querySelectorAll('.pager').forEach(e=>e.style.display='');
  $('page').innerHTML='<div class="chead"><div>'+s.dataset.part+(list().indexOf(s)?' · Chapter '+list().indexOf(s):'')+'</div><h1>'+s.dataset.title+'</h1></div>'+s.innerHTML;
  if(!list().indexOf(s)){const parts={};list().slice(1).forEach(c=>(parts[c.dataset.part]=parts[c.dataset.part]||[]).push(c));
  $('page').querySelector('.chead').insertAdjacentHTML('afterend','<h2>Modules</h2><div class="cards">'+Object.entries(parts).map(([p,l])=>'<a href="#'+l[0].id+'">'+p+'<small>'+l.length+' chapter'+(l.length>1?'s':'')+'</small></a>').join('')+'</div>')}
- $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;PH.forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
+ $('toc').classList.remove('open');const L=list(),k=L.indexOf(s);$('prev').disabled=!k;$('next').disabled=k===L.length-1;$('prev2').disabled=$('prev').disabled;$('next2').disabled=$('next').disabled;PH.forEach(p=>$('ph-'+p).setAttribute('aria-pressed',p===ph(s)));
  $('done').textContent=read.includes(s.id)?'Read ✓':'Mark as read';
  toc();window.scrollTo(0,0);setup();
  if(term)highlight(term);
@@ -3719,7 +3719,7 @@ const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('q').addEventListener('input',()=>{
  const t=$('q').value.trim().toLowerCase(),box=$('results');
  if(t.length<2){show(cur);return}
- $('toc').classList.remove('open');$('page').style.display='none';document.querySelector('.pager').style.display='none';box.style.display='block';box.innerHTML='';
+ $('toc').classList.remove('open');$('page').style.display='none';document.querySelectorAll('.pager').forEach(e=>e.style.display='none');box.style.display='block';box.innerHTML='';
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
@@ -3882,7 +3882,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 });
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
-const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('prev2').onclick=()=>step(-1);$('next2').onclick=()=>step(1);
 const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start',plan:'sp-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
