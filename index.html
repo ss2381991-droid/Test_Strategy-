@@ -4014,6 +4014,158 @@ print('safe:  ', db.execute('SELECT email FROM users WHERE email=? AND pw=?', (e
 <section id="bh-practice" data-phase="resume" data-part="Resume 3: Behavioural interview (STAR)" data-title="Build your story bank">
 <p class="hi">Six true stories cover most questions.</p><div class="scroll"><table><tr><th>Story</th><th>Also answers</th></tr><tr><td>A serious defect</td><td>Attention to detail, communication</td></tr><tr><td>A tight deadline</td><td>Prioritising, risk</td></tr><tr><td>A disagreement</td><td>Teamwork, influence</td></tr><tr><td>A mistake</td><td>Ownership, learning</td></tr><tr><td>An improvement</td><td>Initiative</td></tr><tr><td>Helping someone</td><td>Leadership, mentoring</td></tr></table></div><ul><li>Write each in under 120 words</li><li>Say it aloud in 2 minutes</li><li>Use "I" for your actions and credit the team</li><li>Never invent numbers</li><li>Remove client names and confidential details</li></ul>
 </section>
+<section id="gc-git" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="Git for testers">
+<p class="hi">Git records the history of your test code and lets a team share it.</p><div class="def"><b>Git</b> is a version control tool. <b>GitHub, GitLab, Bitbucket and Azure Repos</b> are services that host Git repositories.</div><details class="lay"><summary>Explain it simply</summary><p>Git is like a save history for files: you can see who changed what, and go back.</p></details><div class="scroll"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Repository</td><td>Project folder with its history</td></tr><tr><td>Clone</td><td>Copy a repository to your machine</td></tr><tr><td>Branch</td><td>A separate line of work</td></tr><tr><td>Commit</td><td>A saved set of changes with a message</td></tr><tr><td>Push / pull</td><td>Send or receive commits</td></tr><tr><td>Pull request</td><td>Ask others to review before merging</td></tr><tr><td>Merge conflict</td><td>Two changes to the same place; a person decides</td></tr></table></div><h2>Daily commands</h2><pre>git clone &lt;url&gt;
+git switch -c feature/login-tests
+git status
+git diff
+git add tests/login.spec.ts
+git commit -m "Add login lockout test"
+git push -u origin feature/login-tests
+git switch main
+git pull</pre><p class="tip">Never commit passwords, tokens or customer data. Use a .gitignore file and secret storage.</p>
+</section>
+<section id="gc-lab" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="Practice: create and fix a merge conflict">
+<p class="hi">Run this in an empty folder with Git installed (on Windows, use Git Bash).</p><pre>mkdir git-practice &amp;&amp; cd git-practice
+git init -b main
+git config user.name "Practice Tester"
+git config user.email "tester@example.test"
+echo "login test" &gt; login.spec.txt
+git add login.spec.txt
+git commit -m "Add login test"
+git switch -c feature/lockout
+echo "lockout test" &gt;&gt; login.spec.txt
+git commit -am "Add lockout test"
+git switch main
+echo "logout test" &gt;&gt; login.spec.txt
+git commit -am "Add logout test"
+git merge feature/lockout      # stops with a conflict: this is expected</pre><h2>Your task</h2><p>Open login.spec.txt, resolve the conflict and finish the merge.</p><details><summary>Show solution</summary><p>The file contains &lt;&lt;&lt;&lt;&lt;&lt;&lt;, ======= and &gt;&gt;&gt;&gt;&gt;&gt;&gt; markers. Keep both test lines, delete the markers, then:</p><pre>git add login.spec.txt
+git commit -m "Merge lockout tests"
+git log --oneline --graph</pre></details><h2>More exercises</h2><details><summary>Undo changes in a file that is not committed</summary><p>git restore filename (this discards the changes permanently).</p></details><details><summary>Undo a commit that is already pushed</summary><p>git revert commit-id creates a new commit that reverses it, so shared history stays intact.</p></details>
+</section>
+<section id="gc-cicd" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="CI/CD and where testing fits">
+<p class="hi">Tests run automatically when code changes.</p><div class="def"><b>Continuous integration (CI)</b> builds and tests every change. <b>Continuous delivery</b> keeps it ready to release; <b>continuous deployment</b> releases automatically.</div><details class="lay"><summary>Explain it simply</summary><p>A factory line that checks each part as it arrives instead of checking everything at the end.</p></details><ol class="flow"><li><b>Commit or pull request</b></li><li><b>Build</b></li><li><b>Unit tests and code checks</b></li><li><b>Deploy to test environment</b></li><li><b>API and smoke tests</b></li><li><b>Regression</b>Often nightly.</li><li><b>Approve and deploy</b></li><li><b>Production smoke test and monitoring</b></li></ol><div class="scroll"><table><tr><th>Trigger</th><th>Run</th></tr><tr><td>Every pull request</td><td>Fast checks: unit, API, smoke</td></tr><tr><td>Nightly</td><td>Full regression</td></tr><tr><td>Before release</td><td>Regression, performance, security scans</td></tr></table></div><ul><li>Keep pipeline tests fast and independent</li><li>Fix or isolate flaky tests; do not just rerun until green</li><li>Publish reports, screenshots and traces</li><li>Store secrets in the pipeline, never in the code</li></ul>
+</section>
+<section id="gc-actions" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="GitHub Actions example">
+<p class="hi">A pipeline file that runs Playwright tests.</p><p>Save as <code>.github/workflows/tests.yml</code>. Check the latest action versions before use.</p><pre>name: Playwright tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/</pre><p><a href="https://playwright.dev/docs/ci-intro" target="_blank" rel="noopener">Playwright: setting up CI</a></p>
+</section>
+<section id="gc-jenkins" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="Jenkins for testers">
+<p class="hi">A widely used automation server.</p><div class="scroll"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Job or project</td><td>A task Jenkins runs</td></tr><tr><td>Pipeline</td><td>Steps written as code</td></tr><tr><td>Jenkinsfile</td><td>File holding the pipeline</td></tr><tr><td>Stage</td><td>A named group of steps</td></tr><tr><td>Agent</td><td>Machine that does the work</td></tr><tr><td>Build trigger</td><td>What starts it: push, timer or person</td></tr></table></div><h2>Example Jenkinsfile</h2><pre>pipeline {
+  agent any
+  triggers { cron('H 2 * * *') }
+  stages {
+    stage('Install') { steps { sh 'npm ci &amp;&amp; npx playwright install' } }
+    stage('Test')    { steps { sh 'npx playwright test' } }
+  }
+  post {
+    always { archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true }
+  }
+}</pre><h2>When a build fails</h2><ol class="flow"><li><b>Open Console Output</b></li><li><b>Find the first real error</b></li><li><b>Classify</b>Defect, test problem, data or environment.</li><li><b>Reproduce locally</b></li><li><b>Raise or fix and rerun</b></li></ol>
+</section>
+<section id="gc-interview" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="Git and CI interview questions">
+<p class="hi">Answer in your own words first, then select to compare.</p><details><summary>git fetch or git pull?</summary><p>Fetch downloads changes only; pull downloads and merges them.</p></details><details><summary>merge or rebase?</summary><p>Merge keeps both histories with a merge commit; rebase replays your commits on top. Avoid rebasing shared branches.</p></details><details><summary>How do you resolve a conflict?</summary><p>Read both changes, agree with the author if unsure, edit, run the tests, then commit.</p></details><details><summary>Which tests run on each pull request?</summary><p>Fast, stable ones: unit, API and smoke. Longer suites run nightly.</p></details><details><summary>A test passes locally but fails in Jenkins. Why?</summary><p>Different environment, data, browser version, time zone, speed or missing secret. Compare logs and traces.</p></details><details><summary>How do you handle secrets in a pipeline?</summary><p>Use the tool's credential store and keep them out of code and logs.</p></details>
+</section>
+<section id="mq-45" data-phase="auto" data-part="Automation 7: Git, CI/CD and Jenkins" data-title="Module quiz: Git, CI/CD and Jenkins">
+<p class="hi">32 questions, shuffled on every attempt.</p><template class="bank">Git=Version control tool
+Repository=Project folder with its history
+Clone=Copy a repository to your machine
+Branch=Separate line of work
+Commit=Saved set of changes with a message
+Push=Send commits to the server
+Pull=Fetch and merge commits from the server
+Fetch=Download changes without merging
+Pull request=Review step before merging
+Merge conflict=Clashing changes needing a decision
+git status=Shows changed and staged files
+git diff=Shows line by line changes
+git add=Stages changes for commit
+git switch -c=Creates and moves to a new branch
+git revert=New commit that reverses an earlier one
+git restore=Discards uncommitted changes in a file
+.gitignore=Lists files Git should not track
+Continuous integration=Build and test every change
+Continuous delivery=Keep software ready to release
+Continuous deployment=Release automatically
+Pipeline=Automated sequence of steps
+Stage=Named group of pipeline steps
+Agent=Machine that runs pipeline work
+Jenkinsfile=File holding a Jenkins pipeline
+GitHub Actions=Automation built into GitHub
+Workflow file=YAML describing an Actions run
+Build trigger=Event that starts a run
+Console Output=Jenkins log of a build
+Artifact=File saved from a pipeline run
+Secret store=Safe place for passwords used by pipelines
+Flaky test=Passes and fails without a code change
+Nightly run=Scheduled full test suite</template><div class="mq"></div>
+</section>
+<section id="dt-intro" data-phase="manual" data-part="Module 12: Browser DevTools" data-title="DevTools: what a tester looks at">
+<p class="hi">Press F12, or right-click and choose Inspect.</p><div class="def"><b>Developer tools (DevTools)</b> are built into the browser and show what the page is really doing.</div><details class="lay"><summary>Explain it simply</summary><p>Like opening the bonnet of a car to see why the warning light is on.</p></details><div class="scroll"><table><tr><th>Panel</th><th>Use it to</th></tr><tr><td>Elements</td><td>Inspect HTML and CSS, try a locator</td></tr><tr><td>Console</td><td>See script errors</td></tr><tr><td>Network</td><td>See requests, status codes and response times</td></tr><tr><td>Application (Storage in some browsers)</td><td>View cookies and local storage</td></tr><tr><td>Device toolbar</td><td>Check mobile screen sizes</td></tr><tr><td>Lighthouse (Chromium browsers)</td><td>Quick performance and accessibility audit</td></tr></table></div>
+</section>
+<section id="dt-network" data-phase="manual" data-part="Module 12: Browser DevTools" data-title="Network panel: front end or back end?">
+<p class="hi">The fastest way to find where a defect is.</p><ol class="flow"><li><b>Open Network, then repeat the steps</b></li><li><b>Find the request</b></li><li><b>Check the request sent</b>URL, method, payload.</li><li><b>Check the response</b>Status and body.</li><li><b>Decide</b>Where the data first goes wrong.</li></ol><div class="scroll"><table><tr><th>What you see</th><th>Likely area</th></tr><tr><td>No request is sent</td><td>Front end</td></tr><tr><td>Wrong data is sent</td><td>Front end</td></tr><tr><td>Correct request, 500 status</td><td>Back end</td></tr><tr><td>Correct response, screen wrong</td><td>Front end</td></tr><tr><td>401 or 403</td><td>Login or permissions</td></tr><tr><td>Very slow response</td><td>Server, database or network</td></tr></table></div><div class="ex"><b>Example:</b> the basket shows £0. The response contains "total": 45. The server is right, so the defect is in the page. Attach a screenshot of the response.</div><details class="lay"><summary>Explain it simply</summary><p>The kitchen cooked the right dish but the waiter brought the wrong plate.</p></details><p class="tip">A HAR file can contain session cookies and personal data. Remove sensitive values before sharing.</p>
+</section>
+<section id="dt-tricks" data-phase="manual" data-part="Module 12: Browser DevTools" data-title="Console, storage and testing tricks">
+<p class="hi">Simple actions that find real defects.</p><div class="scroll"><table><tr><th>Trick</th><th>How</th><th>Finds</th></tr><tr><td>Slow network</td><td>Network panel, throttling</td><td>Missing loaders, double submit</td></tr><tr><td>Offline</td><td>Network panel, Offline</td><td>Poor error handling</td></tr><tr><td>Block a request</td><td>Right-click the request</td><td>Behaviour when a service fails</td></tr><tr><td>Edit or delete a cookie</td><td>Application or Storage panel</td><td>Session handling</td></tr><tr><td>Remove a "disabled" attribute</td><td>Elements panel</td><td>Missing server-side checks</td></tr><tr><td>Disable cache</td><td>Network panel</td><td>Stale file problems</td></tr></table></div><h2>Console one-liners</h2><pre>$$('a').length                  // count links
+$x("//button[text()='Save']")   // test an XPath
+$$('img:not([alt])')            // images with no alt attribute</pre><p class="tip">Changes made in DevTools affect only your browser and disappear on reload.</p>
+</section>
+<section id="dt-practice" data-phase="manual" data-part="Module 12: Browser DevTools" data-title="DevTools exercises">
+<p class="hi">Use any test site or the practice page of this book.</p><details><summary>1. Find a request and its status code</summary><p>Open Network, reload, select the first request and read the status.</p></details><details><summary>2. A Save button does nothing. What do you check?</summary><p>Console for errors, then Network for whether a request is sent and what comes back.</p></details><details><summary>3. Test a double click on Submit with a slow network</summary><p>Turn on throttling, click twice, and check that only one request and one record are created.</p></details><details><summary>4. What should a defect report include from DevTools?</summary><p>Request URL and method, status, relevant response text, console error and time, with secrets removed.</p></details><details><summary>Interview: status 200 but the screen shows an error. Why?</summary><p>The body may carry an error message, or the page may be reading the response wrongly. Check the body.</p></details>
+</section>
+<section id="mq-46" data-phase="manual" data-part="Module 12: Browser DevTools" data-title="Module quiz: Browser DevTools">
+<p class="hi">31 questions, shuffled on every attempt.</p><template class="bank">DevTools=Browser tools for inspecting a page
+F12=Common key to open developer tools
+Elements panel=Shows HTML and CSS
+Console panel=Shows script errors and runs commands
+Network panel=Shows requests and responses
+Application panel=Shows cookies and stored data
+Device toolbar=Simulates screen sizes
+Lighthouse=Audit of performance and accessibility
+Status 200=Request succeeded
+Status 401=Not authenticated
+Status 403=Not allowed
+Status 404=Resource not found
+Status 500=Server error
+Payload=Data sent with a request
+Response body=Data returned by the server
+Headers=Extra information on requests and responses
+Throttling=Simulating a slow network
+Offline mode=Testing with no connection
+Request blocking=Simulating a failing service
+Disable cache=Forces fresh files to load
+HAR file=Exported record of network traffic
+Cookie=Small data a site stores in the browser
+Local storage=Browser data kept after closing
+Session storage=Browser data cleared with the tab
+XPath check=Using $x in the console
+CSS check=Using $$ in the console
+Console error=Script failure reported by the browser
+No request sent=Points to a front end problem
+Correct request with 500=Points to a back end problem
+Waterfall=Timeline of request loading
+Reload=Removes temporary page edits</template><div class="mq"></div>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Review a sample, enter your details and download your résumé as a PDF.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -4151,11 +4303,11 @@ function aiBotUI(){
  reset.onclick=()=>{turn=0;log.textContent=''};
 }
 const TRACKS={
- fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9','db:1 2','api:1 2','auto:basics','perf:1','sec:1 3','resume:1 2 3']],
- auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6','sec:1 2 3','resume:3']],
- sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6','sec:2','resume:3']],
+ fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9 12','db:1 2','api:1 2','auto:basics','perf:1','sec:1 3','resume:1 2 3']],
+ auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6 7','manual:12','sec:1 2 3','resume:3']],
+ sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6 7','manual:12','sec:2','resume:3']],
  ai:['AI testing',['ai:1 2 3 4 5']],
- lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10 11','auto:1 2 6','api:1 4','perf:1 3 5','a11y:1 4','sec:1 2 3','resume:3']]
+ lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10 11','auto:1 2 6 7','api:1 4','perf:1 3 5','a11y:1 4','sec:1 2 3','resume:3']]
 };
 const chapters=()=>[...document.querySelectorAll('#book section')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('template,.lay').forEach(t=>t.remove());
  return{id:s.id,ph:s.dataset.phase||'manual',part:s.dataset.part,title:s.dataset.title,words:c.textContent.split(/\s+/).length}});
