@@ -14,3 +14,11 @@ https://ss2381991-droid.github.io/Test_Strategy-/
 Needs Node.js, no packages: `node api-server.js`, then open http://localhost:3000/health.
 Import `api-collection.json` and `api-environment.json` into Postman and pick the "QA Practice local" environment.
 The server has 2 planted bugs to find.
+
+## AI testing
+
+The app has an **AI Testing** tab. Practice files:
+
+- `ai-bot.js`: a rule-based practice chatbot with planted flaws (no real AI, no network).
+- `ai-eval.js`: run `node ai-eval.js`. Several checks fail on purpose.
+- `promptfooconfig.yaml`: template for evaluating a real model (needs an API key; not run here).
