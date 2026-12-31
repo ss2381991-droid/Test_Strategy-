@@ -106,7 +106,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 </style>
 </head>
 <body>
-<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-plan">Roadmap</button><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-ai">AI Testing</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume</button></div></header>
+<header><div class="bar pad"><button id="tocBtn">Index</button><input id="q" type="search" placeholder="Search the whole book" aria-label="Search the whole book"><button id="theme" aria-label="Switch light or dark mode">Dark</button><button id="size" aria-label="Change text size">A±</button></div><div class="tabs pad"><button id="ph-plan">Roadmap</button><button id="ph-manual">Manual &amp; Functional</button><button id="ph-auto">Automation</button><button id="ph-api">API &amp; Postman</button><button id="ph-ai">AI Testing</button><button id="ph-sec">Security</button><button id="ph-perf">Performance</button><button id="ph-mobile">Mobile</button><button id="ph-db">Database &amp; SQL</button><button id="ph-a11y">Accessibility</button><button id="ph-resume">Resume &amp; Interview</button></div></header>
 <div class="wrap pad"><nav id="toc" aria-label="Index"></nav><main><div id="results" aria-live="polite"></div><div class="pager top"><button id="prev2">← Previous</button><button id="next2">Next →</button></div><article id="page"></article><div class="pager"><button id="prev">← Previous</button><button id="done">Mark as read</button><button id="next">Next →</button></div></main></div>
 <div id="book" hidden>
 <section id="start" data-part="Start here" data-title="How to use this book">
@@ -3899,6 +3899,121 @@ npx promptfoo@latest view</pre><p><a href="https://github.com/ss2381991-droid/Te
 <section id="ai-interview" data-phase="ai" data-part="AI 5: Practice and interview" data-title="AI testing interview questions">
 <p class="hi">Answer in your own words first, then select to compare.</p><details><summary>How do you use AI in testing?</summary><p>Give a real example: what you asked, what it produced, what you corrected and what you never share with it.</p></details><details><summary>How do you test a chatbot when answers vary?</summary><p>Check facts and qualities instead of exact text, use a golden set, run several times and compare the pass rate with an agreed threshold.</p></details><details><summary>What is a hallucination and how do you test for it?</summary><p>A confident made-up answer. Ask about things outside the sources and verify every claim.</p></details><details><summary>Precision or recall?</summary><p>It depends on the costlier mistake: recall when missing cases is worse, precision when false alarms are worse.</p></details><details><summary>What is prompt injection?</summary><p>Input that overrides the intended instructions, directly or hidden in a document.</p></details><details><summary>How do you test for bias?</summary><p>Change only the protected attribute and compare outcomes over many cases.</p></details><details><summary>Will AI replace testers?</summary><p>It speeds up drafting. People still own risk, judgement, domain knowledge and accountability.</p></details><details><summary>What would you test in a RAG system?</summary><p>Retrieval, faithfulness, relevance, freshness and access control.</p></details><details><summary>What are the risks of AI generated tests?</summary><p>Wrong assumptions, weak assertions, duplicates and false confidence.</p></details><details><summary>How would you regression test a model upgrade?</summary><p>Run the golden set on both versions, compare pass rates, cost and speed, and review the differences.</p></details>
 </section>
+<section id="sc-start" data-phase="sec" data-part="Start here" data-title="Security testing: start here">
+<p class="hi">Security testing checks that only the right people can see and do the right things.</p><ol class="flow"><li><b>Foundations</b>Words and types.</li><li><b>What to test</b>Login, access, input, Salesforce.</li><li><b>Practise</b>Safe exercises.</li></ol><p class="tip">Test only systems you own or have written permission to test. Unauthorised testing is illegal.</p>
+</section>
+<section id="sc-basics" data-phase="sec" data-part="Security 1: Foundations" data-title="Core ideas of security testing">
+<p class="hi">Confidentiality, integrity and availability.</p><div class="def"><b>Security testing</b> looks for weaknesses that could let someone read, change or block data and services they should not.</div><details class="lay"><summary>Explain it simply</summary><p>You check that the doors, windows and cupboards of a house are locked, and that each key opens only what it should.</p></details><div class="scroll"><table><tr><th>Goal</th><th>Meaning</th><th>Broken when</th></tr><tr><td>Confidentiality</td><td>Only allowed people can see it</td><td>A user reads another customer's order</td></tr><tr><td>Integrity</td><td>Data is not changed wrongly</td><td>A user edits the price before paying</td></tr><tr><td>Availability</td><td>It works when needed</td><td>Repeated requests bring the site down</td></tr></table></div><div class="scroll"><table><tr><th>Term</th><th>Plain meaning</th></tr><tr><td>Authentication</td><td>Proving who you are</td></tr><tr><td>Authorisation</td><td>What you are allowed to do</td></tr><tr><td>Vulnerability</td><td>A weakness</td></tr><tr><td>Threat</td><td>Someone or something that could use it</td></tr><tr><td>Risk</td><td>Chance and impact of harm</td></tr><tr><td>Encryption</td><td>Scrambling data so only key holders can read it</td></tr><tr><td>Hashing</td><td>One-way fingerprint, used for stored passwords</td></tr></table></div>
+</section>
+<section id="sc-types" data-phase="sec" data-part="Security 1: Foundations" data-title="Types of security testing">
+<p class="hi">Different activities find different problems.</p><div class="scroll"><table><tr><th>Type</th><th>What it does</th><th>Usually done by</th></tr><tr><td>Functional security testing</td><td>Checks login, roles and rules</td><td>Testers</td></tr><tr><td>Vulnerability scan</td><td>Tool looks for known weaknesses</td><td>Testers or security team</td></tr><tr><td>SAST</td><td>Reads source code</td><td>Developers, pipeline</td></tr><tr><td>DAST</td><td>Attacks the running application</td><td>Security testers, pipeline</td></tr><tr><td>SCA (dependency scan)</td><td>Finds vulnerable libraries</td><td>Pipeline</td></tr><tr><td>Penetration test</td><td>Skilled people try to break in</td><td>Authorised specialists</td></tr></table></div><div class="scroll"><table><tr><th>Tool</th><th>Use</th></tr><tr><td>Browser DevTools</td><td>Look at requests, cookies, storage</td></tr><tr><td>Postman</td><td>Call APIs with different users</td></tr><tr><td>OWASP ZAP</td><td>Free web scanner and proxy</td></tr><tr><td>Burp Suite Community</td><td>Intercept and change requests</td></tr></table></div>
+</section>
+<section id="sc-owasp" data-phase="sec" data-part="Security 1: Foundations" data-title="OWASP Top 10:2025 for testers">
+<p class="hi">The ten most important web application risks.</p><div class="scroll"><table><tr><th>Risk</th><th>A tester can</th></tr><tr><td>A01 Broken Access Control</td><td>Open another user's record by changing an ID</td></tr><tr><td>A02 Security Misconfiguration</td><td>Look for default passwords and detailed error pages</td></tr><tr><td>A03 Software Supply Chain Failures</td><td>Ask how libraries are checked and updated</td></tr><tr><td>A04 Cryptographic Failures</td><td>Check HTTPS and that secrets are not readable</td></tr><tr><td>A05 Injection</td><td>Try quotes and script text in inputs</td></tr><tr><td>A06 Insecure Design</td><td>Question the rules: can a coupon be reused?</td></tr><tr><td>A07 Authentication Failures</td><td>Check lockout, reset and session expiry</td></tr><tr><td>A08 Software or Data Integrity Failures</td><td>Check uploads and updates are verified</td></tr><tr><td>A09 Security Logging and Alerting Failures</td><td>Are failed logins recorded and noticed?</td></tr><tr><td>A10 Mishandling of Exceptional Conditions</td><td>Force errors and timeouts; does it fail safely?</td></tr></table></div><p><a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/" target="_blank" rel="noopener">OWASP Top 10:2025</a></p>
+</section>
+<section id="mq-43" data-phase="sec" data-part="Security 1: Foundations" data-title="Module quiz: Foundations">
+<p class="hi">31 questions, shuffled on every attempt.</p><template class="bank">Confidentiality=Only allowed people can see data
+Integrity=Data is not changed wrongly
+Availability=Service works when needed
+Authentication=Proving who you are
+Authorisation=Deciding what you may do
+Vulnerability=A weakness that can be used
+Threat=Something that could exploit a weakness
+Risk=Likelihood and impact of harm
+Encryption=Scrambling data that a key can restore
+Hashing=One-way fingerprint of data
+SAST=Analysing source code for weaknesses
+DAST=Testing the running application for weaknesses
+SCA=Checking libraries for known weaknesses
+Penetration test=Authorised attempt to break in
+Vulnerability scan=Automated search for known issues
+OWASP=Community publishing web security guidance
+OWASP ZAP=Free web security scanner and proxy
+Burp Suite=Tool to intercept and change requests
+Broken access control=Users doing things they should not
+Security misconfiguration=Unsafe settings such as default passwords
+Supply chain failure=Risk from third-party components
+Cryptographic failure=Sensitive data poorly protected
+Injection=Input treated as a command
+Insecure design=Weakness in the rules themselves
+Authentication failure=Weak login or session handling
+Integrity failure=Unverified code or data is trusted
+Logging and alerting failure=Attacks go unrecorded or unnoticed
+Exceptional conditions=Errors the system must handle safely
+MFA=Login needing a second proof
+HTTPS=Encrypted web connection
+Least privilege=Give only the access needed</template><div class="mq"></div>
+</section>
+<section id="sc-login" data-phase="sec" data-part="Security 2: What to test" data-title="Login, password and session checklist">
+<p class="hi">The most common place for security defects.</p><ul><li>Wrong password and unknown email give the same message</li><li>Account locks or slows after repeated failures</li><li>Password is masked and never appears in the URL</li><li>Reset link expires and works only once</li><li>Logout ends the session; Back button shows nothing private</li><li>Session times out after inactivity</li><li>Session cookie has Secure, HttpOnly and SameSite settings</li><li>Multi-factor cannot be skipped by opening a later page directly</li></ul><div class="ex"><b>Example:</b> "No account exists for this email" tells an attacker which emails are registered. Better: "Email or password is incorrect".</div><details class="lay"><summary>Explain it simply</summary><p>Do not tell a stranger which half of the guess was right.</p></details>
+</section>
+<section id="sc-access" data-phase="sec" data-part="Security 2: What to test" data-title="Access control testing">
+<p class="hi">Try to do what your role should not.</p><div class="def"><b>Insecure direct object reference (IDOR)</b> is when changing an identifier gives access to someone else's data.</div><details class="lay"><summary>Explain it simply</summary><p>Your hotel key for room 101 also opens room 102.</p></details><h2>Method</h2><ol class="flow"><li><b>List roles</b></li><li><b>List actions and data</b></li><li><b>Make a matrix of who may do what</b></li><li><b>Test the allowed cases</b></li><li><b>Test every forbidden case</b>Screen and API both.</li></ol><div class="scroll"><table><tr><th>Action</th><th>Customer</th><th>Agent</th><th>Admin</th></tr><tr><td>View own order</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>View another customer's order</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Refund</td><td>No</td><td>Up to a limit</td><td>Yes</td></tr><tr><td>Delete user</td><td>No</td><td>No</td><td>Yes</td></tr></table></div><p class="tip">A hidden button is not security. Call the URL or API directly as the lower role.</p>
+</section>
+<section id="sc-input" data-phase="sec" data-part="Security 2: What to test" data-title="Input testing: injection and script">
+<p class="hi">Input must be treated as data, never as a command.</p><div class="def"><b>SQL injection</b> happens when typed text becomes part of a database command. <b>Cross-site scripting (XSS)</b> happens when typed text runs as script in another user's browser.</div><details class="lay"><summary>Explain it simply</summary><p>The system reads your answer on a form as an instruction and obeys it.</p></details><div class="scroll"><table><tr><th>Safe test input</th><th>Watch for</th></tr><tr><td>' (single quote)</td><td>Database error message</td></tr><tr><td>' OR '1'='1</td><td>Login or search returning everything</td></tr><tr><td><b>bold</b></td><td>Text shown in bold instead of as typed</td></tr><tr><td><script>alert(1)</script></td><td>A pop-up appears</td></tr><tr><td>Very long text</td><td>Crash or stack trace</td></tr><tr><td>File named test.html or .exe</td><td>Upload accepted</td></tr></table></div><p class="tip">Use harmless inputs like these, on test environments you are allowed to test.</p>
+</section>
+<section id="sc-salesforce" data-phase="sec" data-part="Security 2: What to test" data-title="Security testing in Salesforce">
+<p class="hi">Test as each user type, not as admin.</p><div class="scroll"><table><tr><th>Layer</th><th>Check</th></tr><tr><td>Org access</td><td>Login hours, IP ranges, multi-factor</td></tr><tr><td>Object</td><td>Profile and permission set: create, read, edit, delete</td></tr><tr><td>Field</td><td>Field-level security, also in reports and the API</td></tr><tr><td>Record</td><td>Organisation-wide defaults, role hierarchy, sharing rules</td></tr><tr><td>Code</td><td>Custom pages and Apex respect the user's permissions</td></tr><tr><td>Guest and portal</td><td>What an unauthenticated or external user can reach</td></tr></table></div><div class="ex"><b>Example:</b> the salary field is hidden on the page layout but a user can still add it to a report. Page layout is not security; field-level security is.</div><details class="lay"><summary>Explain it simply</summary><p>Hiding a paper under another does not lock it away.</p></details>
+</section>
+<section id="mq-44" data-phase="sec" data-part="Security 2: What to test" data-title="Module quiz: What to test">
+<p class="hi">31 questions, shuffled on every attempt.</p><template class="bank">IDOR=Changing an ID to reach another user's data
+SQL injection=Input becomes part of a database command
+Cross-site scripting=Input runs as script in a browser
+Parameterised query=Keeps input separate from the command
+Session=Period during which a login stays valid
+Session timeout=Login ends after inactivity
+Account lockout=Blocking after repeated failures
+HttpOnly=Cookie hidden from page scripts
+Secure flag=Cookie sent only over HTTPS
+SameSite=Cookie setting limiting cross-site sending
+Reset link=Should expire and work only once
+Generic login error=Does not reveal which field was wrong
+Access matrix=Table of roles against actions
+Negative access test=Trying a forbidden action
+Direct URL test=Opening a page without using the menu
+Hidden button=Not a security control
+Stack trace=Internal detail that should not reach users
+File upload check=Refusing unsafe file types
+Input validation=Accepting only expected values
+Output encoding=Showing input as text, not code
+Profile=Salesforce baseline of user permissions
+Permission set=Adds permissions to selected users
+Field-level security=Controls who sees or edits a field
+Page layout=Arranges fields but does not secure them
+Organisation-wide defaults=Baseline record access in Salesforce
+Role hierarchy=Lets managers see records below them
+Sharing rule=Opens records to more users
+Guest user=Visitor who has not logged in
+Test environment=Where security checks should be run
+Written permission=Needed before testing someone's system
+Masking=Hiding secrets inside a defect report</template><div class="mq"></div>
+</section>
+<section id="sc-practice" data-phase="sec" data-part="Security 3: Practice and interview" data-title="Practice: find the security defects">
+<p class="hi">Think first, then open the answer.</p><h2>Exercise 1: why does this log in without a password?</h2><pre>query = "SELECT * FROM users WHERE email='" + email + "' AND pw='" + pw + "'"
+
+email: admin@shop.test
+pw:    ' OR '1'='1</pre><details><summary>Show solution</summary><p>The command becomes ... AND pw='' OR '1'='1'. The last part is always true, so rows are returned. Fix: parameterised queries. Passwords should also be stored hashed, never compared as plain text.</p></details><h2>Run it yourself (Python, in memory)</h2><pre>import sqlite3
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE users(email TEXT, pw TEXT)')
+db.execute("INSERT INTO users VALUES('admin@shop.test','S3cret!')")
+email, pw = 'admin@shop.test', "' OR '1'='1"
+unsafe = "SELECT email FROM users WHERE email='" + email + "' AND pw='" + pw + "'"
+print('unsafe:', db.execute(unsafe).fetchall())
+print('safe:  ', db.execute('SELECT email FROM users WHERE email=? AND pw=?', (email, pw)).fetchall())</pre><p>Output: the unsafe query returns the admin row; the safe query returns nothing.</p><h2>Exercise 2</h2><p>Your order page is /orders/5001. What do you try?</p><details><summary>Show solution</summary><p>While logged in as a second test user, open /orders/5001 and call the matching API. Expected: access refused and nothing revealed.</p></details><h2>Exercise 3</h2><p>After logout you press Back and see the account page. Is it a defect?</p><details><summary>Show solution</summary><p>Yes if private data is shown, especially on a shared computer. Check whether actions still work or only a cached page appears, and report which.</p></details><h2>Exercise 4</h2><p>Write a report for "password visible in the server log".</p><details><summary>Show model</summary><p>Title, environment, steps, where the log is, expected (never logged), actual, impact, severity critical. Mask the real value in the report and share it only through the approved private channel.</p></details>
+</section>
+<section id="sc-interview" data-phase="sec" data-part="Security 3: Practice and interview" data-title="Security testing interview questions">
+<p class="hi">Answer in your own words first, then select to compare.</p><details><summary>Authentication or authorisation?</summary><p>Authentication proves who you are; authorisation decides what you may do.</p></details><details><summary>How would you test a login page for security?</summary><p>Error messages, lockout, password handling, reset link, session expiry, logout, cookie settings and injection inputs.</p></details><details><summary>What is IDOR?</summary><p>Accessing another user's data by changing an identifier. Test with two users on screen and API.</p></details><details><summary>How do you prevent SQL injection?</summary><p>Developers use parameterised queries and validate input; testers verify with safe inputs.</p></details><details><summary>Vulnerability scan or penetration test?</summary><p>A scan is automated and finds known issues; a penetration test is authorised people trying to exploit them.</p></details><details><summary>How do you test Salesforce security?</summary><p>Log in as each profile and check object, field and record access, including reports and the API.</p></details>
+</section>
+<section id="bh-star" data-phase="resume" data-part="Resume 3: Behavioural interview (STAR)" data-title="The STAR method">
+<p class="hi">Tell a short true story with a clear result.</p><div class="def"><b>STAR</b> stands for Situation, Task, Action, Result.</div><details class="lay"><summary>Explain it simply</summary><p>Say what was happening, what you had to do, what you did, and how it ended.</p></details><div class="scroll"><table><tr><th>Part</th><th>Say</th><th>Share of time</th></tr><tr><td>Situation</td><td>Where and when, two sentences</td><td>10%</td></tr><tr><td>Task</td><td>Your responsibility</td><td>10%</td></tr><tr><td>Action</td><td>What <b>you</b> did, step by step</td><td>60%</td></tr><tr><td>Result</td><td>Outcome, numbers if true, what you learned</td><td>20%</td></tr></table></div><div class="ex"><b>Sample answer (replace with your own real experience): "Tell me about a tight deadline."</b><br><br><b>S:</b> A release date moved forward by three days.<br><b>T:</b> I had to tell the team what we could safely test.<br><b>A:</b> I ranked features by business risk with the product owner, ran the highest first, shared a daily status and listed what we would not test.<br><b>R:</b> We released on time, the untested items were accepted in writing, and we tested them the following week.</div><details class="lay"><summary>Explain it simply</summary><p>A clear story with your own actions is easier to believe than "I always handle pressure well".</p></details>
+</section>
+<section id="bh-questions" data-phase="resume" data-part="Resume 3: Behavioural interview (STAR)" data-title="Common behavioural questions with samples">
+<p class="hi">Each sample shows the shape, not words to memorise.</p><details><summary>Conflict with a developer over a defect</summary><p><b>S:</b> A developer rejected my defect as expected behaviour. <b>T:</b> Agree what was correct. <b>A:</b> I reproduced it, showed the acceptance criterion and asked the product owner to decide. <b>R:</b> It was fixed, and we added the rule to the story.</p></details><details><summary>A defect you missed</summary><p><b>S:</b> A date defect reached production. <b>T:</b> Fix it and stop a repeat. <b>A:</b> I owned my part, helped verify the fix, and added month-end and leap-year cases to regression. <b>R:</b> Say what really changed afterwards.</p></details><details><summary>Pressure to sign off</summary><p>Show that you report facts and risks, offer options, and let the accountable person decide in writing. Never claim testing you did not do.</p></details><details><summary>Helping a struggling colleague</summary><p>Describe how you found the gap, paired with them, set small goals and what they could do afterwards.</p></details><details><summary>Improving a process</summary><p>Name the problem, the measure before, what you changed and the measure after.</p></details><details><summary>Disagreeing with your manager</summary><p>Show that you raised it privately with evidence, then supported the final decision.</p></details><h2>Other questions to prepare</h2><ul><li>Why do you want this role?</li><li>A time you learned a new tool quickly</li><li>An unclear requirement</li><li>Several priorities at once</li><li>Feedback you found hard to hear</li></ul>
+</section>
+<section id="bh-practice" data-phase="resume" data-part="Resume 3: Behavioural interview (STAR)" data-title="Build your story bank">
+<p class="hi">Six true stories cover most questions.</p><div class="scroll"><table><tr><th>Story</th><th>Also answers</th></tr><tr><td>A serious defect</td><td>Attention to detail, communication</td></tr><tr><td>A tight deadline</td><td>Prioritising, risk</td></tr><tr><td>A disagreement</td><td>Teamwork, influence</td></tr><tr><td>A mistake</td><td>Ownership, learning</td></tr><tr><td>An improvement</td><td>Initiative</td></tr><tr><td>Helping someone</td><td>Leadership, mentoring</td></tr></table></div><ul><li>Write each in under 120 words</li><li>Say it aloud in 2 minutes</li><li>Use "I" for your actions and credit the team</li><li>Never invent numbers</li><li>Remove client names and confidential details</li></ul>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Review a sample, enter your details and download your résumé as a PDF.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -3936,7 +4051,7 @@ const $=id=>document.getElementById(id);
 const ch=[...document.querySelectorAll('#book>section')];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['plan','manual','auto','api','ai','perf','mobile','db','a11y','resume'];
+const PH=['plan','manual','auto','api','ai','sec','perf','mobile','db','a11y','resume'];
 const ph=s=>s.dataset.phase||'manual';
 const list=()=>ch.filter(s=>ph(s)===ph(ch[cur]));
 let read=load('th-read',[]),cur=0,size=load('th-size',17);
@@ -3974,7 +4089,7 @@ $('q').addEventListener('input',()=>{
  const hits=index.map((e,i)=>{const low=e.text.toLowerCase();return{i,e,at:low.indexOf(t),n:low.split(t).length-1,title:e.s.dataset.title.toLowerCase().includes(t)}}).filter(h=>h.at>=0).sort((a,b)=>b.title-a.title||b.n-a.n);
  if(!hits.length){box.textContent='No match for "'+t+'". Try a shorter word, such as "regression" or "defect".';return}
  hits.forEach(h=>{const b=document.createElement('button'),a=Math.max(0,h.at-50),x=h.e.text;
- b.innerHTML='<b>'+({ai:'AI Testing',plan:'Roadmap',api:'API',manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
+ b.innerHTML='<b>'+({sec:'Security',ai:'AI Testing',plan:'Roadmap',api:'API',manual:'Functional',perf:'Performance',mobile:'Mobile',db:'Database',auto:'Automation',a11y:'Accessibility',resume:'Resume'})[ph(h.e.s)]+': '+''+esc(h.e.s.dataset.title)+'</b><small>…'+esc(x.slice(a,h.at))+'<mark>'+esc(x.slice(h.at,h.at+t.length))+'</mark>'+esc(x.slice(h.at+t.length,h.at+t.length+70))+'… ('+h.n+' match'+(h.n>1?'es':'')+')</small>';
  b.onclick=()=>{try{history.replaceState(null,"","#"+h.e.s.id)}catch(e){}show(h.i,t)};box.appendChild(b)});
 });
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('q').value='';go(a.hash.slice(1))});
@@ -4036,11 +4151,11 @@ function aiBotUI(){
  reset.onclick=()=>{turn=0;log.textContent=''};
 }
 const TRACKS={
- fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9','db:1 2','api:1 2','auto:basics','perf:1','resume:1 2']],
- auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6']],
- sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6']],
+ fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9','db:1 2','api:1 2','auto:basics','perf:1','sec:1 3','resume:1 2 3']],
+ auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6','sec:1 2 3','resume:3']],
+ sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6','sec:2','resume:3']],
  ai:['AI testing',['ai:1 2 3 4 5']],
- lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10 11','auto:1 2 6','api:1 4','perf:1 3 5','a11y:1 4']]
+ lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10 11','auto:1 2 6','api:1 4','perf:1 3 5','a11y:1 4','sec:1 2 3','resume:3']]
 };
 const chapters=()=>[...document.querySelectorAll('#book section')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('template,.lay').forEach(t=>t.remove());
  return{id:s.id,ph:s.dataset.phase||'manual',part:s.dataset.part,title:s.dataset.title,words:c.textContent.split(/\s+/).length}});
@@ -4185,7 +4300,7 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 $('tocBtn').onclick=()=>{$('toc').classList.toggle('open');window.scrollTo(0,0)};
 const step=d=>go(list()[list().indexOf(ch[cur])+d].id);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('prev2').onclick=()=>step(-1);$('next2').onclick=()=>step(1);
-const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start',plan:'sp-start',ai:'ai-start'};
+const last={manual:'start',perf:'p-start',mobile:'mb-start',auto:'au-start',a11y:'ax-start',db:'db-start',resume:'rs-start',api:'api-start',plan:'sp-start',ai:'ai-start',sec:'sc-start'};
 PH.forEach(p=>$('ph-'+p).onclick=()=>{if(ph(ch[cur])!==p){last[ph(ch[cur])]=ch[cur].id;$('q').value='';go(last[p])}});
 $('done').onclick=()=>{const id=ch[cur].id;read=read.includes(id)?read.filter(x=>x!==id):[...read,id];save('th-read',read);$('done').textContent=read.includes(id)?'Read ✓':'Mark as read';toc()};
 $('size').onclick=()=>{size=size>=21?15:size+2;document.documentElement.style.setProperty('--fs',size+'px');save('th-size',size)};
