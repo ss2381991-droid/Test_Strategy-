@@ -4166,6 +4166,215 @@ Correct request with 500=Points to a back end problem
 Waterfall=Timeline of request loading
 Reload=Removes temporary page edits</template><div class="mq"></div>
 </section>
+<section id="se-intro" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="Selenium: what it is">
+<p class="hi">A long-established library for automating browsers.</p><div class="def"><b>Selenium WebDriver</b> controls a real browser from code. It supports Java, Python, C#, JavaScript and Ruby.</div><details class="lay"><summary>Explain it simply</summary><p>Your program acts like a user: it opens pages, types and clicks.</p></details><div class="scroll"><table><tr><th>Part</th><th>Purpose</th></tr><tr><td>WebDriver</td><td>Drives one browser</td></tr><tr><td>Selenium Grid</td><td>Runs tests on many machines and browsers</td></tr><tr><td>Selenium IDE</td><td>Record and replay in the browser</td></tr></table></div><div class="scroll"><table><tr><th>Point</th><th>Selenium</th><th>Playwright</th></tr><tr><td>Waiting</td><td>You add explicit waits</td><td>Waits automatically for actions</td></tr><tr><td>Test runner</td><td>Choose one, such as JUnit or TestNG</td><td>Built in for TypeScript</td></tr><tr><td>Often seen in</td><td>Existing Java projects</td><td>Newer projects</td></tr></table></div>
+</section>
+<section id="se-first" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="Selenium: locators, waits and a first test">
+<p class="hi">Java with JUnit 5.</p><div class="scroll"><table><tr><th>Locator</th><th>Example</th></tr><tr><td>By.id</td><td>By.id("email")</td></tr><tr><td>By.name</td><td>By.name("q")</td></tr><tr><td>By.cssSelector</td><td>By.cssSelector("[data-testid=count]")</td></tr><tr><td>By.xpath</td><td>By.xpath("//button[text()='Place order']")</td></tr><tr><td>By.linkText</td><td>By.linkText("Open help")</td></tr></table></div><h2>Test the practice shop</h2><pre>import org.junit.jupiter.api.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.*;
+import java.time.Duration;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class LoginTest {
+  WebDriver driver;
+  WebDriverWait wait;
+
+  @BeforeEach
+  void open() {
+    driver = new ChromeDriver();
+    wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    driver.get("https://ss2381991-droid.github.io/Test_Strategy-/practice.html");
+  }
+
+  @Test
+  void validUserSignsIn() {
+    driver.findElement(By.id("email")).sendKeys("qa@test.com");
+    driver.findElement(By.id("password")).sendKeys("Pass@123");
+    driver.findElement(By.id("signin")).click();
+    WebElement who = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(By.id("who")));
+    assertEquals("qa@test.com", who.getText());
+  }
+
+  @AfterEach
+  void close() { driver.quit(); }
+}</pre><h2>Set up</h2><ul><li>Install a JDK, Maven and Chrome</li><li>Add selenium-java and junit-jupiter to pom.xml, using current versions</li><li>Run mvn test</li></ul><p class="tip">Prefer explicit waits. Thread.sleep makes tests slow and unreliable.</p><p><a href="https://www.selenium.dev/documentation/" target="_blank" rel="noopener">Selenium documentation</a></p>
+</section>
+<section id="se-bdd" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="BDD, Gherkin and Cucumber">
+<p class="hi">Examples written in plain language that can run as tests.</p><div class="def"><b>Behaviour-driven development (BDD)</b> means business, developers and testers agree examples before building. <b>Gherkin</b> is the Given, When, Then format; <b>Cucumber</b> runs those files.</div><details class="lay"><summary>Explain it simply</summary><p>Write the story of what should happen in everyday words, then connect each sentence to code.</p></details><div class="scroll"><table><tr><th>Keyword</th><th>Meaning</th></tr><tr><td>Feature</td><td>The capability</td></tr><tr><td>Scenario</td><td>One example</td></tr><tr><td>Given</td><td>Starting state</td></tr><tr><td>When</td><td>Action</td></tr><tr><td>Then</td><td>Expected result</td></tr><tr><td>Background</td><td>Steps shared by all scenarios</td></tr><tr><td>Scenario Outline + Examples</td><td>Same steps with many data rows</td></tr><tr><td>Tags, such as @smoke</td><td>Choose which scenarios run</td></tr></table></div><pre>Feature: Sign in
+
+  @smoke
+  Scenario: Valid user
+    Given the user is on the sign in page
+    When the user signs in with "qa@test.com" and "Pass@123"
+    Then the message shows the user is signed in
+
+  Scenario Outline: Refused sign in
+    Given the user is on the sign in page
+    When the user signs in with "&lt;email&gt;" and "&lt;password&gt;"
+    Then the error "&lt;error&gt;" is shown
+
+    Examples:
+      | email           | password | error                          |
+      | qa@test.com     | wrong    | Email or password is incorrect |
+      | locked@test.com | any      | Account locked                 |</pre>
+</section>
+<section id="se-steps" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="Step definitions and runner">
+<p class="hi">Connect each sentence to Selenium code.</p><h2>Step definitions</h2><p>File LoginSteps.java, in the steps package under src/test/java.</p><pre>package steps;
+
+import io.cucumber.java.*;
+import io.cucumber.java.en.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class LoginSteps {
+  private WebDriver driver;
+
+  @Before public void start() { driver = new ChromeDriver(); }
+  @After  public void stop()  { driver.quit(); }
+
+  @Given("the user is on the sign in page")
+  public void onSignInPage() { driver.get("https://ss2381991-droid.github.io/Test_Strategy-/practice.html"); }
+
+  @When("the user signs in with {string} and {string}")
+  public void signIn(String email, String password) {
+    driver.findElement(By.id("email")).sendKeys(email);
+    driver.findElement(By.id("password")).sendKeys(password);
+    driver.findElement(By.id("signin")).click();
+  }
+
+  @Then("the message shows the user is signed in")
+  public void signedIn() {
+    assertEquals("qa@test.com", driver.findElement(By.id("who")).getText());
+  }
+
+  @Then("the error {string} is shown")
+  public void errorShown(String error) {
+    assertEquals(error, driver.findElement(By.id("loginmsg")).getText());
+  }
+}</pre><h2>Test runner</h2><p>File RunCucumberTest.java, under src/test/java.</p><pre>import org.junit.platform.suite.api.*;
+import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
+
+@Suite
+@IncludeEngines("cucumber")
+@SelectClasspathResource("features")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "steps")
+public class RunCucumberTest { }</pre><p>Put the feature file in src/test/resources/features. Add cucumber-java, cucumber-junit-platform-engine and junit-platform-suite.</p><p><a href="https://cucumber.io/docs/cucumber/" target="_blank" rel="noopener">Cucumber documentation</a></p>
+</section>
+<section id="se-practice" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="Practice, design and interview">
+<p class="hi">Exercises and common questions.</p><details><summary>Exercise 1: add a scenario for empty fields</summary><p>Sign in with "" and "". Expected error: Email and password are required.</p></details><details><summary>Exercise 2: move locators into a page object</summary><p>Create LoginPage with a signIn(email, password) method and call it from the steps.</p></details><details><summary>Exercise 3: the Load orders table appears late. How do you wait?</summary><p>Click the button, then wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("orders"))).</p></details><h2>Interview questions</h2><details><summary>Implicit or explicit wait?</summary><p>Implicit applies to every element search; explicit waits for a chosen condition. Avoid mixing them.</p></details><details><summary>What is StaleElementReferenceException?</summary><p>The stored element no longer belongs to the page. Find it again after the page updates.</p></details><details><summary>How do you handle an iframe?</summary><p>Switch into it with driver.switchTo().frame, then back with defaultContent.</p></details><details><summary>findElement or findElements?</summary><p>The first throws if nothing matches; the second returns an empty list.</p></details><details><summary>What makes a good Gherkin scenario?</summary><p>One behaviour, business language, no screen details and independent of other scenarios.</p></details><details><summary>Is BDD just writing feature files?</summary><p>No. Its value is the conversation that agrees examples before building.</p></details>
+</section>
+<section id="mq-47" data-phase="auto" data-part="Automation 8: Selenium and Cucumber" data-title="Module quiz: Selenium and Cucumber">
+<p class="hi">32 questions, shuffled on every attempt.</p><template class="bank">Selenium WebDriver=Controls a real browser from code
+Selenium Grid=Runs tests across many machines
+Selenium IDE=Record and replay browser extension
+By.id=Locates an element by its identifier
+By.cssSelector=Locates with a CSS pattern
+By.xpath=Locates with a path expression
+findElement=Returns one element or throws
+findElements=Returns a list that may be empty
+sendKeys=Types into an element
+driver.quit=Closes every window and ends the session
+driver.close=Closes the current window only
+Explicit wait=Waits for a chosen condition
+Implicit wait=Default wait for element searches
+Thread.sleep=Fixed pause to avoid
+StaleElementReferenceException=Stored element no longer on the page
+NoSuchElementException=Locator matched nothing
+switchTo().frame=Moves into an iframe
+Page object=Class holding a page's locators and actions
+BDD=Agreeing behaviour through examples
+Gherkin=Given When Then format
+Cucumber=Tool that runs Gherkin files
+Feature file=File containing scenarios
+Scenario=One concrete example of behaviour
+Given=Describes the starting state
+When=Describes the action
+Then=Describes the expected result
+Background=Steps shared by every scenario
+Scenario Outline=Scenario repeated with data rows
+Examples table=Data rows for an outline
+Step definition=Code behind a Gherkin step
+Hook=Code run before or after scenarios
+Tag=Label used to select scenarios</template><div class="mq"></div>
+</section>
+<section id="et-intro" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="ETL and data migration: the ideas">
+<p class="hi">Moving data without losing or changing its meaning.</p><div class="def"><b>ETL</b> means extract, transform, load: take data from a source, change it by agreed rules and load it into a target. <b>Data migration</b> moves data from an old system to a new one.</div><details class="lay"><summary>Explain it simply</summary><p>Moving house: everything must arrive, nothing twice, and items go in the right rooms.</p></details><div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Mapping document</td><td>Which source field goes to which target field, and the rule</td></tr><tr><td>Staging</td><td>Temporary area before loading</td></tr><tr><td>Reconciliation</td><td>Proving source and target agree</td></tr><tr><td>Reject file</td><td>Records that failed to load, with reasons</td></tr><tr><td>Full load / delta load</td><td>Everything, or only changes</td></tr><tr><td>Cut-over</td><td>Switching to the new system</td></tr><tr><td>Rollback</td><td>Returning to the old state</td></tr></table></div><ol class="flow"><li><b>Read and question the mapping</b></li><li><b>Profile source data</b>Blanks, formats, duplicates.</li><li><b>Trial migrations</b>Several rehearsals.</li><li><b>Reconcile</b></li><li><b>Business checks</b></li><li><b>Cut-over and verify</b></li></ol>
+</section>
+<section id="et-setup" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="Practice migration: setup">
+<p class="hi">Five source customers and a faulty target.</p><p>Run this script in any SQLite practice tool. The target has planted defects.</p><pre>CREATE TABLE src_customer(id INTEGER, full_name TEXT, email TEXT, country TEXT, dob TEXT, balance NUMERIC);
+CREATE TABLE tgt_customer(customer_id INTEGER, first_name TEXT, last_name TEXT, email TEXT, country_code TEXT, dob TEXT, balance NUMERIC);
+INSERT INTO src_customer VALUES
+ (1,'Asha Rao','ASHA@MAIL.TEST','United Kingdom','1990-04-02',120.50),
+ (2,'Ben Cole','ben@mail.test','India','1985-12-11',0),
+ (3,'Carla Diaz','carla@mail.test','United Kingdom','2000-01-31',75.25),
+ (4,'Dev Shah','dev@mail.test','India','1979-07-19',300),
+ (5,'Emma Stone','emma@mail.test','United Kingdom','1995-03-05',45.10);
+INSERT INTO tgt_customer VALUES
+ (1,'Asha','Rao','asha@mail.test','GB','1990-04-02',120.50),
+ (2,'Ben','Cole','ben@mail.test','IN','1985-11-12',0),
+ (3,'Carla','Diaz','carla@mail.test','UK','2000-01-31',75.25),
+ (4,'Dev','Shah','dev@mail.test','IN','1979-07-19',300),
+ (4,'Dev','Shah','dev@mail.test','IN','1979-07-19',300);</pre><h2>Mapping rules</h2><ul><li>id goes to customer_id</li><li>full_name splits into first_name and last_name</li><li>email is stored in lower case</li><li>United Kingdom becomes GB; India becomes IN</li><li>dob and balance are unchanged</li></ul>
+</section>
+<section id="et-queries" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="Practice migration: find the defects">
+<p class="hi">Write each query yourself first.</p><h2>1. Row counts</h2><p>Do both sides have the same number of rows?</p><details><summary>Show query and result</summary><pre>SELECT (SELECT COUNT(*) FROM src_customer) AS source_rows,
+       (SELECT COUNT(*) FROM tgt_customer) AS target_rows;</pre><div class="scroll"><table><tr><th>source_rows</th><th>target_rows</th></tr><tr><td>5</td><td>5</td></tr></table></div><p>Counts match here, yet the data is still wrong. Counts alone are not enough.</p></details><h2>2. Missing records</h2><p>Which source customers did not arrive?</p><details><summary>Show query and result</summary><pre>SELECT id, full_name FROM src_customer
+WHERE id NOT IN (SELECT customer_id FROM tgt_customer);</pre><div class="scroll"><table><tr><th>id</th><th>full_name</th></tr><tr><td>5</td><td>Emma Stone</td></tr></table></div><p>Customer 5 is missing.</p></details><h2>3. Duplicates</h2><p>Which IDs appear more than once?</p><details><summary>Show query and result</summary><pre>SELECT customer_id, COUNT(*) FROM tgt_customer
+GROUP BY customer_id HAVING COUNT(*) &gt; 1;</pre><div class="scroll"><table><tr><th>customer_id</th><th>COUNT(*)</th></tr><tr><td>4</td><td>2</td></tr></table></div><p>Customer 4 was loaded twice.</p></details><h2>4. Control total</h2><p>Do the balance totals match?</p><details><summary>Show query and result</summary><pre>SELECT (SELECT SUM(balance) FROM src_customer) AS source_total,
+       (SELECT SUM(balance) FROM tgt_customer) AS target_total;</pre><div class="scroll"><table><tr><th>source_total</th><th>target_total</th></tr><tr><td>540.85</td><td>795.75</td></tr></table></div><p>The totals differ.</p></details><h2>5. Transformation: country</h2><p>Rule: United Kingdom becomes GB, India becomes IN.</p><details><summary>Show query and result</summary><pre>SELECT s.id, s.country, t.country_code
+FROM src_customer s JOIN tgt_customer t ON t.customer_id = s.id
+WHERE t.country_code &lt;&gt; CASE s.country
+  WHEN 'United Kingdom' THEN 'GB' WHEN 'India' THEN 'IN' END;</pre><div class="scroll"><table><tr><th>id</th><th>country</th><th>country_code</th></tr><tr><td>3</td><td>United Kingdom</td><td>UK</td></tr></table></div><p>Customer 3 has UK instead of GB.</p></details><h2>6. Field accuracy: date of birth</h2><p>Which dates changed?</p><details><summary>Show query and result</summary><pre>SELECT s.id, s.dob AS source_dob, t.dob AS target_dob
+FROM src_customer s JOIN tgt_customer t ON t.customer_id = s.id
+WHERE s.dob &lt;&gt; t.dob;</pre><div class="scroll"><table><tr><th>id</th><th>source_dob</th><th>target_dob</th></tr><tr><td>2</td><td>1985-12-11</td><td>1985-11-12</td></tr></table></div><p>Customer 2 has day and month swapped.</p></details><h2>7. Transformation: name and email</h2><p>Rule: the name is split and the email is lower case.</p><details><summary>Show query and result</summary><pre>SELECT s.id FROM src_customer s
+JOIN tgt_customer t ON t.customer_id = s.id
+WHERE s.full_name &lt;&gt; t.first_name || ' ' || t.last_name
+   OR LOWER(s.email) &lt;&gt; t.email;</pre><p>No rows returned.</p><p>No rows: this rule passed.</p></details>
+</section>
+<section id="et-sfdc" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="Migrating data into Salesforce">
+<p class="hi">Points that often fail.</p><div class="scroll"><table><tr><th>Check</th><th>Why</th></tr><tr><td>External ID</td><td>Matches old and new records and prevents duplicates</td></tr><tr><td>Load order</td><td>Parents such as accounts before children such as contacts</td></tr><tr><td>Required fields and validation rules</td><td>Rows are rejected</td></tr><tr><td>Picklist values</td><td>Unexpected values fail or pollute data</td></tr><tr><td>Record owner</td><td>Wrong owner means wrong access</td></tr><tr><td>Automation</td><td>Flows and triggers may send emails during the load</td></tr><tr><td>Dates and time zones</td><td>Values can shift by a day</td></tr><tr><td>Success and error files</td><td>Every row must be accounted for</td></tr></table></div><p class="tip">Tools used include Data Loader and Data Import Wizard. Rehearse in a sandbox, and never use unmasked personal data outside approved environments.</p>
+</section>
+<section id="et-interview" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="ETL and migration interview questions">
+<p class="hi">Answer in your own words first, then select to compare.</p><details><summary>How do you test a migration of millions of records?</summary><p>Counts and control totals on everything, rule checks by query on everything, and field by field samples chosen by risk.</p></details><details><summary>Counts match. Is the migration correct?</summary><p>No. One missing and one duplicated record keep the count equal, and values may be wrong.</p></details><details><summary>What is reconciliation?</summary><p>Evidence that every source record is loaded, rejected with a reason or deliberately excluded.</p></details><details><summary>How do you test a delta load?</summary><p>Insert, update and delete in the source, run the job and check only those changes, then rerun to confirm no duplicates.</p></details><details><summary>What goes in the sign-off report?</summary><p>Counts, totals, rejects with reasons, open defects, accepted risks and who approved.</p></details>
+</section>
+<section id="mq-48" data-phase="db" data-part="Database 4: ETL and data migration in depth" data-title="Module quiz: ETL and data migration in depth">
+<p class="hi">32 questions, shuffled on every attempt.</p><template class="bank">Extract=Read data from the source
+Transform=Change data by agreed rules
+Load=Write data into the target
+Data migration=Moving data to a new system
+Mapping document=Source to target field rules
+Staging=Temporary area before loading
+Reconciliation=Proving source and target agree
+Reject file=Failed records with reasons
+Full load=All records are loaded
+Delta load=Only changes are loaded
+Cut-over=Switch to the new system
+Rollback=Return to the previous state
+Data profiling=Studying source data quality
+Row count check=Compares number of records
+Control total=Compares a sum across both sides
+Duplicate check=Finds keys loaded twice
+Missing record check=Finds source rows not in target
+Transformation check=Confirms a rule was applied
+Truncation=Text cut short by a smaller field
+Referential integrity=Children point to existing parents
+Null handling=Rule for empty values
+Rehearsal=Trial migration before the real one
+External ID=Key that links old and new records
+Load order=Parents before children
+Data Loader=Salesforce tool for bulk data work
+Upsert=Update if found, otherwise insert
+Idempotent rerun=Running again creates no duplicates
+Lineage=Trail showing where data came from
+Sampling=Checking chosen records field by field
+Sign-off report=Evidence and approval of the migration
+Masking=Disguising personal data
+Archive=Old data kept outside the live system</template><div class="mq"></div>
+</section>
 <section id="rs-start" data-phase="resume" data-part="Start here" data-title="Resume: start here">
 <p class="hi">Review a sample, enter your details and download your résumé as a PDF.</p><ol class="flow"><li><b>Read the guidance</b></li><li><b>Pick a sample for your level</b></li><li><b>Replace every line with your facts</b></li><li><b>Preview and download PDF</b></li><li><b>Tailor for each job</b></li></ol><p>Your details stay in this browser. They are not sent anywhere.</p>
 </section>
@@ -4304,8 +4513,8 @@ function aiBotUI(){
 }
 const TRACKS={
  fresher:['Fresher or career switcher',['manual:1 2 3 4 5 6 7 8 9 12','db:1 2','api:1 2','auto:basics','perf:1','sec:1 3','resume:1 2 3']],
- auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6 7','manual:12','sec:1 2 3','resume:3']],
- sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6 7','manual:12','sec:2','resume:3']],
+ auto:['Experienced QA: automation and API',['manual:3 4 6','db:2','api:1 2 3 4 5 6','auto:1 2 basics 3 6 7 8','db:4','manual:12','sec:1 2 3','resume:3']],
+ sf:['Salesforce QA: CRT and Provar',['manual:3 4 6 7','api:1 2 4','auto:1 2 basics 4 5 6 7','db:4','manual:12','sec:2','resume:3']],
  ai:['AI testing',['ai:1 2 3 4 5']],
  lead:['Test Lead or Test Manager',['manual:2 3 6 7 8 10 11','auto:1 2 6 7','api:1 4','perf:1 3 5','a11y:1 4','sec:1 2 3','resume:3']]
 };

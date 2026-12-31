@@ -22,3 +22,9 @@ The app has an **AI Testing** tab. Practice files:
 - `ai-bot.js`: a rule-based practice chatbot with planted flaws (no real AI, no network).
 - `ai-eval.js`: run `node ai-eval.js`. Several checks fail on purpose.
 - `promptfooconfig.yaml`: template for evaluating a real model (needs an API key; not run here).
+
+## Other practice files
+
+- `sqli.py`: safe, in-memory SQL injection demo.
+- `git-practice.sh`: creates a merge conflict to resolve. Run it in an empty folder.
+- `etl.sql`: source and target tables with planted migration defects.
